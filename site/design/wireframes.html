@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minute Book · Wireframes v1</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--bg:#0B0E13;--box:#151A22;--box2:#1C232E;--line:#2C3542;--txt:#D7DCE3;--mute:#7C8796;--hi:#B8FF3C;--stage:#A35CFF;--dom:#5BD7FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:14px;line-height:1.4}
+.mono{font-family:"JetBrains Mono",monospace}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;max-width:1440px;margin:0 auto;padding:28px}
+.legend{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:18px;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line);font-size:12px}
+.legend b{font-size:16px;margin-right:auto}
+.k{display:inline-flex;align-items:center;gap:6px}.k i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.sec{position:relative;border:1px dashed var(--line);border-radius:18px;margin-bottom:22px;padding:18px;background:var(--box)}
+.tag{position:absolute;top:-10px;left:16px;background:var(--bg);padding:0 8px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mute);letter-spacing:.1em;text-transform:uppercase}
+.b{border:1.5px solid var(--line);border-radius:12px;background:var(--box2);padding:10px;position:relative}
+.dom{border-color:var(--dom)}
+.stg{border-color:var(--stage);border-style:dashed;background:repeating-linear-gradient(135deg,rgba(163,92,255,.07) 0 10px,transparent 10px 20px)}
+.n{position:absolute;top:-9px;right:-9px;width:22px;height:22px;border-radius:50%;background:var(--hi);color:#0B0E13;font:800 11px/22px "JetBrains Mono",monospace;text-align:center;z-index:2}
+.row{display:flex;gap:12px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:12px}
+.f1{flex:1}.f2{flex:2}.f3{flex:3}
+.h1{font-size:46px;font-weight:800;line-height:.95;font-variation-settings:"wdth" 75,"opsz" 96}
+.h2{font-size:24px;font-weight:800;font-variation-settings:"wdth" 80}
+.lbl{font-size:12px;color:var(--mute)}
+.btn{display:inline-block;padding:8px 14px;border:1.5px solid var(--dom);border-radius:999px;font-size:13px}
+.chip{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-family:"JetBrains Mono",monospace;color:var(--mute);margin:2px}
+.ph{color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;min-height:60px}
+.nav{display:flex;align-items:center;gap:16px;border-radius:999px;padding:10px 18px}
+.nav .links{display:flex;gap:16px;margin-left:24px}
+main,.sec,.row,.col{min-width:0}
+.mug{width:28px;height:28px;border:1.5px solid var(--line);border-radius:6px 6px 9px 9px;display:inline-block;margin:3px}
+.mug.a{border-color:#B8FF3C}.mug.d{border-color:#FF2D75}.mug.v{border-color:#A35CFF}.mug.o{border-color:#F4A23A}
+.notes{position:sticky;top:60px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;font-size:13px}
+.notes h3{font-size:13px;margin:18px 0 6px;font-family:"JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--hi)}
+.notes p{margin:0 0 8px;color:var(--txt)}
+.notes .q{display:flex;gap:8px;margin-bottom:8px}.notes .q span{flex:0 0 22px;height:22px;border-radius:50%;background:var(--hi);color:#0B0E13;font:800 11px/22px "JetBrains Mono",monospace;text-align:center}
+.term{font-family:"JetBrains Mono",monospace;font-size:11px;background:#07090C;border-radius:10px;padding:10px;color:var(--mute);min-height:120px}
+.step{flex:1;min-height:150px}
+@media (max-width:720px){
+  .page{grid-template-columns:1fr;padding:14px}
+  .legend{padding:10px 14px;flex-wrap:wrap;gap:10px}
+  .row{flex-direction:column}
+  .h1{font-size:34px}
+  .notes{position:static;max-height:none}
+  .desk-only{display:none!important}
+  .mob-only{display:block!important}
+  .nav .links{display:none}
+  .steps{flex-direction:row!important;overflow-x:auto}
+  .step{flex:0 0 78%}
+}
+.mob-only{display:none}
+</style>
+</head>
+<body>
+<div class="legend"><b>Minute Book · wireframes v1</b>
+  <span class="k"><i style="border:1.5px solid var(--dom)"></i>HTML (text, links, controls)</span>
+  <span class="k"><i style="border:1.5px dashed var(--stage);background:rgba(163,92,255,.15)"></i>drawn by the stage (Ebitengine)</span>
+  <span class="k"><i style="background:var(--hi)"></i>interaction, see notes</span>
+</div>
+<div class="page">
+<main>
+
+  <!-- 0 NAV -->
+  <div class="sec"><span class="tag">0 · nav, fixed</span>
+    <div class="b stg" style="padding:14px;border-radius:999px">
+      <div class="b dom nav"><span class="n">1</span>
+        <span class="chip">mark</span><b>Minute Book</b>
+        <span class="links"><span>The Board</span><span>Poke the Gate</span><span>The Mug Wall</span><span>The Case</span><span>Errata</span></span>
+        <span style="margin-left:auto" class="btn">Repo</span>
+        <span class="mob-only btn">menu</span>
+      </div>
+      <div class="lbl" style="margin-top:8px">stage: goo surface + gradient rim behind the pill · corner drips · 2 peeking ghosts · drop pinches off on fast scroll</div>
+    </div>
+  </div>
+
+  <!-- 1 HERO -->
+  <div class="sec"><span class="tag">1 · hero, 100vh · "the night shift"</span>
+    <div class="row">
+      <div class="col f2">
+        <div class="b dom"><div class="lbl">Kiroween 2026 · Resurrection</div><div class="h1">Every agent edit<br>needs a minute.</div>
+          <p>The 1971 sign-off board, back from the dead for Kiro agents. A hook stops the edit, a human signs a single-use clearance, and every decision lands in a ledger anyone can replay.</p>
+          <span class="btn">Try to edit something</span> <span class="btn" style="border-color:var(--line)">Read the minutes ↓</span><span class="n">2</span></div>
+        <div class="b dom"><span class="n">3</span><div class="lbl">live from board/ledger.jsonl at build time</div>
+          <span class="chip">‹n› decisions</span><span class="chip">‹n› denied</span><span class="chip">‹n› violations</span><span class="chip">‹n› minutes</span><span class="chip">replay OK</span></div>
+      </div>
+      <div class="b stg f3 ph" style="min-height:420px"><span class="n">4</span>stage: clerk at desk · monitor light cone · lamp · joker mugs (the newest real ledger rows) · drifting swarm<br><br>eyes follow cursor · "Try to edit" plays the full loop in-scene:<br>agent slip › DENIED slam › dialog › postman flies a letter › CLEARED</div>
+    </div>
+    <div class="b stg ph" style="margin-top:12px;min-height:34px"><span class="n">5</span>scroll cue: one drip from the desk edge, stretches as you start to scroll</div>
+  </div>
+
+  <!-- 2 BOARD -->
+  <div class="sec"><span class="tag">2 · the board · pinned, scroll scrubs 4 steps</span>
+    <div class="row steps"><span class="n" style="right:8px">6</span>
+      <div class="b step"><div class="b stg ph">mandate: spec page types itself</div><b>1 · The mandate</b><p class="lbl">A fenced block in .kiro/specs is the only source of rules.</p></div>
+      <div class="b step"><div class="b stg ph">minute: page folds, wax hash seal</div><b>2 · The minute</b><p class="lbl">Publishing hashes it into a numbered, chained minute.</p></div>
+      <div class="b step"><div class="b stg ph">clearance: postman, letter bound to sha-256</div><b>3 · The clearance</b><p class="lbl">One edit, one file, one exact pre-image.</p></div>
+      <div class="b step"><div class="b stg ph">ledger: mug drops onto the wall</div><b>4 · The ledger</b><p class="lbl">Every decision with its inputs, replayable.</p></div>
+    </div>
+    <div class="lbl" style="margin-top:8px">tagline under the track: <b>Steering changes intent. Hooks bound authority.</b></div>
+  </div>
+
+  <!-- 3 GATE -->
+  <div class="sec"><span class="tag">3 · poke the gate · interactive</span>
+    <div class="row">
+      <div class="b dom f2"><span class="n">7</span><div class="h2">Poke the gate</div>
+        <div class="lbl">tool</div><span class="chip">fs_write</span><span class="chip">str_replace</span><span class="chip">delete_file</span><span class="chip">execute_bash</span>
+        <div class="lbl" style="margin-top:8px">path or command</div><div class="b" style="padding:8px" class="mono">revived/README.md · suggestions</div>
+        <div class="lbl" style="margin-top:8px">situation</div><span class="chip">[ ] operator issued a clearance</span><span class="chip">[ ] file changed since</span><span class="chip">[ ] mandate republished</span><span class="chip">[ ] clearance already used</span>
+        <div style="margin-top:10px"><span class="btn">Submit to the board</span></div></div>
+      <div class="col f3">
+        <div class="b stg ph" style="min-height:200px"><span class="n">8</span>stage: the proposal slides onto the clerk's desk › stamp slams (DENIED / CLEARED / FROZEN)<br>mood glow pulses with the signal colour</div>
+        <div class="b dom"><span class="n">9</span><div class="lbl">retro dialog (HTML) with the clerk's line + the exact reason code</div><div class="term">DENY · NO_CLEARANCE · revived/README.md<br>decide() › ("DENY","NO_CLEARANCE",null)<br>same function as the hook, compiled to wasm</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 MUG WALL -->
+  <div class="sec"><span class="tag">4 · the mug wall · every real ledger row</span>
+    <div class="row">
+      <div class="col f1">
+        <div class="b dom"><span class="n">10</span><b>Verify the chain</b><p class="lbl">Recomputes every SHA-256 in your browser.</p><span class="btn">Verify</span></div>
+        <div class="b dom"><span class="n">11</span><b>Tamper with a row</b><p class="lbl">Change one decision. Watch the chain break from there on.</p><span class="btn" style="border-color:#FF4FD8">Tamper</span></div>
+        <div class="b dom"><div class="lbl">filter</div><span class="chip">ALLOW</span><span class="chip">DENY</span><span class="chip">VIOLATION</span><span class="chip">OPERATOR</span><span class="chip">all</span></div>
+      </div>
+      <div class="b stg f3" style="min-height:300px"><span class="n">12</span>
+        <div class="lbl">stage: shelves of mugs, one per row in order (seq 1 › newest), faces by row type. Verify: a magnifier sweeps, each mug ticks. Tamper: crack runs from the edited mug to the end.</div>
+        <div style="margin-top:8px">
+          <span class="mug a"></span><span class="mug o"></span><span class="mug d"></span><span class="mug a"></span><span class="mug a"></span><span class="mug v"></span><span class="mug o"></span><span class="mug d"></span><span class="mug a"></span><span class="mug a"></span><span class="mug o"></span><span class="mug a"></span><span class="mug d"></span><span class="mug a"></span><span class="mug a"></span><span class="mug o"></span><span class="mug a"></span><span class="mug a"></span><span class="mug v"></span><span class="mug a"></span><span class="mug d"></span><span class="mug a"></span><span class="mug o"></span><span class="mug a"></span><span class="mug a"></span><span class="mug a"></span><span class="mug d"></span><span class="mug o"></span><span class="mug a"></span><span class="mug a"></span>
+          <span class="mug a"></span><span class="mug o"></span><span class="mug a"></span><span class="mug a"></span><span class="mug d"></span><span class="mug a"></span><span class="mug v"></span><span class="mug a"></span><span class="mug o"></span><span class="mug a"></span>
+        </div>
+        <div class="b dom" style="margin-top:10px"><span class="n">13</span><div class="lbl">row drawer (HTML) opens on mug click</div><div class="term">#0138 DECISION fs_write ALLOW CLEARED clearance 79ec1837ec11<br>target revived/logcatcolor/reader.py pre 9a1934ea… post 9592a886…<br>prev ac5144b0… sha ca58e1de… [copy] [view on GitHub]</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 CASE -->
+  <div class="sec"><span class="tag">5 · the case: logcat-color · mood switch happens here</span>
+    <div class="row">
+      <div class="b dom f1"><span class="n">14</span><b>Died 2017</b><div class="term">$ python3.12 logcat-color<br>ModuleNotFoundError: No module named 'asyncore'</div></div>
+      <div class="b stg f1 ph" style="min-height:160px"><span class="n">15</span>stage: "Run the revival" › test dots fill 0/23 › 23/23 › night drains to pumpkin, postman lands, swarm turns into confetti ghosts</div>
+      <div class="b dom f1"><b>Alive 2026</b><div class="term">23 tests · Python 3.12 pass · 3.13 pass<br>9 files · +119 −62<br>asyncore › selectors</div></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="b dom f1"><b>What came back</b><p class="lbl">reader loop, every format, filters, profiles, stay-connected</p></div>
+      <div class="b dom f1"><b>What stayed dead</b><p class="lbl">wrap loop at 0 columns (original bug), Python 2 support</p></div>
+      <div class="b dom f1"><b>Every edit, cleared</b><p class="lbl">jump to every cleared edit of revived/ on the mug wall</p></div>
+    </div>
+  </div>
+
+  <!-- 6 ERRATA -->
+  <div class="sec"><span class="tag">6 · errata · the honest limits</span>
+    <div class="row">
+      <div class="b dom f1"><span class="n">16</span><b>Lunch break</b><p class="lbl">A path built at runtime walks past the gate. Replay it: watch the drift check catch it afterwards.</p></div>
+      <div class="b dom f1"><b>Removable</b><p class="lbl">Delete the hook and the edit lands. Shown, not hidden.</p></div>
+      <div class="b dom f1"><b>Six cracked mugs</b><p class="lbl">Every violation in the real ledger, explained.</p></div>
+      <div class="b dom f1"><b>Fails open on exit 1</b><p class="lbl">Why the wrapper turns any error into a deny.</p></div>
+    </div>
+    <div class="b stg ph" style="margin-top:12px;min-height:40px">stage: errata slips pinned with tape, slight sway on hover</div>
+  </div>
+
+  <!-- 7 EXHIBITS -->
+  <div class="sec"><span class="tag">7 · exhibits · how Kiro was used</span>
+    <div class="row">
+      <div class="b dom f1"><b>Spec</b><p class="lbl">.kiro/specs/revival · mandate block</p></div>
+      <div class="b dom f1"><b>Steering</b><p class="lbl">product.md · limits.md</p></div>
+      <div class="b dom f1"><b>Hooks</b><p class="lbl">board-gate · board-drift</p></div>
+      <div class="b dom f1"><b>What surprised us</b><p class="lbl">timeouts, exit 1 fails open, hooks live immediately</p></div>
+    </div>
+  </div>
+
+  <!-- 8 FOOTER -->
+  <div class="sec"><span class="tag">8 · footer · the hem</span>
+    <div class="b stg" style="min-height:170px;padding:14px"><span class="n">17</span>
+      <div class="b dom" style="max-width:420px"><div class="term" style="min-height:0">MINUTE BOOK · Apache-2.0<br>contains: logcat-color @4109ad3a (Apache-2.0)<br>ledger head &lt;hash&gt; · replay OK<br>do not iron · do not remove hook</div></div>
+      <div class="lbl" style="margin-top:10px">stage: dripping sheet hem · sneakers tap at page end · click a sneaker, it kicks a mug</div>
+    </div>
+  </div>
+</main>
+
+<aside class="notes">
+  <h3>Interactions</h3>
+  <div class="q"><span>1</span><p>Hover a link: the goo bulges toward it (drift spring). Active section link stays lit in ecto. Mobile: mark + "menu"; menu pours a goo sheet down from the pill.</p></div>
+  <div class="q"><span>2</span><p>"Try to edit something" runs the hero loop once. Second click asks for a clearance: the board says "Form 27-B, in triplicate."</p></div>
+  <div class="q"><span>3</span><p>Counts are baked from the real ledger at build time. Click "replay OK" to jump to the mug wall verify.</p></div>
+  <div class="q"><span>4</span><p>Clerk's eyes track the cursor with "eyes first" timing. Idle 8 s: he sips from a mug. Scroll down: he looks down at the desk.</p></div>
+  <div class="q"><span>5</span><p>Drip stretch follows scroll velocity; past 1800 px/s it pinches off and the drop falls into section 2.</p></div>
+  <div class="q"><span>6</span><p>Pinned for 4 viewport heights on desktop. Mobile: horizontal swipe cards, no pin.</p></div>
+  <div class="q"><span>7</span><p>Every combination maps to one real reason code. Suggestions cover FROZEN, NO_CLEARANCE, PRE_IMAGE_MISMATCH, STALE_MANDATE, ALREADY_CONSUMED, SHELL_TOUCHES_GOVERNED, and the runtime-path bypass.</p></div>
+  <div class="q"><span>8</span><p>Stamp slam: 1 frame screen shake, ink spreads for 120 ms, stamp lifts with drift spring.</p></div>
+  <div class="q"><span>9</span><p>Dialog is HTML, keyboard reachable, focus trapped, Esc closes. Shows decide() output verbatim.</p></div>
+  <div class="q"><span>10</span><p>Web Crypto SHA-256 over each canonical row; progress drives the magnifier sweep. Result chip: "chain intact · ‹n›/‹n›".</p></div>
+  <div class="q"><span>11</span><p>Flips one recorded decision in memory only (never the file). Verify then fails at that row; crack propagates mug to mug.</p></div>
+  <div class="q"><span>12</span><p>Hover a mug: it wiggles and shows seq + type. Filters dim the rest. Keys j / k step through rows.</p></div>
+  <div class="q"><span>13</span><p>Hashes truncate to 8 chars; hover shows all 64, click copies. "View on GitHub" deep-links the ledger line.</p></div>
+  <div class="q"><span>14</span><p>Real outputs captured at build time from vendor/ and revived/, not typed by hand.</p></div>
+  <div class="q"><span>15</span><p>The one place the mood switches. Persists for the rest of the page; footer hem turns cream. A "lights out" toggle in the nav switches back.</p></div>
+  <div class="q"><span>16</span><p>Plays the bypass from demo/scenario.py as a replayed transcript.</p></div>
+  <div class="q"><span>17</span><p>Ledger head hash is the real one at build time and links to the commit.</p></div>
+  <h3>Global</h3>
+  <p>Type "sudo" anywhere: "not a recognised authority of this board." Konami: the clerk takes off the visor.</p>
+  <p>prefers-reduced-motion: stage renders one still frame per section; dialogs and stamps appear without motion; all content identical.</p>
+  <p>Stage not loaded (slow network, no WebGL): pre-rendered SVG posters from the mood board stand in.</p>
+  <p>Accessibility: everything a judge must read or click is HTML. The stage is aria-hidden and never takes focus.</p>
+</aside>
+</div>
+</body>
+</html>

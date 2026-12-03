@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minute Book · Mood board v1</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{
+  /* Night Board (default mood) */
+  --void:#090D13; --night:#121A25; --slate:#243040; --dusk:#3A4658;
+  --fog:#C6CBD3; --sheet:#E6EDF2; --sheet-shade:#A3AFC0; --ink:#0E1014;
+  --lamp:#E9B66B; --screen:#CFE6FF; --visor:#2F8A61;
+  /* Pumpkin Post (revived mood) */
+  --pumpkin:#F4A23A; --cream:#FFF7E8; --cap:#9A6A4C; --envelope:#7A5BD0; --blush:#F6A8B7; --cocoa:#2A1F1B;
+  /* signal glows (borrowed from the three marks) */
+  --ecto:#B8FF3C; --spirit:#A35CFF; --hex:#FF4FD8; --ember:#FF9F1C; --rose:#FF2D75; --indigo:#3B3F9E;
+
+  --display:"Bricolage Grotesque", system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, monospace;
+  --pixel:"Pixelify Sans", var(--mono);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--void);color:var(--sheet)}
+body{font-family:var(--display);font-variation-settings:"opsz" 14,"wdth" 100;line-height:1.45;position:relative}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:50}
+.wrap{max-width:1360px;margin:0 auto;padding:56px 48px 120px}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);opacity:.75}
+.title{font-size:120px;line-height:.86;font-variation-settings:"opsz" 96,"wdth" 75;font-weight:800;margin:18px 0 18px}
+.title em{font-style:normal;color:var(--ecto);text-shadow:0 0 28px rgba(184,255,60,.35)}
+.lede{max-width:720px;font-size:20px;color:var(--fog)}
+section{margin-top:96px}
+.sec-head{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--slate);padding-bottom:14px;margin-bottom:28px}
+.sec-head h2{font-size:44px;font-variation-settings:"opsz" 72,"wdth" 80}
+.sec-head .num{font-family:var(--mono);color:var(--dusk);font-size:14px}
+.sec-head p{margin:0 0 0 auto;max-width:520px;color:var(--fog);font-size:15px;text-align:right}
+.note{font-family:var(--mono);font-size:12px;color:var(--fog);opacity:.8;line-height:1.6}
+.panel{background:var(--night);border:1px solid var(--slate);border-radius:28px;overflow:hidden;position:relative}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.cap{padding:18px 22px 22px}
+.cap h3{font-size:22px;font-variation-settings:"opsz" 48,"wdth" 85}
+.cap p{margin:6px 0 0;color:var(--fog);font-size:14px}
+
+/* keyframe */
+.keyframe svg{display:block;width:100%;height:auto}
+.keyframe .cap{display:flex;gap:28px;align-items:flex-start}
+.keyframe .cap > div{flex:1}
+
+/* moods */
+.mood{min-height:420px;display:flex;flex-direction:column}
+.mood.night{background:radial-gradient(120% 90% at 70% 80%, rgba(233,182,107,.18), transparent 55%), linear-gradient(#0B1018,#141C27)}
+.mood.post{background:radial-gradient(90% 80% at 30% 20%, rgba(255,247,232,.35), transparent 60%), var(--pumpkin);color:var(--cocoa)}
+.mood.post .cap p,.mood.post .note{color:#5A3A2A}
+.mood .art{flex:1;display:flex;align-items:center;justify-content:center;padding:18px}
+.mood .art svg{width:100%;max-height:300px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 22px}
+.sw{width:92px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:10px}
+.sw i{display:block;height:54px}
+.sw b{display:block;padding:6px 7px 1px;font-weight:700;font-size:10.5px}
+.sw span{display:block;padding:0 7px 7px;opacity:.75}
+.mood.night .sw{background:#0E141D}
+.mood.post .sw{background:var(--cream);border-color:rgba(42,31,27,.15)}
+.words{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 22px}
+.words span{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:999px;border:1px solid currentColor;opacity:.8}
+
+/* cast */
+.cast .art{height:300px;display:flex;align-items:flex-end;justify-content:center;padding:20px}
+.cast .art svg{height:100%;width:auto;max-width:100%}
+.cast .panel.warm{background:var(--pumpkin);border-color:#d98a2b}
+.cast .panel.warm .cap h3{color:var(--cocoa)} .cast .panel.warm .cap p{color:#5A3A2A}
+.mugs .art{height:150px;align-items:center}
+.mugs .cap h3{font-size:16px}
+.mugs .cap{padding:12px 14px 16px}
+.mugs .cap p{font-size:12px}
+
+/* marks */
+.marks .art{height:220px;display:flex;align-items:center;justify-content:center;background:#05070A}
+.marks .art svg{height:150px}
+.marks .small{display:flex;gap:18px;align-items:center;justify-content:center;padding:0 0 18px}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--ecto);color:var(--ink);margin-left:8px;vertical-align:middle}
+
+/* type */
+.type .row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:26px 0;border-top:1px solid var(--slate)}
+.type .row:first-child{border-top:0}
+.type .meta{font-family:var(--mono);font-size:12px;color:var(--fog);line-height:1.7}
+.spec-display{font-size:96px;line-height:.9;font-weight:800;font-variation-settings:"opsz" 96,"wdth" 75}
+.axes{display:flex;gap:22px;align-items:baseline;margin-top:16px;font-size:44px}
+.axes span{font-variation-settings:"opsz" 72}
+.spec-body{font-size:19px;max-width:760px;color:var(--sheet)}
+.spec-mono{font-family:var(--mono);font-size:15px;color:var(--sheet);background:#0B1018;border:1px solid var(--slate);border-radius:14px;padding:16px 18px;line-height:1.9}
+.spec-mono .a{color:var(--ecto)} .spec-mono .d{color:var(--rose)} .spec-mono .v{color:var(--spirit)} .spec-mono .o{color:var(--pumpkin)} .spec-mono .h{color:var(--dusk)}
+.spec-pixel{font-family:var(--pixel);font-size:40px}
+
+/* voice: retro dialogs (original chrome, no OS branding) */
+.voice{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;align-items:start}
+.dlg{font-family:var(--pixel);font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0;background:#C9CDD4;color:#111;border:2px solid;border-color:#F4F6F8 #4A5262 #4A5262 #F4F6F8;box-shadow:0 0 0 1px #0A0D12, 10px 14px 0 rgba(0,0,0,.35);transform:rotate(var(--r,0deg))}
+.dlg .bar{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 10px;color:#fff;font-size:17px;background:linear-gradient(90deg,var(--b1,#1B2A6B),var(--b2,#4C5FB8))}
+.dlg .bar .x{margin-left:auto;width:22px;height:20px;background:#C9CDD4;border:2px solid;border-color:#F4F6F8 #4A5262 #4A5262 #F4F6F8;color:#111;font-size:14px;line-height:15px;text-align:center}
+.dlg .body{display:flex;gap:16px;padding:18px 18px 10px;font-size:18px;line-height:1.25}
+.dlg .body svg{flex:0 0 52px;height:52px}
+.dlg .body small{display:block;font-family:var(--mono);font-size:11px;color:#3A4250;margin-top:8px}
+.dlg .btns{display:flex;justify-content:center;gap:10px;padding:8px 18px 18px}
+.dlg .btn{min-width:110px;padding:6px 14px;text-align:center;font-size:17px;background:#C9CDD4;border:2px solid;border-color:#F4F6F8 #4A5262 #4A5262 #F4F6F8;outline:1px dotted #111;outline-offset:-6px}
+.dlg.deny{--b1:#5A0F2E;--b2:#FF2D75}
+.dlg.frozen{--b1:#1B2A3F;--b2:#6D86A8}
+.dlg.sudo{--b1:#2B1553;--b2:#A35CFF}
+.dlg.post{--b1:#9A4E0C;--b2:#F4A23A}
+.dlg.tamper{--b1:#3A0B4F;--b2:#FF4FD8}
+.dlg.what{--b1:#1B2A6B;--b2:#4C5FB8}
+
+/* stamps */
+.stamps{display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:center;padding:34px 20px}
+.stamps svg{width:220px;height:90px}
+
+/* chrome concepts */
+.chrome svg{display:block;width:100%;height:auto}
+.anno{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:18px 22px 24px}
+.anno div{font-size:14px;color:var(--fog)}
+.anno b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ecto);margin-bottom:6px}
+
+/* motion */
+.motion{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.motion .panel{padding:20px 22px}
+.motion h3{font-size:22px;font-variation-settings:"opsz" 48,"wdth" 85;margin-bottom:6px}
+.motion p{margin:0 0 12px;color:var(--fog);font-size:14px}
+.motion svg{width:100%;height:96px;display:block;background:#0B1018;border-radius:12px;border:1px solid var(--slate)}
+.motion .params{font-family:var(--mono);font-size:11px;color:var(--fog);margin-top:8px}
+footer.mb{margin-top:90px;font-family:var(--mono);font-size:12px;color:var(--dusk);border-top:1px solid var(--slate);padding-top:18px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- hand-inked line wobble -->
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- worn rubber-stamp ink -->
+    <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="speck"/>
+      <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.55" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="worn"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="9" result="warp"/>
+      <feDisplacementMap in="worn" in2="warp" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- metaball goo -->
+    <filter id="goo" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+      <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/>
+      <feComposite in="SourceGraphic" in2="g" operator="atop"/>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="14" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="smoke">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="4" seed="21"/>
+      <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.62  0 0 0 0 0.75  0 0 0 0.55 -0.12"/>
+    </filter>
+    <filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+
+    <linearGradient id="sheetGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1F5F8"/><stop offset=".55" stop-color="#D3DCE5"/><stop offset="1" stop-color="#9DA9BB"/>
+    </linearGradient>
+    <linearGradient id="clerkSide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#CFE6FF" stop-opacity=".28"/><stop offset=".38" stop-color="#CFE6FF" stop-opacity="0"/>
+      <stop offset=".62" stop-color="#0B1220" stop-opacity=".08"/><stop offset="1" stop-color="#0B1220" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="clerkFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0B1220" stop-opacity="0"/><stop offset=".55" stop-color="#0B1220" stop-opacity=".05"/><stop offset="1" stop-color="#0B1220" stop-opacity=".55"/>
+    </linearGradient>
+    <radialGradient id="monitorSpill" gradientUnits="userSpaceOnUse" cx="574" cy="450" r="430" fx="574" fy="450">
+      <stop offset="0" stop-color="#CFE6FF" stop-opacity=".42"/><stop offset=".35" stop-color="#9FC7F2" stop-opacity=".14"/><stop offset="1" stop-color="#9FC7F2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="screenLight" cx="0" cy="0.42" r="0.95">
+      <stop offset="0" stop-color="#CFE6FF" stop-opacity=".75"/><stop offset=".6" stop-color="#CFE6FF" stop-opacity=".12"/><stop offset="1" stop-color="#CFE6FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow">
+      <stop offset="0" stop-color="#E9B66B" stop-opacity=".62"/><stop offset=".42" stop-color="#C98E48" stop-opacity=".22"/><stop offset="1" stop-color="#C98E48" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nightBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05080C"/><stop offset=".7" stop-color="#121A25"/><stop offset="1" stop-color="#161F2B"/>
+    </linearGradient>
+    <linearGradient id="rimNight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A35CFF"/><stop offset=".5" stop-color="#5BD7FF"/><stop offset="1" stop-color="#B8FF3C"/>
+    </linearGradient>
+    <!-- user-space twins, so every blob inside a goo group shares one continuous gradient -->
+    <linearGradient id="rimNightUS" gradientUnits="userSpaceOnUse" x1="150" y1="20" x2="1050" y2="160">
+      <stop offset="0" stop-color="#A35CFF"/><stop offset=".5" stop-color="#5BD7FF"/><stop offset="1" stop-color="#B8FF3C"/>
+    </linearGradient>
+    <linearGradient id="hemGradUS" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="260">
+      <stop offset="0" stop-color="#6F7B90"/><stop offset=".45" stop-color="#B9C3D1"/><stop offset="1" stop-color="#9AA6B8"/>
+    </linearGradient>
+    <linearGradient id="rimPost" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FF2D75"/>
+    </linearGradient>
+    <radialGradient id="hexGlow" cx=".5" cy=".55" r=".6">
+      <stop offset="0" stop-color="#FF8BE6"/><stop offset=".7" stop-color="#FF4FD8"/><stop offset="1" stop-color="#C2179F"/>
+    </radialGradient>
+    <radialGradient id="indigoSkull" cx=".38" cy=".28" r=".85">
+      <stop offset="0" stop-color="#8E93F0"/><stop offset=".55" stop-color="#4A4FB8"/><stop offset="1" stop-color="#23266A"/>
+    </radialGradient>
+    <linearGradient id="hemGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7F8BA0"/><stop offset=".5" stop-color="#B9C3D1"/><stop offset="1" stop-color="#97A3B6"/>
+    </linearGradient>
+
+    <!-- ===== THE CLERK (hero) ===== -->
+    <g id="clerk">
+      <path d="M120 12 C 72 12, 50 50, 50 96 C 50 122, 42 142, 24 168 C 12 186, 8 212, 10 246 L 232 246 C 234 212, 228 186, 216 168 C 198 142, 190 122, 190 96 C 190 50, 168 12, 120 12 Z" fill="url(#sheetGrad)"/>
+      <path d="M120 12 C 72 12, 50 50, 50 96 C 50 122, 42 142, 24 168 C 12 186, 8 212, 10 246 L 232 246 C 234 212, 228 186, 216 168 C 198 142, 190 122, 190 96 C 190 50, 168 12, 120 12 Z" fill="url(#screenLight)" style="mix-blend-mode:screen"/>
+      <g fill="none" stroke="#8C98AC" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+        <path d="M76 128 C 66 162, 56 198, 46 242"/>
+        <path d="M164 128 C 176 162, 186 198, 196 242"/>
+        <path d="M104 152 C 99 184, 97 214, 99 242"/>
+        <path d="M140 152 C 145 184, 147 214, 145 242"/>
+        <path d="M36 196 C 44 206, 40 222, 44 240"/>
+      </g>
+      <path d="M120 12 C 72 12, 50 50, 50 96 C 50 122, 42 142, 24 168 C 12 186, 8 212, 10 246 M 232 246 C 234 212, 228 186, 216 168 C 198 142, 190 122, 190 96 C 190 50, 168 12, 120 12" fill="none" stroke="var(--ink)" stroke-width="3.6" stroke-linecap="round"/>
+      <!-- right arm: a sleeve that leaves the sheet at the shoulder and rests on the desk, in front of the body -->
+      <path d="M196 136 C 224 142, 250 166, 262 196 C 270 216, 278 232, 270 244 C 260 256, 240 252, 234 240 C 228 226, 220 212, 210 202 C 206 186, 206 170, 208 156 C 204 148, 200 142, 196 136 Z" fill="url(#sheetGrad)"/>
+      <path d="M196 136 C 224 142, 250 166, 262 196 C 270 216, 278 232, 270 244 C 260 256, 240 252, 234 240 C 228 226, 220 212, 210 202 C 206 186, 206 170, 208 156 C 204 148, 200 142, 196 136 Z" fill="url(#clerkSide)" opacity=".7"/>
+      <path d="M196 136 C 224 142, 250 166, 262 196 C 270 216, 278 232, 270 244 C 260 256, 240 252, 234 240 C 228 226, 220 212, 210 202" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M240 242 C 246 249, 258 250, 266 244 M246 232 C 250 238, 256 240, 262 238" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+      <path d="M226 168 C 236 160, 252 172, 248 186" fill="none" stroke="var(--pumpkin)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M228 170 C 236 165, 246 172, 245 180" fill="none" stroke="#FFD28F" stroke-width="1.4" stroke-linecap="round" opacity=".8"/>
+      <!-- the void -->
+      <path d="M86 82 C 85 60, 155 57, 157 82 C 161 106, 151 130, 121 130 C 92 130, 82 106, 86 82 Z" fill="var(--ink)"/>
+      <path d="M98 124 C 99 134, 95 140, 98 145 C 101 150, 106 143, 104 131 Z" fill="var(--ink)"/>
+      <path d="M141 126 C 142 131, 139 135, 141 138 C 143 141, 146 137, 145 129 Z" fill="var(--ink)"/>
+      <g filter="url(#softGlow)">
+        <ellipse cx="107" cy="96" rx="7" ry="7.6" fill="#F4F8FB"/>
+        <ellipse cx="135" cy="96" rx="7" ry="7.6" fill="#F4F8FB"/>
+      </g>
+      <!-- green eyeshade -->
+      <path d="M58 72 C 64 34, 176 34, 182 72" fill="none" stroke="#1E5A43" stroke-width="5"/>
+      <path d="M56 72 C 84 50, 156 50, 184 72 C 176 87, 64 87, 56 72 Z" fill="var(--visor)" fill-opacity=".86" stroke="var(--ink)" stroke-width="3"/>
+      <path d="M74 67 C 100 57, 140 57, 166 67" fill="none" stroke="#9BF0C6" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+      <!-- light: cool monitor light from his right (our left), dark falloff away from it and toward the hem -->
+      <path d="M120 12 C 72 12, 50 50, 50 96 C 50 122, 42 142, 24 168 C 12 186, 8 212, 10 246 L 232 246 C 234 212, 228 186, 216 168 C 198 142, 190 122, 190 96 C 190 50, 168 12, 120 12 Z" fill="url(#clerkSide)"/>
+      <path d="M120 12 C 72 12, 50 50, 50 96 C 50 122, 42 142, 24 168 C 12 186, 8 212, 10 246 L 232 246 C 234 212, 228 186, 216 168 C 198 142, 190 122, 190 96 C 190 50, 168 12, 120 12 Z" fill="url(#clerkFloor)"/>
+      <path d="M52 92 C 50 122, 42 142, 24 168 C 14 184, 9 206, 10 236" fill="none" stroke="#DDF0FF" stroke-width="3" opacity=".85" stroke-linecap="round" filter="url(#softGlow)"/>
+      <!-- warm rim from the lamp behind him -->
+      <path d="M150 20 C 176 32, 190 60, 190 96 C 190 122, 198 142, 216 168 C 228 186, 234 212, 232 240" fill="none" stroke="#F2C27E" stroke-width="2.4" opacity=".75" stroke-linecap="round"/>
+      <!-- hood drape folds around the face -->
+      <g fill="none" stroke="#7E8AA0" stroke-width="2" stroke-linecap="round" opacity=".85">
+        <path d="M80 70 C 74 98, 78 122, 90 140"/>
+        <path d="M162 70 C 168 98, 164 122, 152 140"/>
+        <path d="M120 132 C 118 142, 122 150, 120 160"/>
+      </g>
+    </g>
+
+    <!-- ===== THE POSTMAN (revival) ===== -->
+    <g id="postman">
+      <path d="M134 34 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" fill="#FFF7E8"/>
+      <path d="M40 66 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#B49CF0"/>
+      <path d="M222 132 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5z" fill="#FFF7E8"/>
+      <circle cx="58" cy="210" r="4" fill="#FFF7E8" opacity=".8"/><circle cx="206" cy="96" r="3" fill="#B49CF0"/>
+      <!-- body -->
+      <path d="M70 132 C 70 74, 98 54, 130 54 C 162 54, 190 74, 190 132 L 190 198 C 190 212, 178 216, 172 206 C 166 216, 156 218, 150 207 C 144 218, 134 220, 128 208 C 122 220, 112 218, 106 207 C 100 218, 90 216, 84 206 C 78 216, 70 212, 70 198 Z" fill="#FFFDF8"/>
+      <clipPath id="pmClip"><path d="M70 132 C 70 74, 98 54, 130 54 C 162 54, 190 74, 190 132 L 190 198 C 190 212, 178 216, 172 206 C 166 216, 156 218, 150 207 C 144 218, 134 220, 128 208 C 122 220, 112 218, 106 207 C 100 218, 90 216, 84 206 C 78 216, 70 212, 70 198 Z"/></clipPath>
+      <g clip-path="url(#pmClip)"><ellipse cx="96" cy="210" rx="60" ry="46" fill="#E7DEF7"/><ellipse cx="168" cy="200" rx="30" ry="40" fill="#EFE8FA"/></g>
+      <path d="M70 132 C 70 74, 98 54, 130 54 C 162 54, 190 74, 190 132 L 190 198 C 190 212, 178 216, 172 206 C 166 216, 156 218, 150 207 C 144 218, 134 220, 128 208 C 122 220, 112 218, 106 207 C 100 218, 90 216, 84 206 C 78 216, 70 212, 70 198 Z" fill="none" stroke="var(--cocoa)" stroke-width="4.2" stroke-linejoin="round"/>
+      <!-- satchel strap + bag -->
+      <path d="M86 96 C 120 126, 150 150, 176 166" fill="none" stroke="var(--pumpkin)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M86 96 C 120 126, 150 150, 176 166" fill="none" stroke="var(--cocoa)" stroke-width="1.6" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <rect x="150" y="156" width="56" height="42" rx="10" fill="var(--cap)" stroke="var(--cocoa)" stroke-width="3.6"/>
+      <path d="M150 168 C 166 178, 190 178, 206 168 L 206 166 C 206 160, 200 156, 194 156 L 162 156 C 156 156, 150 160, 150 166 Z" fill="#B88364" stroke="var(--cocoa)" stroke-width="3"/>
+      <circle cx="178" cy="176" r="6.5" fill="#FFFDF8" stroke="var(--cocoa)" stroke-width="2"/>
+      <circle cx="175.6" cy="175.5" r="1.4" fill="var(--cocoa)"/><circle cx="180.4" cy="175.5" r="1.4" fill="var(--cocoa)"/>
+      <!-- cap -->
+      <g transform="rotate(-8 130 70)">
+        <path d="M86 76 C 86 40, 174 40, 174 76 Z" fill="var(--cap)" stroke="var(--cocoa)" stroke-width="4" stroke-linejoin="round"/>
+        <rect x="86" y="64" width="88" height="14" fill="var(--pumpkin)" stroke="var(--cocoa)" stroke-width="3"/>
+        <text x="130" y="74.5" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="8.5" letter-spacing="1.2" fill="var(--cocoa)" style="font-variation-settings:'wdth' 75">MINUTE · POST</text>
+        <path d="M66 86 C 96 77, 168 76, 198 90 C 170 101, 100 103, 66 86 Z" fill="#7E553E" stroke="var(--cocoa)" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="130" cy="58" r="7" fill="var(--pumpkin)" stroke="var(--cocoa)" stroke-width="2.4"/>
+        <path d="M130 50 C 131 47, 133 46, 135 46" fill="none" stroke="#4E7A3A" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <!-- face -->
+      <ellipse cx="111" cy="116" rx="6.2" ry="8.4" fill="var(--cocoa)"/><ellipse cx="151" cy="116" rx="6.2" ry="8.4" fill="var(--cocoa)"/>
+      <circle cx="113" cy="112.5" r="2.2" fill="#fff"/><circle cx="153" cy="112.5" r="2.2" fill="#fff"/>
+      <ellipse cx="97" cy="131" rx="9" ry="5" fill="var(--blush)"/><ellipse cx="165" cy="131" rx="9" ry="5" fill="var(--blush)"/>
+      <path d="M116 130 C 118 150, 144 150, 146 130 Z" fill="var(--cocoa)" stroke="var(--cocoa)" stroke-width="2" stroke-linejoin="round"/>
+      <clipPath id="mouthClip"><path d="M116 130 C 118 150, 144 150, 146 130 Z"/></clipPath>
+      <ellipse cx="131" cy="148" rx="11" ry="8" fill="#F58AA6" clip-path="url(#mouthClip)"/>
+      <!-- waving arm -->
+      <path d="M186 118 C 204 102, 214 88, 210 80 C 205 73, 195 80, 189 95" fill="#FFFDF8" stroke="var(--cocoa)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- envelope arm + letter -->
+      <g transform="rotate(-14 56 170)">
+        <rect x="18" y="146" width="76" height="50" rx="6" fill="var(--envelope)" stroke="var(--cocoa)" stroke-width="3.6"/>
+        <path d="M20 150 L 56 176 L 92 150" fill="none" stroke="var(--cocoa)" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="56" cy="176" r="10" fill="var(--pumpkin)" stroke="var(--cocoa)" stroke-width="2.6"/>
+        <text x="56" y="179.5" text-anchor="middle" font-family="JetBrains Mono" font-weight="800" font-size="8.5" fill="var(--cocoa)">7f</text>
+        <rect x="24" y="184" width="22" height="6" rx="2" fill="#B49CF0" opacity=".7"/>
+      </g>
+      <path d="M76 150 C 62 150, 58 168, 70 172" fill="#FFFDF8" stroke="var(--cocoa)" stroke-width="4" stroke-linecap="round"/>
+      <!-- speech bubble -->
+      <g transform="translate(214 46)">
+        <path d="M-18 0 a 18 18 0 1 1 9 15.6 L -20 22 L -15 9.5 A 18 18 0 0 1 -18 0 Z" fill="#FFFDF8" stroke="var(--cocoa)" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M-7 1 L -1 7 L 9 -6" fill="none" stroke="var(--cocoa)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+
+    <!-- ===== mini ghost (the swarm) ===== -->
+    <symbol id="wisp" viewBox="0 0 40 54">
+      <path d="M20 2 C 9 2, 3 10, 3 21 C 3 31, 8 38, 12 44 C 15 49, 21 53, 27 50 C 22 47, 21 43, 24 40 C 31 35, 37 29, 37 20 C 37 9, 30 2, 20 2 Z" fill="#F2F6FA"/>
+      <path d="M20 2 C 9 2, 3 10, 3 21 C 3 31, 8 38, 12 44 C 15 49, 21 53, 27 50 C 22 47, 21 43, 24 40 C 31 35, 37 29, 37 20 C 37 9, 30 2, 20 2 Z" fill="#B7C3D3" opacity=".35" transform="translate(2 3)" style="mix-blend-mode:multiply"/>
+      <ellipse cx="14.5" cy="19" rx="2.7" ry="3.8" fill="#55606F"/><ellipse cx="25" cy="19" rx="2.7" ry="3.8" fill="#55606F"/>
+    </symbol>
+    <symbol id="peek" viewBox="0 0 64 42">
+      <path d="M10 42 C 10 18, 22 6, 32 6 C 42 6, 54 18, 54 42 Z" fill="#F2F6FA"/>
+      <ellipse cx="25" cy="25" rx="2.8" ry="4" fill="#3B4452"/><ellipse cx="38" cy="25" rx="2.8" ry="4" fill="#3B4452"/>
+      <ellipse cx="13" cy="40" rx="7" ry="4.2" fill="#F2F6FA" stroke="var(--ink)" stroke-width="1.6"/>
+      <ellipse cx="51" cy="40" rx="7" ry="4.2" fill="#F2F6FA" stroke="var(--ink)" stroke-width="1.6"/>
+    </symbol>
+
+    <!-- ===== joker mugs: one face per ledger row type ===== -->
+    <g id="mugBody">
+      <path d="M54 20 C 68 20, 68 46, 54 46" fill="none" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M54 20 C 68 20, 68 46, 54 46" fill="none" stroke="var(--cer,#E8E4DA)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M8 10 L 8 52 C 8 60, 15 63, 31 63 C 47 63, 54 60, 54 52 L 54 10 Z" fill="var(--cer,#E8E4DA)" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M14 14 L 14 50" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+      <ellipse cx="31" cy="10" rx="23" ry="6.2" fill="var(--cer,#E8E4DA)" stroke="var(--ink)" stroke-width="2.4"/>
+      <ellipse cx="31" cy="11" rx="18.5" ry="4.2" fill="#3A2418"/>
+    </g>
+    <symbol id="mug-allow" viewBox="0 0 72 66"><use href="#mugBody"/>
+      <path d="M21 31 q3 -4 6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M35 31 q3 -4 6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M24 35 l2 3 -2 3 -2 -3z M38 35 l2 3 -2 3 -2 -3z" fill="var(--acc,#B8FF3C)" stroke="var(--ink)" stroke-width=".9"/>
+      <path d="M15 41 Q 31 57 47 41 Q 31 49 15 41 Z" fill="var(--ink)"/><path d="M15 41 q-3 -2 -2 -6 M47 41 q3 -2 2 -6" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M22 45 l0 3 M27 47 l0 3.4 M32 47.5 l0 3.4 M37 47 l0 3.4 M42 45 l0 3" stroke="var(--cer,#E8E4DA)" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="mug-deny" viewBox="0 0 72 66"><use href="#mugBody"/>
+      <path d="M19 27 l8 3 M43 27 l-8 3" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="24" cy="33" r="2.6" fill="var(--ink)"/><circle cx="38" cy="33" r="2.6" fill="var(--ink)"/>
+      <path d="M24 37 l2 3 -2 3 -2 -3z M38 37 l2 3 -2 3 -2 -3z" fill="var(--acc,#FF2D75)" stroke="var(--ink)" stroke-width=".9"/>
+      <path d="M15 53 Q 31 39 47 53 Q 31 47 15 53 Z" fill="var(--ink)"/><path d="M15 53 q-3 2 -2 5 M47 53 q3 2 2 5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mug-crack" viewBox="0 0 72 66"><use href="#mugBody"/>
+      <path d="M21 29 l6 6 M27 29 l-6 6 M35 29 l6 6 M41 29 l-6 6" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M17 44 q4 -3 8 0 q4 3 8 0 q4 -3 8 0 q3 2 5 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M34 9 L 30 22 L 37 30 L 31 41 L 36 50 L 33 62" fill="none" stroke="var(--acc,#A35CFF)" stroke-width="2.6" stroke-linejoin="round" filter="url(#softGlow)"/>
+    </symbol>
+    <symbol id="mug-op" viewBox="0 0 72 66"><use href="#mugBody"/>
+      <path d="M20 32 q3 -4 7 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="38" cy="32" r="2.8" fill="var(--ink)"/><circle cx="38" cy="32" r="6" fill="none" stroke="var(--acc,#F4A23A)" stroke-width="2"/><path d="M43 36 q3 6 1 14" fill="none" stroke="var(--acc,#F4A23A)" stroke-width="1.4"/>
+      <path d="M19 43 Q 30 51 43 42" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/><path d="M43 42 q2 -3 1 -5" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mug-sleep" viewBox="0 0 72 66"><use href="#mugBody"/>
+      <path d="M20 33 q3 3 7 0 M35 33 q3 3 7 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="31" cy="45" rx="3.4" ry="2.6" fill="var(--ink)"/>
+      <text x="48" y="26" font-family="Bricolage Grotesque" font-weight="800" font-size="9" fill="var(--acc,#6D86A8)">z</text><text x="53" y="19" font-family="Bricolage Grotesque" font-weight="800" font-size="7" fill="var(--acc,#6D86A8)">z</text>
+    </symbol>
+
+    <!-- ===== stamp base ===== -->
+    <symbol id="stampFrame" viewBox="0 0 220 90">
+      <rect x="6" y="6" width="208" height="78" rx="12" fill="none" stroke="currentColor" stroke-width="5"/>
+      <rect x="14" y="14" width="192" height="62" rx="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+  </defs>
+</svg>
+<svg class="grain" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
+
+<div class="wrap">
+  <div class="kicker">Minute Book · Kiroween 2026 · Resurrection · mood board v1 · original art, drawn in code</div>
+  <h1 class="title">Haunted bureaucracy.<br><em>Then the mail arrives.</em></h1>
+  <p class="lede">The board died in 1971 and nobody told its clerk. He still works the night shift, still stamps every request, still drinks from a mug for every decision. When a revival finally passes, the post comes, and the whole place warms up.</p>
+
+  <!-- 01 KEYFRAME -->
+  <section>
+    <div class="sec-head"><span class="num">01</span><h2>Hero keyframe: the night shift</h2><p>Reference: the cat at the desk. The cat is now the clerk. The mugs are the real ledger.</p></div>
+    <div class="panel keyframe">
+      <svg id="hero" viewBox="0 0 1200 680" role="img" aria-label="The ghost clerk at his desk at night, surrounded by mugs with joker faces"></svg>
+      <div class="cap">
+        <div><h3>One mug per decision</h3><p>Every mug is a real ledger row: grin for ALLOW, sad clown for DENY, crack for VIOLATION, monocle for an operator clearance, asleep for quiet reads. Hover one and it tells you its row.</p></div>
+        <div><h3>Two lights, two meanings</h3><p>The lamp behind him is warm and human. The monitor light on his sheet is cold and machine. The void face never changes; the eyes do all the acting.</p></div>
+        <div><h3>The green eyeshade</h3><p>The clerk's one prop, borrowed from real 1970s ledger clerks. It also carries the ALLOW green, so his hat agrees with his grin mugs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 MOODS -->
+  <section>
+    <div class="sec-head"><span class="num">02</span><h2>Two moods, one switch</h2><p>The site is always in one of two states. It flips only when something real happens: the revived program passes its tests.</p></div>
+    <div class="grid2">
+      <div class="panel mood night">
+        <div class="art"><svg viewBox="0 0 520 300" id="nightArt"></svg></div>
+        <div class="cap"><h3>Night Board <span class="note">· default</span></h3><p>Reference: the tall sheet ghost. Muted blue-grey, inked lines, hollow faces, a swarm of small ghosts that drift and watch. Eerie, quiet, a little funny.</p></div>
+        <div class="swatches" id="sw-night"></div>
+        <div class="words" style="color:var(--fog)"><span>inked</span><span>hollow</span><span>drifting</span><span>watchful</span><span>dry humour</span><span>cold monitor light</span></div>
+      </div>
+      <div class="panel mood post">
+        <div class="art"><svg viewBox="0 0 260 240"><use href="#postman"/></svg></div>
+        <div class="cap"><h3>Pumpkin Post <span class="note">· revived</span></h3><p>Reference: the ghost mail carrier. When the revival passes, the clearance arrives as a letter. Thick outlines, cream and pumpkin, blush, sparkles. Joy, earned.</p></div>
+        <div class="swatches" id="sw-post"></div>
+        <div class="words" style="color:var(--cocoa)"><span>thick outline</span><span>warm</span><span>bouncy</span><span>delivered</span><span>earned joy</span></div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Signal colours stay constant across both moods, so meaning never shifts: <span style="color:var(--ecto)">ecto = ALLOW</span> · <span style="color:var(--rose)">rose = DENY</span> · <span style="color:var(--spirit)">spirit = VIOLATION</span> · <span style="color:var(--pumpkin)">pumpkin = OPERATOR / delivered</span> · <span style="color:#6D86A8">fog-blue = FROZEN / quiet</span>. Ratios: night swatches against void, post swatches against pumpkin, signals against night. A ratio under 4.5:1 means the colour is for fills and glows, never for body text.</p>
+    <div class="swatches" id="sw-signal" style="padding:14px 0 0"></div>
+  </section>
+
+  <!-- 03 CAST -->
+  <section class="cast">
+    <div class="sec-head"><span class="num">03</span><h2>The cast</h2><p>Everyone on the page has a job in the product. Nobody is decoration.</p></div>
+    <div class="grid3">
+      <div class="panel"><div class="art"><svg viewBox="0 0 300 262"><use href="#clerk"/><g transform="translate(270 214) rotate(-6)"><circle r="13" fill="#5A3A2A" stroke="var(--ink)" stroke-width="2.4"/><rect x="-6" y="10" width="12" height="12" fill="#3A2418"/><rect x="-26" y="20" width="52" height="14" rx="3" fill="var(--rose)" stroke="var(--ink)" stroke-width="2.4"/></g></svg></div>
+        <div class="cap"><h3>The Clerk</h3><p>The gate. Reads every proposal, stamps it, files a mug. Eyes track your cursor. Sighs on DENY, nods on ALLOW, freezes when the chain breaks.</p></div></div>
+      <div class="panel warm"><div class="art"><svg viewBox="0 0 260 240"><use href="#postman"/></svg></div>
+        <div class="cap"><h3>The Postman</h3><p>The clearance. Appears only when the operator issues one, flies the letter to the clerk, and on revival leads the warm-up. Wax seal shows the real hash prefix.</p></div></div>
+      <div class="panel"><div class="art" style="align-items:center"><svg viewBox="0 0 260 220" id="swarmArt"></svg></div>
+        <div class="cap"><h3>The Swarm</h3><p>Watchers. Small ghosts from the tall-ghost reference. They peek over the nav corners, follow scroll with lag, and scatter when you click near them.</p></div></div>
+    </div>
+    <div class="grid5 mugs" style="margin-top:24px">
+      <div class="panel"><div class="art"><svg viewBox="0 0 72 66" style="--cer:#EDE8DC;--acc:#B8FF3C"><use href="#mug-allow"/></svg></div><div class="cap"><h3>ALLOW</h3><p>Joker grin, ecto diamonds.</p></div></div>
+      <div class="panel"><div class="art"><svg viewBox="0 0 72 66" style="--cer:#E6C9CF;--acc:#FF2D75"><use href="#mug-deny"/></svg></div><div class="cap"><h3>DENY</h3><p>Sad clown, rose diamonds.</p></div></div>
+      <div class="panel"><div class="art"><svg viewBox="0 0 72 66" style="--cer:#D6D0E6;--acc:#A35CFF"><use href="#mug-crack"/></svg></div><div class="cap"><h3>VIOLATION</h3><p>Cracked. The crack glows.</p></div></div>
+      <div class="panel"><div class="art"><svg viewBox="0 0 72 66" style="--cer:#EFD9B8;--acc:#F4A23A"><use href="#mug-op"/></svg></div><div class="cap"><h3>OPERATOR</h3><p>Monocle. Issued a clearance.</p></div></div>
+      <div class="panel"><div class="art"><svg viewBox="0 0 72 66" style="--cer:#C9D3DD;--acc:#6D86A8"><use href="#mug-sleep"/></svg></div><div class="cap"><h3>QUIET</h3><p>Asleep. Reads and baselines.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 04 MARKS -->
+  <section class="marks">
+    <div class="sec-head"><span class="num">04</span><h2>The mark</h2><p>References: the three icon marks. Recommendation: C as the mark and favicon, with a rim that changes per mood.</p></div>
+    <div class="grid3">
+      <div class="panel"><div class="art"><svg viewBox="0 0 120 120" id="markA"></svg></div><div class="cap"><h3>A · Rim ghost</h3><p>Sticker, loader, 404. Too generic to own as the mark.</p></div></div>
+      <div class="panel"><div class="art"><svg viewBox="0 0 120 120" id="markB"></svg></div><div class="cap"><h3>B · Ecto blob</h3><p>The tamper state. Used when the chain breaks, never at rest.</p></div></div>
+      <div class="panel"><div class="art"><svg viewBox="0 0 120 120" id="markC"></svg></div>
+        <div class="small"><svg width="44" height="44" viewBox="0 0 120 120" id="markC2"></svg><svg width="24" height="24" viewBox="0 0 120 120" id="markC3"></svg><svg width="16" height="16" viewBox="0 0 120 120" id="markC4"></svg></div>
+        <div class="cap"><h3>C · Minute ghost <span class="badge">pick</span></h3><p>A squircle page with a ghost hem. Holds at 16px. Night rim: spirit to ecto. Revived rim: ember to rose.</p></div></div>
+    </div>
+  </section>
+
+  <!-- 05 TYPE -->
+  <section class="type">
+    <div class="sec-head"><span class="num">05</span><h2>Type</h2><p>Three families, each with one job. All SIL Open Font License, bundled locally.</p></div>
+    <div class="panel" style="padding:8px 28px">
+      <div class="row"><div class="meta">Bricolage Grotesque<br>display · 800 · wdth 75 · opsz 96<br>headlines, stamps</div>
+        <div><div class="spec-display">EVERY EDIT NEEDS A MINUTE.</div>
+          <div class="axes"><span style="font-variation-settings:'opsz' 72,'wdth' 75;font-weight:200">minute</span><span style="font-variation-settings:'opsz' 72,'wdth' 75;font-weight:500">minute</span><span style="font-variation-settings:'opsz' 72,'wdth' 75;font-weight:800">minute</span><span style="font-variation-settings:'opsz' 72,'wdth' 100;font-weight:800">minute</span><span class="note" style="align-self:center">the axes are the micro-interaction: weight swells on hover, width squeezes on press</span></div></div></div>
+      <div class="row"><div class="meta">Bricolage Grotesque<br>text · 400 · opsz 14<br>body, captions</div>
+        <div class="spec-body">Steering changes intent. Hooks bound authority. Every agent edit to a governed path waits for a single-use clearance bound to the exact SHA-256 of the file, and every decision is written down where anyone can replay it.</div></div>
+      <div class="row"><div class="meta">JetBrains Mono<br>400 / 800<br>ledger, hashes, code</div>
+        <div class="spec-mono"><span class="h">#0005</span> <span class="d">DENY</span>  NO_CLEARANCE        revived/README.md        <span class="h">2bedd97c…</span><br><span class="h">#0017</span> <span class="o">CLEAR</span> c2205d9653a1        revived/logcat-color     <span class="h">2fd68e02…</span><br><span class="h">#0138</span> <span class="a">ALLOW</span> CLEARED             revived/logcatcolor/reader.py <span class="h">ca58e1de…</span><br><span class="h">#0179</span> <span class="v">VIOL.</span> changed outside     revived/test/mock-adb    <span class="h">2fbc5fe4…</span></div></div>
+      <div class="row"><div class="meta">Pixelify Sans<br>400 / 700<br>dialog chrome only</div>
+        <div class="spec-pixel">What · Why this happen · becuz no clearance</div></div>
+    </div>
+  </section>
+
+  <!-- 06 VOICE -->
+  <section>
+    <div class="sec-head"><span class="num">06</span><h2>Voice: the board talks back</h2><p>Reference: "Why this happen / becuz u". Every real reason code gets a dialog. The joke is on top; the code underneath is exact.</p></div>
+    <div class="voice">
+      <div class="dlg deny" style="--r:-1.5deg"><div class="bar">What<span class="x">×</span></div><div class="body"><svg viewBox="0 0 72 66" style="--cer:#E6C9CF;--acc:#FF2D75"><use href="#mug-deny"/></svg><div>Why this happen<br>becuz no clearance.<small>DENY · NO_CLEARANCE · revived/README.md</small></div></div><div class="btns"><span class="btn">fine</span><span class="btn">ask board</span></div></div>
+      <div class="dlg frozen" style="--r:1deg"><div class="bar">Hmm<span class="x">×</span></div><div class="body"><svg viewBox="0 0 40 54"><use href="#wisp"/></svg><div>That file is the original. The original is dead and would like to stay that way.<small>DENY · FROZEN · vendor/**</small></div></div><div class="btns"><span class="btn">sorry</span></div></div>
+      <div class="dlg sudo" style="--r:-.5deg"><div class="bar">Nice try<span class="x">×</span></div><div class="body"><svg viewBox="0 0 64 42"><use href="#peek"/></svg><div>"sudo" is not a recognised authority of this board.<small>easter egg · typed sudo anywhere</small></div></div><div class="btns"><span class="btn">understood</span></div></div>
+      <div class="dlg post" style="--r:1.5deg"><div class="bar">Delivered<span class="x">×</span></div><div class="body"><svg viewBox="0 0 72 66" style="--cer:#EFD9B8;--acc:#F4A23A"><use href="#mug-op"/></svg><div>Clearance 7f3a… consumed. One edit. No refunds.<small>ALLOW · CLEARED · pre-image matched</small></div></div><div class="btns"><span class="btn">yay</span></div></div>
+      <div class="dlg tamper" style="--r:-1deg"><div class="bar">Uh oh<span class="x">×</span></div><div class="body"><svg viewBox="0 0 72 66" style="--cer:#D6D0E6;--acc:#A35CFF"><use href="#mug-crack"/></svg><div>Row 147 changed after it was written. The chain remembers.<small>REPLAY FAILED · hash mismatch at row 147</small></div></div><div class="btns"><span class="btn">i'm sorry</span><span class="btn">undo</span></div></div>
+      <div class="dlg what" style="--r:.5deg"><div class="bar">Lunch break<span class="x">×</span></div><div class="body"><svg viewBox="0 0 72 66" style="--cer:#C9D3DD;--acc:#6D86A8"><use href="#mug-sleep"/></svg><div>The clerk was at lunch. Someone built a path at runtime and walked right in. He found out afterwards.<small>KNOWN LIMIT · caught by drift check</small></div></div><div class="btns"><span class="btn">show me</span></div></div>
+    </div>
+    <div class="panel" style="margin-top:28px"><div class="stamps" id="stamps"></div></div>
+  </section>
+
+  <!-- 07 CHROME -->
+  <section class="chrome">
+    <div class="sec-head"><span class="num">07</span><h2>Nav and footer: goo, drips, sneakers</h2><p>Links and text stay real HTML. Everything that moves around them is drawn by the stage.</p></div>
+    <div class="panel"><svg viewBox="0 0 1200 190" id="navArt"></svg>
+      <div class="anno">
+        <div><b>gooey pill</b>Metaball surface. Hovering a link pulls a blob toward it; leaving lets it snap back with a wobble.</div>
+        <div><b>drip corners</b>Both lower corners hang drips. Scroll speed stretches them; past a threshold one drop pinches off and falls into the page.</div>
+        <div><b>peekers</b>Two swarm ghosts grip the top edge. They duck when the cursor gets close and peek back after 600 ms.</div>
+      </div></div>
+    <div class="panel" style="margin-top:24px"><svg viewBox="0 0 1200 300" id="footArt"></svg>
+      <div class="anno">
+        <div><b>the hem</b>The footer is the bottom of the tall ghost's sheet. Torn, dripping, gently breathing.</div>
+        <div><b>the sneakers</b>Reference: the tall ghost's shoes. They tap when you reach the end of the page. Click one and it kicks a mug.</div>
+        <div><b>the fine print</b>Disclosure, licence, repo, ledger head hash, all set in mono on the hem like a laundry label.</div>
+      </div></div>
+  </section>
+
+  <!-- 08 MOTION -->
+  <section>
+    <div class="sec-head"><span class="num">08</span><h2>Motion rules</h2><p>Springs, not easings. Every curve below is the real one the stage will run.</p></div>
+    <div class="motion" id="motion"></div>
+  </section>
+
+  <footer class="mb"><span>Minute Book · mood board v1 · all characters and marks are original, drawn as SVG for this page</span><span>references: user's Pinterest board (not reproduced)</span></footer>
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---------- contrast ---------- */
+function lum(h){const c=h.replace('#','').match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2];}
+function ratio(a,b){const A=lum(a),B=lum(b);return ((Math.max(A,B)+.05)/(Math.min(A,B)+.05)).toFixed(1);}
+function swatches(id, list, against){const box=document.getElementById(id);list.forEach(([name,hex,role])=>{const d=document.createElement('div');d.className='sw';d.innerHTML=`<i style="background:${hex}"></i><b>${name}</b><span>${hex}<br>${role}${against?` · ${ratio(hex,against)}:1`:''}</span>`;box.appendChild(d);});}
+swatches('sw-night',[["void","#090D13","page"],["night","#121A25","surface"],["slate","#243040","lines"],["fog","#C6CBD3","muted text"],["sheet","#E6EDF2","text, ghosts"],["shade","#A3AFC0","sheet folds"],["lamp","#E9B66B","warm glow"],["visor","#2F8A61","eyeshade"]],"#090D13");
+swatches('sw-post',[["pumpkin","#F4A23A","page"],["cream","#FFF7E8","surface"],["cocoa","#2A1F1B","ink, text"],["cap","#9A6A4C","leather"],["envelope","#7A5BD0","letters"],["blush","#F6A8B7","cheeks"]],"#F4A23A");
+swatches('sw-signal',[["ecto","#B8FF3C","ALLOW"],["rose","#FF2D75","DENY"],["spirit","#A35CFF","VIOLATION"],["pumpkin","#F4A23A","OPERATOR"],["fog-blue","#6D86A8","FROZEN / quiet"],["hex","#FF4FD8","tamper"],["ember","#FF9F1C","revived rim"]],"#121A25");
+
+/* ---------- hero keyframe ---------- */
+(function(){
+  const s=document.getElementById('hero');
+  el('rect',{width:1200,height:680,fill:'url(#nightBg)'},s);
+  el('rect',{width:1200,height:680,filter:'url(#smoke)',opacity:.55},s);
+  el('circle',{cx:720,cy:470,r:470,fill:'url(#lampGlow)'},s);
+  // swarm in the dark
+  [[220,140,.9,.55,-8],[330,90,.6,.35,6],[1010,120,1.1,.6,10],[1080,250,.7,.4,-6],[880,70,.55,.3,0],[140,300,.5,.25,12]].forEach(([x,y,k,o,r])=>{
+    el('use',{href:'#wisp',x:0,y:0,width:40*k*1.6,height:54*k*1.6,transform:`translate(${x} ${y}) rotate(${r})`,opacity:o,filter:'url(#softGlow)'},s);});
+  // desk
+  el('rect',{x:0,y:560,width:1200,height:120,fill:'#151C27'},s);
+  el('path',{d:'M0 560 L1200 560',stroke:'#3A4658','stroke-width':2,opacity:.8},s);
+  el('ellipse',{cx:720,cy:566,rx:420,ry:16,fill:'#E9B66B',opacity:.10},s);
+  // monitor (back, turned toward the clerk)
+  const mon=el('g',{},s);
+  el('path',{d:'M310 350 L 560 364 L 560 532 L 310 548 Z',fill:'#0C1017',stroke:'#2B3646','stroke-width':3},mon);
+  el('path',{d:'M560 364 L 572 370 L 572 528 L 560 532 Z',fill:'#CFE6FF',opacity:.9,filter:'url(#bigGlow)'},mon);
+  el('path',{d:'M572 368 L 1100 140 L 1100 700 L 572 532 Z',fill:'url(#monitorSpill)'},mon);
+  // vents on the back of the monitor
+  for(let i=0;i<6;i++)el('path',{d:`M${352+i*30} 430 L ${352+i*30} 470`,stroke:'#1C2532','stroke-width':6,'stroke-linecap':'round'},mon);
+  el('rect',{x:418,y:546,width:40,height:20,fill:'#0C1017',stroke:'#2B3646','stroke-width':3},mon);
+  el('ellipse',{cx:438,cy:568,rx:74,ry:9,fill:'#0C1017',stroke:'#2B3646','stroke-width':3},mon);
+  el('path',{d:'M330 372 L 540 384',stroke:'#2B3646','stroke-width':2},mon);
+  // papers
+  el('path',{d:'M600 548 L 676 538 L 684 556 L 606 566 Z',fill:'#E6EDF2',stroke:'#0E1014','stroke-width':2,opacity:.9},s);
+  el('path',{d:'M604 543 L 680 533 L 686 548 L 610 558 Z',fill:'#F3F6F8',stroke:'#0E1014','stroke-width':2},s);
+  // the clerk
+  const c=el('g',{transform:'translate(608 254) scale(1.25)',filter:'url(#ink)'},s);
+  el('use',{href:'#clerk'},c);
+  // stamp under his hand
+  const st=el('g',{transform:'translate(946 530) rotate(-6)'},s);
+  el('rect',{x:-30,y:16,width:60,height:16,rx:3,fill:'#FF2D75',stroke:'#0E1014','stroke-width':2.6},st);
+  el('rect',{x:-7,y:2,width:14,height:16,fill:'#3A2418',stroke:'#0E1014','stroke-width':2.4},st);
+  el('circle',{cx:0,cy:-4,r:13,fill:'#5A3A2A',stroke:'#0E1014','stroke-width':2.6},st);
+  // mugs: back row on the desk, front row in the foreground
+  const kinds=['allow','deny','sleep','op','allow','crack','sleep','allow','deny','op'];
+  const cer=['#EDE8DC','#E6C9CF','#C9D3DD','#EFD9B8','#D7E4DA','#D6D0E6','#E9E4F0','#DCE3EA','#F0E1D8','#CFD8C9'];
+  const acc={allow:'#B8FF3C',deny:'#FF2D75',crack:'#A35CFF',op:'#F4A23A',sleep:'#6D86A8'};
+  const R=rng(42);
+  const spots=[];
+  for(let i=0;i<9;i++){const x=560+i*58+R()*14; if(x>790&&x<990)continue; spots.push([x, 506+R()*8, .72+R()*.12]);}
+  [[40,520,.8],[110,512,.7],[180,526,.85],[1010,512,.78],[1080,522,.82],[1150,510,.7]].forEach(p=>spots.push(p));
+  for(let i=0;i<13;i++)spots.push([-20+i*96+R()*30, 600+R()*30, 1.25+R()*.45]);
+  spots.sort((a,b)=>a[1]-b[1]);
+  spots.forEach(([x,y,k],i)=>{
+    const kind=kinds[Math.floor(R()*kinds.length)];
+    const u=el('use',{href:'#mug-'+kind,x:0,y:0,width:72*k,height:66*k,transform:`translate(${x} ${y}) rotate(${(R()-.5)*8})`},s);
+    u.style.setProperty('--cer',cer[Math.floor(R()*cer.length)]);u.style.setProperty('--acc',acc[kind]);
+    if(i%7===3){const w=el('use',{href:'#wisp',width:18*k,height:24*k,x:0,y:0,transform:`translate(${x+20*k} ${y-26*k})`,opacity:.55},s);}
+  });
+  // vignette
+  const vg=el('radialGradient',{id:'vig',cx:.5,cy:.55,r:.75},s);
+  el('stop',{offset:.55,'stop-color':'#000','stop-opacity':0},vg);el('stop',{offset:1,'stop-color':'#000','stop-opacity':.55},vg);
+  el('rect',{width:1200,height:680,fill:'url(#vig)'},s);
+})();
+
+/* ---------- night mood art: tall ghost + swarm ---------- */
+(function(){
+  const s=document.getElementById('nightArt');
+  el('circle',{cx:300,cy:190,r:170,fill:'url(#lampGlow)',opacity:.5},s);
+  const g=el('g',{transform:'translate(170 20) scale(.95)',filter:'url(#ink)'},s);
+  // tall sheet ghost with drips and sneakers
+  const R=rng(7);let hem='';const left=40,right=240,base=268;
+  hem+=`M140 8 C 86 8, 62 52, 62 100 C 62 150, 48 190, ${left} ${base-30} `;
+  for(let x=left;x<right;x+=20){const d=10+R()*22;hem+=`C ${x+4} ${base+d*.2}, ${x+8} ${base+d}, ${x+10} ${base+d*.6} C ${x+13} ${base+2}, ${x+17} ${base}, ${x+20} ${base-2} `;}
+  hem+=`C ${right+4} 220, 220 150, 218 100 C 218 52, 194 8, 140 8 Z`;
+  el('path',{d:hem,fill:'url(#sheetGrad)',stroke:'#0E1014','stroke-width':3.2,'stroke-linejoin':'round'},g);
+  [[92,120,80,250],[188,120,200,252],[130,140,124,262],[154,140,162,262]].forEach(([a,b,c2,d2])=>el('path',{d:`M${a} ${b} C ${a-4} ${b+60}, ${c2+4} ${d2-60}, ${c2} ${d2}`,fill:'none',stroke:'#8C98AC','stroke-width':2},g));
+  el('path',{d:'M104 62 C 102 40, 178 38, 178 64 C 180 92, 168 112, 140 112 C 112 112, 104 90, 104 62 Z',fill:'#0E1014'},g);
+  el('path',{d:'M116 106 C 117 118, 112 124, 116 128 C 120 132, 124 124, 121 110 Z',fill:'#0E1014'},g);
+  el('ellipse',{cx:126,cy:72,rx:6.5,ry:7,fill:'#F4F8FB',filter:'url(#softGlow)'},g);el('ellipse',{cx:154,cy:72,rx:6.5,ry:7,fill:'#F4F8FB',filter:'url(#softGlow)'},g);
+  // sneakers
+  [[112,286],[162,288]].forEach(([x,y])=>{el('path',{d:`M${x-16} ${y} C ${x-16} ${y-12}, ${x+2} ${y-14}, ${x+8} ${y-8} C ${x+20} ${y-6}, ${x+24} ${y}, ${x+22} ${y+4} L ${x-16} ${y+4} Z`,fill:'#1B2230',stroke:'#0E1014','stroke-width':2.4},g);el('path',{d:`M${x-16} ${y+1} L ${x+22} ${y+1}`,stroke:'#E6EDF2','stroke-width':2},g);});
+  [[60,60,1,.9],[80,170,.8,.7],[400,70,1.2,.85],[430,190,.9,.7],[40,250,.6,.5],[470,260,.6,.5]].forEach(([x,y,k,o])=>el('use',{href:'#wisp',width:40*k,height:54*k,x:0,y:0,transform:`translate(${x} ${y})`,opacity:o,filter:'url(#softGlow)'},s));
+})();
+
+/* ---------- swarm art ---------- */
+(function(){
+  const s=document.getElementById('swarmArt');
+  [[30,40,1.3,0,1],[120,20,1.7,8,1],[190,70,1.1,-10,.85],[70,120,1,14,.8],[160,140,.8,-4,.7]].forEach(([x,y,k,r,o])=>el('use',{href:'#wisp',width:40*k,height:54*k,x:0,y:0,transform:`translate(${x} ${y}) rotate(${r})`,opacity:o,filter:'url(#softGlow)'},s));
+  el('rect',{x:20,y:190,width:220,height:8,rx:4,fill:'#243040'},s);
+  el('use',{href:'#peek',width:64,height:42,x:0,y:0,transform:'translate(150 150)'},s);
+})();
+
+/* ---------- marks ---------- */
+const ghostPath='M30 58 C 30 33, 44 21, 60 21 C 76 21, 90 33, 90 58 L 90 94 C 90 101, 84 103, 80 98 C 76 104, 69 104, 65 98 C 61 104, 59 104, 55 98 C 51 104, 44 104, 40 98 C 36 103, 30 101, 30 94 Z';
+(function(){
+  const a=document.getElementById('markA');
+  el('path',{d:ghostPath,fill:'none',stroke:'url(#rimNight)','stroke-width':16,'stroke-linejoin':'round'},a);
+  el('path',{d:ghostPath,fill:'#fff',stroke:'#05070A','stroke-width':6,'stroke-linejoin':'round'},a);
+  el('ellipse',{cx:50,cy:56,rx:5,ry:7,fill:'#05070A'},a);el('ellipse',{cx:70,cy:56,rx:5,ry:7,fill:'#05070A'},a);
+  const b=document.getElementById('markB');
+  el('path',{d:'M60 14 C 64 6, 72 6, 70 14 C 92 18, 108 38, 106 64 C 104 92, 84 110, 58 108 C 30 106, 12 86, 14 60 C 16 34, 36 16, 60 14 Z',fill:'url(#hexGlow)',filter:'url(#bigGlow)'},b);
+  el('path',{d:'M38 50 C 38 34, 82 32, 84 50 L 86 72 C 86 86, 74 92, 60 92 C 46 92, 34 86, 34 72 Z',fill:'url(#indigoSkull)',stroke:'#1A1C4A','stroke-width':2},b);
+  el('ellipse',{cx:50,cy:62,rx:8,ry:9,fill:'#141640'},b);el('ellipse',{cx:71,cy:62,rx:8,ry:9,fill:'#141640'},b);
+  el('path',{d:'M48 80 L48 88 M54 81 L54 90 M60 81 L60 90 M66 81 L66 90 M72 80 L72 88',stroke:'#141640','stroke-width':3,'stroke-linecap':'round'},b);
+  function markC(id,grad){const c=document.getElementById(id);
+    el('rect',{x:14,y:14,width:92,height:92,rx:28,fill:'#05070A',stroke:`url(#${grad})`,'stroke-width':9},c);
+    el('ellipse',{cx:49,cy:54,rx:6.5,ry:9,fill:'#fff'},c);el('ellipse',{cx:71,cy:54,rx:6.5,ry:9,fill:'#fff'},c);
+    el('path',{d:'M30 88 C 34 80, 40 80, 44 88 C 48 80, 54 80, 60 88 C 66 80, 72 80, 76 88 C 80 80, 86 80, 90 88',fill:'none',stroke:`url(#${grad})`,'stroke-width':7,'stroke-linecap':'round'},c);}
+  markC('markC','rimNight');markC('markC2','rimNight');markC('markC3','rimPost');markC('markC4','rimNight');
+})();
+
+/* ---------- stamps ---------- */
+(function(){
+  const box=document.getElementById('stamps');
+  [["DENIED","#FF2D75",-7],["CLEARED","#B8FF3C",4],["FROZEN","#6D86A8",-3],["RECEIVED","#F4A23A",6],["VOID","#A35CFF",-5]].forEach(([t,c,r])=>{
+    const s=el('svg',{viewBox:'0 0 220 90',style:`color:${c};transform:rotate(${r}deg)`},box);
+    const g=el('g',{filter:'url(#stampInk)'},s);
+    el('use',{href:'#stampFrame',width:220,height:90},g);
+    const tx=el('text',{x:110,y:61,'text-anchor':'middle','font-family':'Bricolage Grotesque','font-weight':800,'font-size':44,'letter-spacing':3,fill:'currentColor',style:"font-variation-settings:'wdth' 75,'opsz' 72"},g);tx.textContent=t;
+  });
+})();
+
+/* goo with an outline: the same blobs drawn twice through the metaball filter, once grown for the rim */
+function gooLayer(parent, shapes, fill, grow){
+  const g=el('g',{filter:'url(#goo)',fill},parent);
+  shapes.forEach(sh=>{
+    if(sh.t==='rect')el('rect',{x:sh.x-grow,y:sh.y-grow,width:sh.w+grow*2,height:sh.h+grow*2,rx:sh.r+grow},g);
+    else if(sh.t==='circle')el('circle',{cx:sh.x,cy:sh.y,r:sh.r+grow},g);
+    else if(sh.t==='drip')el('rect',{x:sh.x-sh.w/2-grow,y:sh.y-grow,width:sh.w+grow*2,height:sh.h+grow*2,rx:sh.w/2+grow},g);
+  });
+  return g;
+}
+
+/* ---------- nav concept ---------- */
+(function(){
+  const s=document.getElementById('navArt');
+  el('rect',{width:1200,height:190,fill:'#090D13'},s);
+  const shapes=[
+    {t:'rect',x:150,y:44,w:900,h:68,r:34},
+    // corner drips: hang from the lower curve of each end
+    {t:'drip',x:200,y:92,w:22,h:44},{t:'circle',x:200,y:140,r:12},
+    {t:'drip',x:226,y:96,w:12,h:22},
+    {t:'drip',x:1000,y:92,w:20,h:34},{t:'circle',x:1000,y:128,r:11},
+    {t:'drip',x:974,y:98,w:10,h:16},
+    // hover bulge: the pill reaches up toward the hovered link
+    {t:'circle',x:560,y:46,r:24},{t:'circle',x:560,y:30,r:12},
+  ];
+  gooLayer(s,shapes,'url(#rimNightUS)',2.2);
+  gooLayer(s,shapes,'#141C27',0);
+  // a drop that just pinched off
+  el('ellipse',{cx:200,cy:176,rx:7,ry:9,fill:'url(#rimNightUS)'},s);
+  el('ellipse',{cx:200,cy:176,rx:5,ry:7,fill:'#141C27'},s);
+  el('ellipse',{cx:197,cy:172,rx:1.6,ry:2.4,fill:'#E6EDF2',opacity:.55},s);
+  // peekers
+  el('use',{href:'#peek',width:64,height:42,x:0,y:0,transform:'translate(930 6)'},s);
+  el('use',{href:'#peek',width:52,height:34,x:0,y:0,transform:'translate(226 14) rotate(-6)'},s);
+  // logo + links
+  const lg=el('svg',{x:176,y:56,width:44,height:44,viewBox:'0 0 120 120'},s);
+  el('rect',{x:14,y:14,width:92,height:92,rx:28,fill:'#05070A',stroke:'url(#rimNight)','stroke-width':9},lg);
+  el('ellipse',{cx:49,cy:54,rx:6.5,ry:9,fill:'#fff'},lg);el('ellipse',{cx:71,cy:54,rx:6.5,ry:9,fill:'#fff'},lg);
+  el('path',{d:'M30 88 C 34 80, 40 80, 44 88 C 48 80, 54 80, 60 88 C 66 80, 72 80, 76 88 C 80 80, 86 80, 90 88',fill:'none',stroke:'url(#rimNight)','stroke-width':7,'stroke-linecap':'round'},lg);
+  const t=el('text',{x:232,y:86,'font-family':'Bricolage Grotesque','font-weight':800,'font-size':22,fill:'#E6EDF2',style:"font-variation-settings:'wdth' 80"},s);t.textContent='Minute Book';
+  [["The Board",410],["The Ledger",560],["Poke the Gate",710],["The Case",850],["Errata",960]].forEach(([n,x],i)=>{const e=el('text',{x,y:85,'text-anchor':'middle','font-family':'Bricolage Grotesque','font-weight':i==1?700:500,'font-size':17,fill:i==1?'#B8FF3C':'#C6CBD3'},s);e.textContent=n;});
+  el('circle',{cx:560,cy:98,r:3,fill:'#B8FF3C',filter:'url(#softGlow)'},s);
+})();
+
+/* ---------- footer concept: the hem ---------- */
+(function(){
+  const s=document.getElementById('footArt');
+  el('rect',{width:1200,height:300,fill:'#090D13'},s);
+  const R=rng(11);
+  // the hem: a body of sheet plus rounded drips of many lengths, merged by the goo filter
+  const shapes=[{t:'rect',x:-40,y:-40,w:1280,h:176,r:30}];
+  let x=10;
+  while(x<1200){
+    const long=R()<.5, w=long?22+R()*16:26+R()*30, h=long?40+R()*80:14+R()*26;
+    shapes.push({t:'drip',x:x+w/2,y:110,w,h:h+20});
+    if(long)shapes.push({t:'circle',x:x+w/2,y:130+h,r:w*.62});
+    x+=w*(.75+R()*.5);
+  }
+  const shade=el('g',{},s);
+  gooLayer(shade,shapes,'#0E1014',3);
+  const body=gooLayer(shade,shapes,'url(#hemGradUS)',0);
+  // folds run down into the longest drips
+  shapes.filter(sh=>sh.t==='circle').forEach(sh=>el('path',{d:`M${sh.x+R()*10-5} 20 C ${sh.x-8} 70, ${sh.x+6} 110, ${sh.x} ${sh.y-sh.r*.6}`,fill:'none',stroke:'#7C889C','stroke-width':2.2,opacity:.75,'stroke-linecap':'round'},s));
+  // highlight on each drip bulb
+  shapes.filter(sh=>sh.t==='circle').forEach(sh=>el('ellipse',{cx:sh.x-sh.r*.35,cy:sh.y-sh.r*.3,rx:sh.r*.22,ry:sh.r*.32,fill:'#F2F6FA',opacity:.6},s));
+  // drops mid-fall
+  [[312,256,6],[742,268,5],[1012,246,4.5]].forEach(([x,y,r])=>{el('path',{d:`M${x} ${y-r*2.4} C ${x+r*1.1} ${y-r*.4}, ${x+r*1.1} ${y+r}, ${x} ${y+r} C ${x-r*1.1} ${y+r}, ${x-r*1.1} ${y-r*.4}, ${x} ${y-r*2.4} Z`,fill:'#B9C3D1',stroke:'#0E1014','stroke-width':2},s);});
+  // sneakers, peeking out under the hem
+  [[560,284,-4],[662,286,5]].forEach(([x,y,r])=>{
+    const g=el('g',{transform:`rotate(${r} ${x} ${y})`},s);
+    el('path',{d:`M${x-36} ${y+2} C ${x-38} ${y-22}, ${x-6} ${y-30}, ${x+10} ${y-20} C ${x+26} ${y-16}, ${x+46} ${y-12}, ${x+48} ${y+2} Z`,fill:'#3A465A',stroke:'#0E1014','stroke-width':3,'stroke-linejoin':'round'},g);
+    el('path',{d:`M${x+10} ${y-20} C ${x+28} ${y-16}, ${x+46} ${y-12}, ${x+48} ${y+2} L ${x+22} ${y+2} C ${x+22} ${y-8}, ${x+16} ${y-16}, ${x+10} ${y-20} Z`,fill:'#E6EDF2',stroke:'#0E1014','stroke-width':2.4,'stroke-linejoin':'round'},g);
+    el('rect',{x:x-40,y:y+1,width:92,height:9,rx:4.5,fill:'#E6EDF2',stroke:'#0E1014','stroke-width':2.6},g);
+    el('path',{d:`M${x-12} ${y-20} l9 7 M${x-3} ${y-23} l9 7 M${x+6} ${y-24} l8 6`,stroke:'#E6EDF2','stroke-width':2.4,'stroke-linecap':'round'},g);
+  });
+  // laundry-label fine print
+  const lab=el('g',{transform:'translate(70 36)'},s);
+  el('rect',{width:330,height:78,rx:6,fill:'#E6EDF2',stroke:'#0E1014','stroke-width':2,opacity:.95},lab);
+  [["MINUTE BOOK · Apache-2.0",22],["contains: logcat-color @4109ad3a (Apache-2.0)",40],["ledger head 3e46a10d… · replay OK",56],["do not iron · do not remove hook",72]].forEach(([t,y])=>{const e=el('text',{x:12,y,'font-family':'JetBrains Mono','font-size':11,fill:'#0E1014'},lab);e.textContent=t;});
+})();
+
+/* ---------- motion: real spring curves ---------- */
+(function(){
+  const box=document.getElementById('motion');
+  function spring(k,c,m){const pts=[];let x=0,v=0,dt=1/240;for(let t=0;t<=1.2;t+=dt){const a=(-k*(x-1)-c*v)/m;v+=a*dt;x+=v*dt;pts.push([t,x]);}return pts;}
+  // settle time: last moment the spring is more than 2% away from rest; overshoot: peak above 1
+  function stats(k,c,m){let x=0,v=0,dt=1/1000,last=0,peak=0;for(let t=0;t<=3;t+=dt){const a=(-k*(x-1)-c*v)/m;v+=a*dt;x+=v*dt;if(Math.abs(x-1)>.02)last=t;peak=Math.max(peak,x);}
+    return `settles ${Math.round(last*1000)} ms · overshoot ${Math.max(0,(peak-1)*100).toFixed(1)}%`;}
+  const rules=[
+    ["Slam","Stamps hit hard, overshoot into the paper, and settle. Squash on contact, 1 frame of screen shake.",900,34,1,"#FF2D75","k 900 · c 34"],
+    ["Snap","UI controls: buttons, toggles, dialog in. Fast, one small overshoot.",420,30,1,"#B8FF3C","k 420 · c 30"],
+    ["Drift","Ghosts and goo. Heavy, lazy, overshoots and floats back.",120,11,1,"#A35CFF","k 120 · c 11"],
+    ["Eyes first","Before anything moves toward you, its eyes look first: they lead the body by 80 ms.",600,40,1,"#E6EDF2","k 600 · c 40"],
+    ["Goo obeys speed","Drips stretch with scroll velocity and pinch off past 1800 px/s. Nothing stretches at rest.",200,14,1,"#6D86A8","k 200 · c 14 · stretch = clamp(v / 1800)"],
+    ["Earned warm-up","Night to Pumpkin only on a real event. Palette blend in the shader, postman lands mid-blend.",60,15.5,1,"#F4A23A","k 60 · c 15.5 · critically damped"],
+  ];
+  rules.forEach(([name,desc,k,c,m,col,params])=>{
+    const p=document.createElement('div');p.className='panel';
+    p.innerHTML=`<h3>${name}</h3><p>${desc}</p>`;
+    const s=el('svg',{viewBox:'0 0 300 96',preserveAspectRatio:'none'},p);
+    el('path',{d:'M0 72 L300 72',stroke:'#243040','stroke-dasharray':'3 4'},s);
+    el('path',{d:'M0 24 L300 24',stroke:'#243040','stroke-dasharray':'3 4'},s);
+    const pts=spring(k,c,m).map(([t,x])=>`${(t/1.2*300).toFixed(1)},${(72-x*48).toFixed(1)}`).join(' ');
+    el('polyline',{points:pts,fill:'none',stroke:col,'stroke-width':2.4,filter:'url(#softGlow)'},s);
+    const q=document.createElement('div');q.className='params';q.textContent=params+' · '+stats(k,c,m);p.appendChild(q);
+    box.appendChild(p);
+  });
+})();
+</script>
+</body>
+</html>
