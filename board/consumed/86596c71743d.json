@@ -1,0 +1,8 @@
+{
+  "id": "86596c71743d",
+  "minute": 3,
+  "path": ".kiro/specs/revival/requirements.md",
+  "pre_image": "353c16e5bfdc5bf9c9c29664f54c04af14bc27c5e22d35a59c347482317d1611",
+  "reason": "mandate v4: allow running the revived program itself from the project virtual environments (needed for the demo and README instructions)",
+  "ts": 1796333587.5733433
+}

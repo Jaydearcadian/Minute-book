@@ -52,7 +52,9 @@ denies everything (fail closed).
     ".venv312/bin/python -m unittest",
     ".venv313/bin/python -m unittest",
     "../.venv312/bin/python -m unittest",
-    "../.venv313/bin/python -m unittest"
+    "../.venv313/bin/python -m unittest",
+    ".venv312/bin/python revived/logcat-color",
+    ".venv313/bin/python revived/logcat-color"
   ]
 }
 ```

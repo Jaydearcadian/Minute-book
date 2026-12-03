@@ -1,0 +1,73 @@
+{
+  "mandate_sha256": "b1fdfe3e5f9c120ccb78f8ea8217ad6af5eb3a5bf96f3465ae2f033fe840bece",
+  "prev": "11ff59da14c9508bf08cb23092c99dd7f7b00ee13e84de251c7afa95379cd43f",
+  "reason": "allow running the revived program from the project virtual environments",
+  "rules": {
+    "controlled": [
+      "revived/**",
+      "board/*.py",
+      "docs/**",
+      ".kiro/steering/**",
+      ".kiro/specs/**"
+    ],
+    "frozen": [
+      "vendor/**",
+      ".kiro/hooks/**",
+      "board/minutes/**",
+      "board/clearances/**",
+      "board/consumed/**",
+      "board/ledger.jsonl",
+      "/projects/.kiro/**"
+    ],
+    "git_subcommands": [
+      "status",
+      "log",
+      "diff",
+      "show",
+      "add",
+      "commit",
+      "rev-parse",
+      "ls-files",
+      "branch",
+      "remote",
+      "push",
+      "fetch",
+      "init"
+    ],
+    "ignore": [
+      "revived/test/.filter_results"
+    ],
+    "operator_commands": [
+      "python3 board/cli.py"
+    ],
+    "readonly_programs": [
+      "cat",
+      "ls",
+      "head",
+      "tail",
+      "grep",
+      "wc",
+      "diff",
+      "sha256sum",
+      "pwd",
+      "echo"
+    ],
+    "test_commands": [
+      "python3 -m pytest",
+      "python3 -m unittest",
+      "python3.12 -m unittest",
+      "python3.13 -m unittest",
+      "/root/.pyenv/versions/3.12.13/bin/python -m unittest",
+      "/root/.pyenv/versions/3.13.13/bin/python -m unittest",
+      ".venv312/bin/python -m unittest",
+      ".venv313/bin/python -m unittest",
+      "../.venv312/bin/python -m unittest",
+      "../.venv313/bin/python -m unittest",
+      ".venv312/bin/python revived/logcat-color",
+      ".venv313/bin/python revived/logcat-color"
+    ]
+  },
+  "sha256": "2c54ca7bcbbbed8fdfabe53dcf608e9cee7f6cf25b3f1ecfd908eb15b8a41f13",
+  "ts": 1796333598.253759,
+  "version": 4
+}
