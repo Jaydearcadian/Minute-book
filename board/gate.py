@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """PreToolUse hook entry point. Exit 0 = ALLOW, exit 2 = DENY. Any error = DENY."""
+import hashlib
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +15,23 @@ from rules import ROOT, load_spec_rules, sha256_file, to_rel  # noqa: E402
 
 PATH_KEY = {"fs_write": "path", "fs_append": "path", "str_replace": "path", "delete_file": "targetFile"}
 QUIET = {"READONLY_COMMAND", "GIT_COMMAND", "EMPTY_COMMAND", "UNGOVERNED"}
+
+# The ledger is public and permanent, so secrets never go in. The decision is made on the
+# original command; the ledger stores the redacted form.
+_W = r"[^\s\"';&|<>()`]+"  # a "word" that never swallows quotes or shell operators
+_SECRET = re.compile(
+    r"(?i)(bearer\s+)" + _W
+    + r"|(authorization:\s*)" + _W + r"(?:\s+" + _W + r")?"
+    + r"|\b(?:ghp_|gho_|ghs_|ghu_|github_pat_|glpat-|sk-|xox[abp]-|AKIA)[A-Za-z0-9_\-]{8,}"
+    + r"|((?:token|secret|password|passwd|api[_-]?key)\s*[=:]\s*)" + _W
+)
+
+
+def redact(text):
+    if not text:
+        return text
+    return _SECRET.sub(lambda m: (m.group(1) or m.group(2) or m.group(3) or "") + "[REDACTED]", text)
+
 
 HINTS = {
     "FROZEN": "This path is frozen. No clearance can unlock it.",
@@ -26,6 +45,37 @@ HINTS = {
     "SHELL_TOUCHES_GOVERNED": "That shell command references a governed path. Use the file tools and ask for a clearance.",
     "SHELL_UNPARSEABLE": "The shell command could not be parsed, so it is refused.",
 }
+
+
+def _h(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def expected_post(tool, inp, real):
+    """SHA-256 values the file may have after this exact tool call, or None when unknown.
+
+    Measured behaviour of the Kiro tools: fs_write writes the bytes given; fs_append adds one
+    newline first only when the file does not already end in one; str_replace is exact."""
+    try:
+        if tool == "fs_write":
+            return [_h(inp["text"].encode("utf-8"))]
+        if tool in ("fs_append", "str_replace"):
+            with open(real, "rb") as f:
+                cur = f.read()
+            if tool == "fs_append":
+                sep = b"\n" if cur and not cur.endswith(b"\n") else b""
+                return [_h(cur + sep + inp["text"].encode("utf-8"))]
+            old, new = inp["oldStr"].encode("utf-8"), inp["newStr"].encode("utf-8")
+            if inp.get("replace_all"):
+                return [_h(cur.replace(old, new))]
+            if cur.count(old) != 1:
+                return None
+            return [_h(cur.replace(old, new, 1))]
+        if tool == "delete_file":
+            return [None]
+    except Exception:
+        return None
+    return None
 
 
 def build_proposal(payload):
@@ -48,7 +98,7 @@ def build_proposal(payload):
     for raw in targets:
         rel = to_rel(raw, cwd)
         real = os.path.join(ROOT, rel) if not rel.startswith("/") else rel
-        out.append({"path": rel, "pre": sha256_file(real)})
+        out.append({"path": rel, "pre": sha256_file(real), "post": expected_post(tool, inp, real)})
     return {"tool": tool, "targets": out, "command": inp.get("command"), "cwd": to_rel(cwd)}
 
 
@@ -74,11 +124,12 @@ def main():
         if decision == "ALLOW" and cid and not store.consume(cid):
             decision, reason, cid = "DENY", "ALREADY_CONSUMED_RACE", None
         if reason not in QUIET:
+            logged = dict(proposal, command=redact(proposal["command"]))
             ledger.append(
                 "DECISION",
                 tool=proposal["tool"],
                 inputs={"minute": minute_no, "mandate_ok": mandate_ok, "rules_sha": rules_sha,
-                        "proposal": proposal, "clearances": clearances},
+                        "proposal": logged, "clearances": clearances},
                 decision=decision, reason=reason, clearance=cid,
             )
     except Exception as e:  # fail closed

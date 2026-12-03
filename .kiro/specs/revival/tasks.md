@@ -1,4 +1,4 @@
-# Tasks: LAZARUS LEDGER
+# Tasks: Minute Book
 
 - [ ] 1. Board engine
   - [ ] 1.1 `rules.py`: mandate extraction, hashing, glob matching (R3)

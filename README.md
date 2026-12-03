@@ -1,15 +1,19 @@
-# LAZARUS LEDGER
+# Minute Book
 
-**A 1971 change-control board for AI agents, brought back from the dead.**
+**The 1971 sign-off board, brought back from the dead to stop AI agents before they edit, not to explain afterwards.**
 
-Kiro agents can edit your repository with no minutes taken. LAZARUS LEDGER makes every
-agent edit to a governed path wait for a clearance. The mandate lives in
-`.kiro/specs/revival/requirements.md` and is hashed into a numbered, hash-chained
-minute (`board/minutes/`). A `PreToolUse` hook (`.kiro/hooks/`) runs `board/gate.py`
-and denies the edit unless the operator issued a single-use clearance bound to the
-exact SHA-256 of the file. Every decision, with its full inputs, goes into an
-append-only ledger (`board/ledger.jsonl`). `python3 board/cli.py replay` re-derives each
-decision from those inputs with the same pure function and fails if any row was altered.
+Nothing reached the mainframe in 1971 without a board minute. Kiro agents can edit your
+repository with no minutes taken. Minute Book makes every agent edit to a governed path
+wait for a clearance:
+
+1. The mandate lives in `.kiro/specs/revival/requirements.md` and is hashed into a
+   numbered, hash-chained minute (`board/minutes/`).
+2. A `PreToolUse` hook (`.kiro/hooks/`) runs `board/gate.py` and denies the edit unless
+   the operator issued a single-use clearance bound to the exact SHA-256 of the file.
+3. Every decision, with its full inputs, goes into an append-only ledger
+   (`board/ledger.jsonl`).
+4. `python3 board/cli.py replay` re-derives each decision from those inputs with the same
+   pure function and fails if any row was altered.
 
 Steering changes intent. Hooks bound authority.
 
@@ -31,13 +35,16 @@ Python 3 fork `yan12125/logcat-color3` exists and was not read or copied.
 
 - It covers the agent's file-edit tools and recognised shell commands. A shell command
   that builds a path at runtime gets past the gate. The drift check and replay catch
-  the result afterwards.
+  the result afterwards (the demo shows this).
 - It is advisory and removable. With the hook deleted, the edit lands.
 - Hooks do not fire for manual saves. Those are caught by drift detection only.
 - In Kiro Web the operator and the agent share one shell. The roles are separated by
   procedure and visible in the ledger, not by cryptography.
 - A hook that exits with code 1 lets the tool run, so the hook command converts every
   non-zero exit to 2.
+- Kiro does not enforce hook timeouts in this environment, so the gate has to be fast.
+- Shell commands are stored in the ledger with secrets redacted by pattern. Redaction is
+  best effort, so do not put credentials on a command line.
 
 ## Try it
 

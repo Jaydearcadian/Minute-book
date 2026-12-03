@@ -4,6 +4,7 @@
   verify.py --hook   PostToolUse hook: record CONSEQUENCE rows, log new VIOLATION rows. Never blocks.
   verify.py          standalone: print every file that differs from the accepted state, exit 1 if any.
 """
+import fcntl
 import json
 import os
 import sys
@@ -74,20 +75,44 @@ def drift(rules, rows, only_new=True):
     return out
 
 
-def record_consequences(payload, rows):
+def reconcile(rows, payload):
+    """Attach a CONSEQUENCE row to every cleared edit that has happened but is not yet recorded.
+
+    Tool calls can run in parallel, so one call's hook may see another call's file change
+    before that call's own hook has run. A pending cleared edit is therefore reconciled when
+    (a) this hook belongs to that very tool call, or (b) its target already differs from the
+    pre-image the clearance was issued against. An edit that has not landed yet is left alone."""
     from gate import build_proposal
     tool = payload.get("tool_name")
-    prop = build_proposal(payload)
+    own = set()
+    if tool != "execute_bash":
+        own = {t["path"] for t in build_proposal(payload)["targets"]}
     done = {r["decision_seq"] for r in rows if r["type"] == "CONSEQUENCE"}
-    for t in prop["targets"]:
-        for r in reversed(rows):
-            if (r["type"] == "DECISION" and r["decision"] == "ALLOW" and r.get("clearance")
-                    and r["tool"] == tool and r["seq"] not in done
-                    and any(x["path"] == t["path"] for x in r["inputs"]["proposal"]["targets"])):
-                post = sha256_file(os.path.join(ROOT, t["path"])) if not t["path"].startswith("/") else t["pre"]
-                ledger.append("CONSEQUENCE", path=t["path"], post=post, clearance=r["clearance"],
-                              decision_seq=r["seq"], tool=tool)
+    for r in rows:
+        if not (r["type"] == "DECISION" and r["decision"] == "ALLOW" and r.get("clearance") and r["seq"] not in done):
+            continue
+        for t in r["inputs"]["proposal"]["targets"]:
+            p = t["path"]
+            real = p if p.startswith("/") else os.path.join(ROOT, p)
+            cur = sha256_file(real)
+            exp = t.get("post")
+            landed = (cur in exp) if exp is not None else (cur != t["pre"])
+            finished_unchanged = r["tool"] == tool and p in own and cur == t["pre"]
+            if landed or finished_unchanged:
+                ledger.append("CONSEQUENCE", path=p, post=cur, clearance=r["clearance"],
+                              decision_seq=r["seq"], tool=r["tool"])
+                done.add(r["seq"])
                 break
+
+
+def hook_main(rules):
+    payload = json.load(sys.stdin)
+    with open(os.path.join(ROOT, "board", ".lock"), "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        reconcile(ledger.read_all(), payload)
+        for d in drift(rules, ledger.read_all()):
+            ledger.append("VIOLATION", path=d["path"], expected=d["expected"], actual=d["actual"],
+                          tool=payload.get("tool_name"))
 
 
 def main():
@@ -101,14 +126,7 @@ def main():
     rules = minute["rules"]
     if hook:
         try:
-            payload = json.load(sys.stdin)
-            rows = ledger.read_all()
-            if payload.get("tool_name") != "execute_bash":
-                record_consequences(payload, rows)
-                rows = ledger.read_all()
-            for d in drift(rules, rows):
-                ledger.append("VIOLATION", path=d["path"], expected=d["expected"], actual=d["actual"],
-                              tool=payload.get("tool_name"))
+            hook_main(rules)
         except Exception as e:
             sys.stderr.write("drift check error (not blocking): %r\n" % (e,))
         sys.exit(0)

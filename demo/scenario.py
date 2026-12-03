@@ -89,6 +89,21 @@ def main():
     rc, _, err = gate("fs_write", path=target, text="x")
     step("clearance from minute 1 is stale after minute 2", denied(rc, err, "STALE_MANDATE"))
 
+    # two cleared edits whose tool calls overlap, with their post-hooks finishing in reverse order
+    other = os.path.join(root, "revived", "MANIFEST.in")
+    cli("clear", "revived/README.md", "--reason", "parallel edit A")
+    cli("clear", "revived/MANIFEST.in", "--reason", "parallel edit B")
+    rc_a, _, _ = gate("fs_write", path=target, text="A\n")
+    rc_b, _, _ = gate("fs_write", path=other, text="B\n")
+    open(target, "w").write("A\n")
+    open(other, "w").write("B\n")
+    post("fs_write", path=other, text="B\n")
+    post("fs_write", path=target, text="A\n")
+    rows = [json.loads(l) for l in open(os.path.join(root, "board", "ledger.jsonl"))]
+    cons = [r for r in rows if r["type"] == "CONSEQUENCE" and r.get("decision_seq") and r["path"] in ("revived/README.md", "revived/MANIFEST.in")]
+    step("overlapping cleared edits finishing out of order raise no false violation",
+         rc_a == 0 and rc_b == 0 and not [r for r in rows if r["type"] == "VIOLATION"] and len(cons) >= 2)
+
     cli("clear", "revived/README.md", "--reason", "edit 4 (fresh)")
     results_race = []
 
@@ -124,6 +139,11 @@ def main():
     rows = [json.loads(l) for l in open(os.path.join(root, "board", "ledger.jsonl"))]
     viol = [r for r in rows if r["type"] == "VIOLATION"]
     step("one violation row per distinct change, not one per call", len(viol) == 1, "%d row(s)" % len(viol))
+
+    secret = "TopSecretValue12345"
+    rc, _, _ = gate("execute_bash", command='curl -H "Authorization: Bearer %s" https://example.com/x; export API_KEY=%s' % (secret, secret))
+    ledger_text = open(os.path.join(root, "board", "ledger.jsonl")).read()
+    step("secrets in a shell command never reach the ledger", secret not in ledger_text and "[REDACTED]" in ledger_text)
 
     rc, _, err = sh(root, "board/gate.py", stdin="not json")
     step("garbage input to the gate fails closed", rc == 2)

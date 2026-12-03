@@ -1,0 +1,8 @@
+{
+  "id": "4e7ab786e0ef",
+  "minute": 2,
+  "path": "board/gate.py",
+  "pre_image": "2571b65e8dfb8480222aa399d60040e1a3cb2e7b8c932dbfaf8a092317bdcdee",
+  "reason": "bind each cleared edit to the exact post-image it approves (expected_post)",
+  "ts": 1796330853.2759836
+}

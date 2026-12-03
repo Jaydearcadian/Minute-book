@@ -1,0 +1,8 @@
+{
+  "id": "13fb7a5a1820",
+  "minute": 2,
+  "path": "board/gate.py",
+  "pre_image": "284edd812f64a4fe018880ffe1ee865542040943c474ec9ea4df47d9b06fe6f0",
+  "reason": "redact secrets from shell commands before they are written to the public ledger",
+  "ts": 1796330701.5339177
+}

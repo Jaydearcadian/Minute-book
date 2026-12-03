@@ -1,0 +1,8 @@
+{
+  "id": "fa0b1e2abffb",
+  "minute": 2,
+  "path": "board/gate.py",
+  "pre_image": "4d127ab4a4150596d635d1f217301f9ddd2d727c615961f3fcd41fe9829dd93d",
+  "reason": "fix redaction regex: never consume quote characters so the stored command still parses on replay",
+  "ts": 1796330733.5810323
+}

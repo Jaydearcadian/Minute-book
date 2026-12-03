@@ -1,9 +1,9 @@
-# Requirements: LAZARUS LEDGER (the resurrected change-control board)
+# Requirements: Minute Book (the resurrected change-control board)
 
 ## Introduction
 
 In 1971 nothing reached the mainframe without a board minute. AI agents now edit
-production code with no minutes at all. LAZARUS LEDGER resurrects the sign-off board
+production code with no minutes at all. Minute Book resurrects the sign-off board
 for agents: every agent edit to a controlled path needs a versioned mandate, a
 single-use clearance bound to the exact file contents, and a ledger entry that anyone
 can replay.

@@ -1,0 +1,8 @@
+{
+  "id": "c4c5c8724b3b",
+  "minute": 2,
+  "path": "board/verify.py",
+  "pre_image": "c8f40a583ddcf7cbb7e23ef180cf90df1ca5429fff5e98266f6de13deefd5fc9",
+  "reason": "fix false violations when parallel tool calls finish out of order: reconcile all pending cleared edits under a lock",
+  "ts": 1796330783.4526932
+}

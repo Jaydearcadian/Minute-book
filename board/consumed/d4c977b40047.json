@@ -1,0 +1,8 @@
+{
+  "id": "d4c977b40047",
+  "minute": 2,
+  "path": "board/verify.py",
+  "pre_image": "1d831b7275cb599c3659b9cbe95c0ec1e87683e65dc878dfcbb023633b966b2a",
+  "reason": "accept a consequence only when the file matches the approved post-image; stop pending edits absorbing later bypasses",
+  "ts": 1796330853.289285
+}

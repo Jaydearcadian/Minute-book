@@ -4,7 +4,7 @@ import os
 this_dir = os.path.abspath(os.path.dirname(__file__))
 top_dir = os.path.dirname(this_dir)
 logcat_color = os.path.join(top_dir, "logcat-color")
-execfile(logcat_color)
+exec(compile(open(logcat_color, "rb").read(), logcat_color, "exec"))
 
 filter_results = os.path.join(this_dir, ".filter_results")
 mock_adb = os.path.join(this_dir, "mock-adb")

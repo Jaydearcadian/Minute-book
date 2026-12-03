@@ -2,7 +2,7 @@
 inclusion: always
 ---
 
-# LAZARUS LEDGER: product steering
+# Minute Book: product steering
 
 **Steering changes intent. Hooks bound authority.** This file tells you what we are
 building. It cannot grant you permission to edit anything. Permission comes only from

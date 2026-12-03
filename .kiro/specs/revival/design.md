@@ -1,4 +1,4 @@
-# Design: LAZARUS LEDGER
+# Design: Minute Book
 
 ## Overview
 
