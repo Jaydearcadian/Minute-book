@@ -1,0 +1,8 @@
+{
+  "id": "591658557c89",
+  "minute": 2,
+  "path": "docs/.nojekyll",
+  "pre_image": null,
+  "reason": "Pages without Actions: skip the Jekyll build so the static report deploys from the branch",
+  "ts": 1796331516.7024932
+}
