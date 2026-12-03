@@ -1,0 +1,8 @@
+{
+  "id": "97c4a01b4472",
+  "minute": 2,
+  "path": "revived/test/mock-adb",
+  "pre_image": "dd7c8b1521c6083dd04e80248bfa782efee7d98cf3a8b5dd5149515fc6ce45b4",
+  "reason": "CR1 step 2d: dict.iteritems removed in Python 3 (2 of 3)",
+  "ts": 1796332483.8156457
+}

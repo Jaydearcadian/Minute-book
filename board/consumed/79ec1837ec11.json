@@ -1,0 +1,8 @@
+{
+  "id": "79ec1837ec11",
+  "minute": 2,
+  "path": "revived/logcatcolor/reader.py",
+  "pre_image": "9a1934ea4230582b2711d123952adee5d10ad2982033fcf85e756c2b46378880",
+  "reason": "CR1 step 2b: replace asyncore/asynchat (removed in Python 3.12) with a selectors-based line reader",
+  "ts": 1796332404.567952
+}

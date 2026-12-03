@@ -11,7 +11,7 @@ mock_adb = os.path.join(this_dir, "mock-adb")
 
 class MockObject(object):
     def __init__(self, **kwargs):
-        for key, value in kwargs.iteritems():
+        for key, value in kwargs.items():
             setattr(self, key, value)
 
 class MockAdbLogcatColor(LogcatColor):

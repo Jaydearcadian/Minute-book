@@ -1,0 +1,8 @@
+{
+  "id": "33da207e018d",
+  "minute": 2,
+  "path": "revived/logcatcolor/column.py",
+  "pre_image": "5325cf9703ae68b10c185e346cd7f1b85ba446035f43f2826faa68e88f13b23e",
+  "reason": "CR1 step 2c: StringIO.StringIO becomes io.StringIO (2 of 3)",
+  "ts": 1796332482.507238
+}

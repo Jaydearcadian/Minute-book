@@ -1,0 +1,8 @@
+{
+  "id": "86475e9ba979",
+  "minute": 2,
+  "path": "revived/logcatcolor/format.py",
+  "pre_image": "68add090bd547c0df6893ed5f58dae560723d8f96dc2a90e9ba3fc41a6b90a14",
+  "reason": "CR1 step 2c: dict.iteritems removed in Python 3 (1 of 2)",
+  "ts": 1796332404.6082768
+}

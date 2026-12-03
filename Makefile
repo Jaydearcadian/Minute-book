@@ -14,5 +14,5 @@ replay:
 verify:
 	$(PY) board/cli.py verify
 
-test:        ## run the revived program's ported test suite
-	cd revived && $(PY) -m unittest discover -s test -p '*_test.py'
+test:        ## run the revived program's ported test suite on Python 3.12 and 3.13
+	$(PY) demo/run_suite.py .venv312 .venv313

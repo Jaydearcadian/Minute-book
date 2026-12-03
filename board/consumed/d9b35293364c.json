@@ -1,0 +1,8 @@
+{
+  "id": "d9b35293364c",
+  "minute": 2,
+  "path": "revived/logcatcolor/column.py",
+  "pre_image": "4c52e9c7f895e0c8e5138ddefed97ab6cf5605ff84036811bef655fff9a3468a",
+  "reason": "CR1 step 2c: StringIO module removed; import io (1 of 3)",
+  "ts": 1796332405.7867265
+}

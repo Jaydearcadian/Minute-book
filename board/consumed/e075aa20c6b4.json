@@ -1,0 +1,8 @@
+{
+  "id": "e075aa20c6b4",
+  "minute": 2,
+  "path": "revived/logcatcolor/config.py",
+  "pre_image": "8e45c88ed1923dfdcf6d01121fea34ce6fb650c7d0463e36b8ffe7962919d42e",
+  "reason": "CR1 step 2c: execfile removed in Python 3 (1 of 2)",
+  "ts": 1796332406.4856586
+}

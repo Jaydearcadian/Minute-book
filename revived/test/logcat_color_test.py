@@ -1,7 +1,7 @@
 import common
 import json
 import os
-from StringIO import StringIO
+from io import StringIO
 from subprocess import Popen, PIPE
 import sys
 import tempfile
@@ -62,9 +62,11 @@ class LogcatColorTest(unittest.TestCase):
             if piped_path:
                 piped_debug = " < %s" % piped_path
 
-            print " ".join(args) + piped_debug
+            print(" ".join(args) + piped_debug)
 
-        self.proc = Popen(args, stdout=PIPE, stderr=PIPE, stdin=PIPE, **kwargs)
+        # run the program under the same interpreter as the tests, with text-mode pipes
+        self.proc = Popen([sys.executable] + args, stdout=PIPE, stderr=PIPE,
+                          stdin=PIPE, universal_newlines=True, **kwargs)
         self.out, self.err = self.proc.communicate(piped)
 
         self.filter_results = common.read_filter_results()
@@ -72,7 +74,7 @@ class LogcatColorTest(unittest.TestCase):
             os.unlink(common.filter_results)
 
         if self.DEBUG and self.err:
-            print >>sys.stderr, self.err
+            print(self.err, file=sys.stderr)
 
     @logcat_color_test(piped=BRIEF_LOG)
     def test_piped_input(self):
@@ -171,11 +173,11 @@ class LogcatColorTest(unittest.TestCase):
         results = json.loads(open(tmpout, "r").read())
         self.assertEqual(len(results), 6)
 
-        logcat_results = filter(lambda d: d["command"] == "logcat", results)
+        logcat_results = list(filter(lambda d: d["command"] == "logcat", results))
         self.assertEqual(len(logcat_results), 3)
 
-        wait_results = filter(lambda d: d["command"] == "wait-for-device", results)
-        self.assertEquals(len(wait_results), 3)
+        wait_results = list(filter(lambda d: d["command"] == "wait-for-device", results))
+        self.assertEqual(len(wait_results), 3)
 
         for r in results:
             self.assertEqual(r["serial"], "serial123")

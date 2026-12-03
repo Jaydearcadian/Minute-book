@@ -1,0 +1,8 @@
+{
+  "id": "66302ffefc94",
+  "minute": 2,
+  "path": "revived/logcat-color",
+  "pre_image": "21111da7a49fec1bab046fef723415a20ae785b1756674a6707e24ed80d5a8f0",
+  "reason": "CR1 step 2b: use the new reader loop instead of asyncore; bytes for ioctl; python3 shebang",
+  "ts": 1796332404.5883503
+}

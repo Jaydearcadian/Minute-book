@@ -1,0 +1,8 @@
+{
+  "id": "3e4b6e6003bb",
+  "minute": 2,
+  "path": "revived/test/common.py",
+  "pre_image": "f5dd335bc9d0c337ea94d94f749dc3e191acd20dafbfb2a360a399985e25cb31",
+  "reason": "CR1 step 2d: dict.iteritems removed in Python 3",
+  "ts": 1796332407.0833817
+}

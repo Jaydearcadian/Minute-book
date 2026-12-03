@@ -6,28 +6,61 @@ Licensed under the Apache License, Version 2.0
 
 Logcat I/O stream readers and helpers
 """
-import asyncore
-import asynchat
-from cStringIO import StringIO
+import errno
 import fcntl
-import inspect
 from logcatcolor.format import Format, detect_format
 from logcatcolor.layout import Layout
 import os
+import selectors
 import sys
 import traceback
 
-# Parts copied from asyncore.file_dispatcher
-class FileLineReader(asynchat.async_chat):
-    LINE_TERMINATOR = "\n"
+# asyncore and asynchat were removed in Python 3.12. What logcat-color used them for
+# is small: non-blocking reads from a file descriptor, one callback per complete line,
+# and a loop that runs until every reader has reached end of input. This is that,
+# on top of the selectors module.
+_readers = []
+
+def _make_selector():
+    # poll and select accept regular files (for --input FILE); epoll refuses them.
+    for name in ("PollSelector", "SelectSelector"):
+        cls = getattr(selectors, name, None)
+        if cls is not None:
+            return cls()
+    raise RuntimeError("no usable selector available")
+
+def loop():
+    """Run until every registered reader has reached end of input."""
+    sel = _make_selector()
+    registered = set()
+    try:
+        while _readers:
+            for reader in list(_readers):
+                if reader not in registered:
+                    sel.register(reader.fd, selectors.EVENT_READ, reader)
+                    registered.add(reader)
+
+            for key, _ in sel.select():
+                key.data.handle_read()
+
+            for reader in list(registered):
+                if reader.closed:
+                    sel.unregister(reader.fd)
+                    registered.discard(reader)
+                    _readers.remove(reader)
+    finally:
+        sel.close()
+
+class FileLineReader(object):
+    LINE_TERMINATOR = b"\n"
+    READ_SIZE = 65536
 
     def __init__(self, fd):
-        asynchat.async_chat.__init__(self)
-        self.connected = True
-        self.log_buffer = StringIO()
+        self.closed = False
+        self.log_buffer = b""
 
         self.set_file(fd)
-        self.set_terminator(self.LINE_TERMINATOR)
+        _readers.append(self)
 
     def set_file(self, fd):
         try:
@@ -36,28 +69,46 @@ class FileLineReader(asynchat.async_chat):
         except AttributeError:
             pass
 
-        self.socket = asyncore.file_wrapper(fd)
-        self._fileno = self.socket.fileno()
-        self.add_channel()
-
+        self.fd = fd
         flags = fcntl.fcntl(fd, fcntl.F_GETFL, 0)
         flags = flags | os.O_NONBLOCK
         fcntl.fcntl(fd, fcntl.F_SETFL, flags)
 
-    def collect_incoming_data(self, data):
-        self.log_buffer.write(data)
+    def handle_read(self):
+        try:
+            data = os.read(self.fd, self.READ_SIZE)
+        except OSError as e:
+            if e.errno in (errno.EAGAIN, errno.EWOULDBLOCK):
+                return
+            self.handle_close()
+            return
 
-    def found_terminator(self):
-        line = self.log_buffer.getvalue()
+        if not data:
+            self.handle_close()
+            return
+
+        # as with asynchat, a partial last line with no terminator is not delivered
+        lines = (self.log_buffer + data).split(self.LINE_TERMINATOR)
+        self.log_buffer = lines.pop()
+        for line in lines:
+            self.found_terminator(line)
+
+    def handle_close(self):
+        self.closed = True
+        self.on_close()
+
+    def on_close(self):
+        pass
+
+    def found_terminator(self, raw):
+        line = raw.decode("utf-8", "replace")
         try:
             self.process_line(line)
         except:
             traceback.print_exc()
             sys.exit(1)
 
-        self.log_buffer = StringIO()
-
-    def process_line(self):
+    def process_line(self, line):
         pass
 
 class LogcatReader(FileLineReader):
@@ -65,7 +116,6 @@ class LogcatReader(FileLineReader):
 
     def __init__(self, file, config, profile=None, format=None, layout=None,
                  writer=None, width=80):
-        FileLineReader.__init__(self, file)
         self.detect_lines = []
         self.config = config
         self.profile = profile
@@ -82,15 +132,20 @@ class LogcatReader(FileLineReader):
             LayoutType = Layout.TYPES[layout]
             self.layout = LayoutType(config, profile, width)
 
-    def __del__(self):
+        FileLineReader.__init__(self, file)
+
+    def on_close(self):
         # Clear the "detect" lines if we weren't able to detect a format
         if len(self.detect_lines) > 0 and not self.format:
-            self.format = BriefFormat()
+            self.format = Format.TYPES["brief"]()
             if not self.layout:
-                self.layout = BriefLayout()
+                self.layout = Layout.TYPES["brief"](self.config, self.profile,
+                    self.width)
 
             for line in self.detect_lines:
                 self.layout_line(line)
+
+            self.detect_lines = []
 
     def detect_format(self, line):
         if len(self.detect_lines) < self.DETECT_COUNT:

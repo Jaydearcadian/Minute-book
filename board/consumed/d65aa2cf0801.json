@@ -1,0 +1,8 @@
+{
+  "id": "d65aa2cf0801",
+  "minute": 3,
+  "path": "board/verify.py",
+  "pre_image": "499b920733651efbd10665d056381773a9346c653a583e72eeecc6650764e5b1",
+  "reason": "fix false violation: scan files before reading the ledger, so any approved edit visible on disk already has its decision row",
+  "ts": 1796332876.9896247
+}

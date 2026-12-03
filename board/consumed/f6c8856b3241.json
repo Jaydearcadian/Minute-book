@@ -1,0 +1,8 @@
+{
+  "id": "f6c8856b3241",
+  "minute": 2,
+  "path": "revived/logcatcolor/layout.py",
+  "pre_image": "04f3f9a2e2f5ca143b073aaa833a66acbfc1c8da9ed5a3f3406c54be2157e284",
+  "reason": "CR1 step 2c: cStringIO does not exist in Python 3; use io.StringIO",
+  "ts": 1796332405.1518757
+}

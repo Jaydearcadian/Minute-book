@@ -1,0 +1,71 @@
+{
+  "mandate_sha256": "59614bba64ed1932d9674ddf19b8029a5bb8909d75eba2b5ba8b863d4f07dac3",
+  "prev": "a87e68609d1b5bf77564e28b437328fe4e49acd3e71657f026064a94e13c33f6",
+  "reason": "allow the test suite to run from the project's Python 3.12 and 3.13 virtual environments",
+  "rules": {
+    "controlled": [
+      "revived/**",
+      "board/*.py",
+      "docs/**",
+      ".kiro/steering/**",
+      ".kiro/specs/**"
+    ],
+    "frozen": [
+      "vendor/**",
+      ".kiro/hooks/**",
+      "board/minutes/**",
+      "board/clearances/**",
+      "board/consumed/**",
+      "board/ledger.jsonl",
+      "/projects/.kiro/**"
+    ],
+    "git_subcommands": [
+      "status",
+      "log",
+      "diff",
+      "show",
+      "add",
+      "commit",
+      "rev-parse",
+      "ls-files",
+      "branch",
+      "remote",
+      "push",
+      "fetch",
+      "init"
+    ],
+    "ignore": [
+      "revived/test/.filter_results"
+    ],
+    "operator_commands": [
+      "python3 board/cli.py"
+    ],
+    "readonly_programs": [
+      "cat",
+      "ls",
+      "head",
+      "tail",
+      "grep",
+      "wc",
+      "diff",
+      "sha256sum",
+      "pwd",
+      "echo"
+    ],
+    "test_commands": [
+      "python3 -m pytest",
+      "python3 -m unittest",
+      "python3.12 -m unittest",
+      "python3.13 -m unittest",
+      "/root/.pyenv/versions/3.12.13/bin/python -m unittest",
+      "/root/.pyenv/versions/3.13.13/bin/python -m unittest",
+      ".venv312/bin/python -m unittest",
+      ".venv313/bin/python -m unittest",
+      "../.venv312/bin/python -m unittest",
+      "../.venv313/bin/python -m unittest"
+    ]
+  },
+  "sha256": "11ff59da14c9508bf08cb23092c99dd7f7b00ee13e84de251c7afa95379cd43f",
+  "ts": 1796332569.7090108,
+  "version": 3
+}

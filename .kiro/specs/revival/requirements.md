@@ -48,7 +48,11 @@ denies everything (fail closed).
     "python3.12 -m unittest",
     "python3.13 -m unittest",
     "/root/.pyenv/versions/3.12.13/bin/python -m unittest",
-    "/root/.pyenv/versions/3.13.13/bin/python -m unittest"
+    "/root/.pyenv/versions/3.13.13/bin/python -m unittest",
+    ".venv312/bin/python -m unittest",
+    ".venv313/bin/python -m unittest",
+    "../.venv312/bin/python -m unittest",
+    "../.venv313/bin/python -m unittest"
   ]
 }
 ```

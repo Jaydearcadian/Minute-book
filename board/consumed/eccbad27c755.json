@@ -1,0 +1,8 @@
+{
+  "id": "eccbad27c755",
+  "minute": 2,
+  "path": "revived/test/logcat_color_test.py",
+  "pre_image": "0ab4c388d43d3564d9da1b079615631d5207b85ca847f8b5a0748f2a516f02ef",
+  "reason": "CR1 step 2d: port the test module (print, text-mode pipes, filter, assertEquals, run under the current interpreter)",
+  "ts": 1796332407.788301
+}

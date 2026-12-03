@@ -61,9 +61,10 @@ def accepted_state(rows):
     return expected, flagged
 
 
-def drift(rules, rows, only_new=True):
+def drift(rules, rows, only_new=True, current=None):
     expected, flagged = accepted_state(rows)
-    current = watched(rules)
+    if current is None:
+        current = watched(rules)
     out = []
     for p in sorted(set(expected) | set(current)):
         exp, act = expected.get(p), current.get(p)
@@ -80,8 +81,8 @@ def reconcile(rows, payload):
 
     Tool calls can run in parallel, so one call's hook may see another call's file change
     before that call's own hook has run. A pending cleared edit is therefore reconciled when
-    (a) this hook belongs to that very tool call, or (b) its target already differs from the
-    pre-image the clearance was issued against. An edit that has not landed yet is left alone."""
+    (a) this hook belongs to that very tool call, or (b) its target already matches the
+    post-image the clearance approved. An edit that has not landed yet is left alone."""
     from gate import build_proposal
     tool = payload.get("tool_name")
     own = set()
@@ -109,8 +110,15 @@ def hook_main(rules):
     payload = json.load(sys.stdin)
     with open(os.path.join(ROOT, "board", ".lock"), "a+") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        # Order matters. The gate writes its decision row BEFORE the tool runs, so any edit
+        # visible on disk already has a decision row in the ledger. Looking at the files first
+        # and the ledger second can therefore never see an edit that the ledger cannot explain.
+        snapshot = watched(rules)
         reconcile(ledger.read_all(), payload)
-        for d in drift(rules, ledger.read_all()):
+        for d in drift(rules, ledger.read_all(), current=snapshot):
+            now = sha256_file(os.path.join(ROOT, d["path"])) or "MISSING"
+            if now != d["actual"]:
+                continue  # changed again since the snapshot; a later hook run will judge it
             ledger.append("VIOLATION", path=d["path"], expected=d["expected"], actual=d["actual"],
                           tool=payload.get("tool_name"))
 

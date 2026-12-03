@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """
 logcat-color
 
@@ -9,7 +9,6 @@ Portions Copyright 2009, The Android Open Source Project
 Thanks to Jeff Sharkey, the author of coloredlogcat.py,
 the original inspiration of logcat-color
 """
-import asyncore
 import errno
 import fcntl
 import optparse
@@ -23,7 +22,7 @@ from subprocess import check_call, Popen, PIPE
 
 from logcatcolor.config import LogcatColorConfig
 from logcatcolor.profile import Profile
-from logcatcolor.reader import LogcatReader
+from logcatcolor.reader import LogcatReader, loop as run_reader_loop
 
 class LogcatColor(object):
     def __init__(self, args=None):
@@ -54,7 +53,7 @@ class LogcatColor(object):
         out_fd = self.output.fileno()
         if os.isatty(out_fd):
             # unpack the current terminal width / height
-            data = fcntl.ioctl(out_fd, termios.TIOCGWINSZ, '1234')
+            data = fcntl.ioctl(out_fd, termios.TIOCGWINSZ, b'1234')
             height, width = struct.unpack('hh', data)
         else:
            # store a large width when the output of this script is being piped
@@ -236,7 +235,7 @@ class LogcatColor(object):
         try:
             self.start()
             while True:
-                asyncore.loop()
+                run_reader_loop()
                 if not self.config.get_stay_connected():
                     break
                 self.wait_for_device()

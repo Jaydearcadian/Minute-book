@@ -1,0 +1,8 @@
+{
+  "id": "2554d500b1b6",
+  "minute": 2,
+  "path": "revived/logcatcolor/column.py",
+  "pre_image": "167276d4da4c62ebe34aee8ba72845d30a979b6a36d260d02a774aa383c7931e",
+  "reason": "CR1 step 2c: dict.values() is a view in Python 3, copy it into a list (3 of 3)",
+  "ts": 1796332494.3935528
+}

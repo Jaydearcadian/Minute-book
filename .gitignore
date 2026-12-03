@@ -9,3 +9,5 @@ engraving/
 spike/
 .work/
 board/.lock
+.venv312/
+.venv313/

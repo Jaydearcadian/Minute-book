@@ -1,0 +1,8 @@
+{
+  "id": "376e721c47c4",
+  "minute": 2,
+  "path": ".kiro/specs/revival/requirements.md",
+  "pre_image": "307003ad28f1b96e73e738fb50625a3e1cd6d8d5af6d699ea9a1696e8c2b7e8c",
+  "reason": "mandate v3: allow the test suite to run from the project's Python 3.12 and 3.13 virtual environments",
+  "ts": 1796332563.7029614
+}

@@ -1,0 +1,8 @@
+{
+  "id": "949578bb8675",
+  "minute": 2,
+  "path": "revived/test/mock-adb",
+  "pre_image": "24f6ba79464b6bb248c6100ed5ce9d5d0d96974987d383a90f01b092c8b7f9a4",
+  "reason": "CR1 step 2d: print statement becomes print() (3 of 3)",
+  "ts": 1796332494.4076133
+}

@@ -1,0 +1,8 @@
+{
+  "id": "7b1e8eb822d6",
+  "minute": 2,
+  "path": "revived/logcatcolor/config.py",
+  "pre_image": "cbfb2a2829c86306f848a38728904e8351619ea134421bed6d985eac645454e6",
+  "reason": "CR1 step 2c: print >>sys.stderr statement becomes print(file=) (2 of 2)",
+  "ts": 1796332483.5816839
+}
