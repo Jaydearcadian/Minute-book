@@ -1,0 +1,8 @@
+{
+  "id": "9d49a1dad2f9",
+  "minute": 1,
+  "path": ".kiro/specs/revival/requirements.md",
+  "pre_image": "43c22db73a1d27d7356fc570d52ef43610023d83b11400cc01f2c8dd02a30230",
+  "reason": "mandate v2: allow running the test suite on Python 3.12 and 3.13",
+  "ts": 1796329071.2994034
+}

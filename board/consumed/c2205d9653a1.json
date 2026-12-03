@@ -1,0 +1,8 @@
+{
+  "id": "c2205d9653a1",
+  "minute": 1,
+  "path": "revived/logcat-color",
+  "pre_image": "d2e7c32511ba605473ecd6828545b91bf777d63b88ef622edf7d501b9e59916d",
+  "reason": "CR1 step 1: Python 3 exception syntax in main script",
+  "ts": 1796329010.1257002
+}

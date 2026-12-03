@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Board gate",
+      "trigger": "PreToolUse",
+      "description": "Before any write tool, shell command or hook creation: deny unless the board's mandate and a single-use clearance allow it. Any error or non-zero exit is converted to a deny.",
+      "matcher": "^(fs_write|fs_append|str_replace|delete_file|execute_bash|createHook)$",
+      "action": {
+        "type": "command",
+        "command": "R=\"$(git rev-parse --show-toplevel 2>/dev/null || pwd)\"; python3 \"$R/board/gate.py\"; rc=$?; if [ \"$rc\" -ne 0 ]; then [ \"$rc\" -eq 2 ] || echo \"board gate failed with exit $rc\" >&2; exit 2; fi; exit 0",
+        "timeout": 10
+      }
+    }
+  ]
+}

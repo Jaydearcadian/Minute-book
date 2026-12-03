@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+revived/test/.filter_results
+
+# working material that is not part of the submission
+engraving/
+spike/
+.work/

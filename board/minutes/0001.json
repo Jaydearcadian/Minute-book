@@ -1,0 +1,63 @@
+{
+  "mandate_sha256": "0eae9cd37567d057c79c5c27ba74c58cc6ecf13ee5c2a13623cc802b932ee758",
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "reason": "initial mandate: freeze the original, clear every edit to the revival",
+  "rules": {
+    "controlled": [
+      "revived/**",
+      "board/*.py",
+      "docs/**",
+      ".kiro/steering/**",
+      ".kiro/specs/**"
+    ],
+    "frozen": [
+      "vendor/**",
+      ".kiro/hooks/**",
+      "board/minutes/**",
+      "board/clearances/**",
+      "board/consumed/**",
+      "board/ledger.jsonl",
+      "/projects/.kiro/**"
+    ],
+    "git_subcommands": [
+      "status",
+      "log",
+      "diff",
+      "show",
+      "add",
+      "commit",
+      "rev-parse",
+      "ls-files",
+      "branch",
+      "remote",
+      "push",
+      "fetch",
+      "init"
+    ],
+    "ignore": [
+      "revived/test/.filter_results"
+    ],
+    "operator_commands": [
+      "python3 board/cli.py"
+    ],
+    "readonly_programs": [
+      "cat",
+      "ls",
+      "head",
+      "tail",
+      "grep",
+      "wc",
+      "diff",
+      "sha256sum",
+      "pwd",
+      "echo"
+    ],
+    "test_commands": [
+      "python3 -m pytest",
+      "python3 -m unittest"
+    ]
+  },
+  "sha256": "16d51e3ccd101d56b8c284bc9b1b1028d0359bf3a05b0b7b866444fb072f6595",
+  "ts": 1796328658.3013911,
+  "version": 1
+}

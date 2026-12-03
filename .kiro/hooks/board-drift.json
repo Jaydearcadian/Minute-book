@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Board drift check",
+      "trigger": "PostToolUse",
+      "description": "After every governed tool call: record the post-edit hash for cleared edits and log any change that happened outside the board. Never blocks.",
+      "matcher": "^(fs_write|fs_append|str_replace|delete_file|execute_bash|createHook)$",
+      "action": {
+        "type": "command",
+        "command": "R=\"$(git rev-parse --show-toplevel 2>/dev/null || pwd)\"; python3 \"$R/board/verify.py\" --hook; exit 0",
+        "timeout": 10
+      }
+    }
+  ]
+}

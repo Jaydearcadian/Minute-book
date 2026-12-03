@@ -1,0 +1,25 @@
+LAZARUS LEDGER
+Copyright 2026 Jaydearcadian
+
+This project's own code (board/, demo/, docs/, .kiro/) is licensed under the Apache
+License 2.0 (see LICENSE).
+
+Pre-existing code incorporated (disclosed under the Kiroween 2026 rules):
+
+  logcat-color
+  Copyright (c) Marshall Culpepper and contributors
+  License: Apache License 2.0
+  Source:  https://github.com/marshall/logcat-color
+  Commit:  4109ad3a504548982847200cc312775a7274ecd5 (2017-03-14)
+
+  vendor/logcat-color/   an unmodified copy of that commit. It is frozen by the board
+                         and exists so every claim about the revival can be checked
+                         against the original.
+  revived/               a working copy that starts byte-for-byte identical to the
+                         original and is changed only through the board. Every change
+                         is listed in board/ledger.jsonl.
+
+Per Section 4 of the Apache License 2.0, files in revived/ that were changed carry the
+change history in the ledger and in git history.
+
+The Python 3 fork https://github.com/yan12125/logcat-color3 was not read or copied.

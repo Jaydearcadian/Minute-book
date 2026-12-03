@@ -1,0 +1,18 @@
+PY ?= python3
+
+.PHONY: demo status replay verify test
+
+demo:        ## replay the whole story in a throwaway copy; exits non-zero on any surprise
+	$(PY) demo/scenario.py
+
+status:
+	$(PY) board/cli.py status
+
+replay:
+	$(PY) board/cli.py replay
+
+verify:
+	$(PY) board/cli.py verify
+
+test:        ## run the revived program's ported test suite
+	cd revived && $(PY) -m unittest discover -s test -p '*_test.py'
