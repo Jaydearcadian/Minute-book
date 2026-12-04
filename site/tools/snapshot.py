@@ -52,9 +52,66 @@ def label(r):
     return r["type"]
 
 
+def sh(argv, cwd=ROOT, timeout=180):
+    p = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, timeout=timeout, stdin=subprocess.DEVNULL)
+    return p.returncode, p.stdout + p.stderr
+
+
+def git(*args):
+    return sh(["git"] + list(args))[1].strip()
+
+
+def case_evidence():
+    """Real output from the original and the revival, captured now, not typed by hand."""
+    before = sh([".venv312/bin/python", "vendor/logcat-color/logcat-color", "--help"])
+    after = sh([".venv312/bin/python", "revived/logcat-color", "--help"])
+    code, out = sh([sys.executable, "demo/run_suite.py", ".venv312", ".venv313", "--", "-v"])
+    names = []
+    for line in out.splitlines():
+        line = line.strip()
+        if line.startswith("test_") and " (" in line and line.split(" (")[0] not in names:
+            names.append(line.split(" (")[0])
+    ran = [l for l in out.splitlines() if l.startswith("Ran ")]
+    result = [l.strip() for l in out.splitlines() if l.startswith("suite result")]
+    files, ins, dels = [], 0, 0
+    tracked = set(git("ls-files", "revived").splitlines())
+    for line in sh(["git", "diff", "--no-index", "--numstat", "vendor/logcat-color", "revived"])[1].splitlines():
+        a, d, name = line.split("\t", 2)
+        name = name.split("=> ")[-1].rstrip("}").replace("{vendor/logcat-color ", "revived")
+        if a == "-" or not any(name.endswith(t.split("revived/", 1)[-1]) for t in tracked):
+            continue
+        files.append([name.replace("}", "").replace("revived/", ""), int(a), int(d)])
+        ins += int(a)
+        dels += int(d)
+    return {
+        "before": {"cmd": "python3.12 vendor/logcat-color/logcat-color --help", "exit": before[0],
+                   "out": before[1].replace(ROOT + "/", "").strip()},
+        "after": {"cmd": "python3.12 revived/logcat-color --help", "exit": after[0], "out": "\n".join(after[1].splitlines()[:9])},
+        "tests": {"names": names, "ran": ran, "result": result[0] if result else "", "ok": code == 0},
+        "diff": {"files": files, "insertions": ins, "deletions": dels},
+        "pinned": "4109ad3a504548982847200cc312775a7274ecd5",
+    }
+
+
+def bypass_summary():
+    with open(os.path.join(ROOT, "evidence", "bypass-suite.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    return {"all_as_expected": d["all_as_expected"], "attempts": [
+        {"id": a["id"], "attempt": a["attempt"], "surface": a["surface"], "decision": a["board"]["decision"],
+         "reason": a["board"]["reason"], "landed": a["board"]["unapproved_landed"], "caught": a["board"]["detected_by"],
+         "control_landed": (a.get("control") or {}).get("unapproved_landed"), "control_caught": (a.get("control") or {}).get("detected_by"),
+         "note": a["note"]}
+        for a in d["attempts"]]}
+
+
 def main():
-    with open(os.path.join(ROOT, "board", "ledger.jsonl"), encoding="utf-8") as f:
-        rows = [json.loads(l) for l in f if l.strip()]
+    with open(os.path.join(ROOT, "board", "ledger.jsonl"), "rb") as f:
+        raw = f.read()
+    # the exact bytes read, so the page's counts, its mug wall and its re-hash all see one ledger
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(os.path.join(os.path.dirname(OUT), "ledger.jsonl"), "wb") as f:
+        f.write(raw)
+    rows = [json.loads(l) for l in raw.decode("utf-8").splitlines() if l.strip()]
     rp = subprocess.run([sys.executable, "board/replay.py"], cwd=ROOT, capture_output=True, text=True)
     dec = [r for r in rows if r["type"] == "DECISION"]
     counts = {
@@ -95,8 +152,27 @@ def main():
                    "clear": {"seq": c["seq"], "id": c["clearance"], "pre": (c.get("pre_image") or "")[:8]},
                    "allow": {"seq": a["seq"], "reason": a["reason"], "tool": a["tool"]}}
 
+    # every row, compact, for the mug wall (no shell commands, only tool, reason and path)
+    wall = []
+    for r in rows:
+        k = kind_of(r) or ("operator" if r["type"] == "ACCEPT" else "quiet")
+        wall.append([r["seq"], r["type"], k, r.get("tool") or r.get("action") or "", r.get("decision") or "",
+                     r.get("reason") or r.get("why") or "", target(r) if r["type"] != "ACCEPT" else ", ".join(sorted(r.get("files", {}))[:3]),
+                     r.get("clearance") or "", round(r["ts"])])
+
+    minutes = {}
+    for m in sorted(glob.glob(os.path.join(ROOT, "board", "minutes", "*.json"))):
+        with open(m, encoding="utf-8") as f:
+            d = json.load(f)
+        minutes[str(d["version"])] = {"rules": d["rules"], "sha": d["mandate_sha256"], "reason": d.get("reason", ""), "ts": round(d["ts"])}
+
     snap = {
         "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "commit": git("rev-parse", "HEAD"),
+        "rows": wall,
+        "minutes": minutes,
+        "case": case_evidence(),
+        "bypass": bypass_summary(),
         "replay_ok": rp.returncode == 0 and "REPLAY OK" in rp.stdout,
         "replay_line": [l for l in rp.stdout.splitlines() if "re-derived" in l][:1],
         "head": {"seq": rows[-1]["seq"], "sha256": rows[-1]["sha256"]},

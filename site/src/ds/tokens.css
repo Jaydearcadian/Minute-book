@@ -1,0 +1,74 @@
+/* Minute Book design tokens. The source of truth is site/DESIGN.md; keep the two in step.
+   Two moods share one set of names: Night Board (default) and Pumpkin Post (after the revival).
+   Moods swap the semantic tokens through <html data-mood>; @property lets them blend. */
+
+@property --bg      { syntax: "<color>"; inherits: true; initial-value: #0A0F16; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: #141C27; }
+@property --line    { syntax: "<color>"; inherits: true; initial-value: #243040; }
+@property --text    { syntax: "<color>"; inherits: true; initial-value: #E6EDF2; }
+@property --muted   { syntax: "<color>"; inherits: true; initial-value: #A9B3C1; }
+@property --sheet   { syntax: "<color>"; inherits: true; initial-value: #DCE5EC; }
+@property --accent  { syntax: "<color>"; inherits: true; initial-value: #E9B66B; }
+@property --chip-bg { syntax: "<color>"; inherits: true; initial-value: #0F151E; }
+@property --rim-a   { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+:root {
+  /* ---- palette: raw values, never used directly in components except signals ---- */
+  --night-950: #070A0F; --night-900: #0A0F16; --night-850: #0F151E; --night-800: #141C27; --night-700: #243040; --night-600: #3A4658;
+  --fog-400: #8A95A5; --fog-300: #A9B3C1; --fog-200: #C6CBD3; --fog-100: #E6EDF2;
+  --sheet-100: #DCE5EC; --sheet-200: #C6D3DC; --sheet-400: #99A8BD; --sheet-600: #6D7889;
+  --ink: #0E1014; --ink-900: #161D28; --ink-700: #3A4657; --void: #07080B;
+  --paper: #EEF2F5; --paper-ink: #1B2230;
+  --cream: #FFF5E4; --cream-200: #F7E3C4; --cocoa: #2A1C16; --cocoa-600: #6A4632; --amber: #F2A33F;
+
+  /* ---- signals: one meaning each, the same in both moods ---- */
+  --ecto: #B8FF3C;     /* allow, ok, verified */
+  --rose: #FF2D75;     /* deny */
+  --spirit: #A35CFF;   /* violation, changed outside the board */
+  --pumpkin: #F4A23A;  /* operator, primary action */
+  --hex: #FF4FD8;      /* tamper, broken chain */
+  --ice: #5BD7FF;      /* frozen */
+  --rim-night: linear-gradient(90deg, var(--spirit), var(--ice), var(--ecto));
+  --rim-post: linear-gradient(90deg, var(--pumpkin), #FF6B4D, var(--rose));
+
+  /* ---- type ---- */
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --pixel: "Pixelify Sans", var(--mono);
+  --fs-hero: clamp(54px, 7.4vw, 124px);
+  --fs-d1: clamp(44px, 6vw, 92px);
+  --fs-d2: clamp(32px, 3.6vw, 52px);
+  --fs-h3: 24px;
+  --fs-lede: 18.5px;
+  --fs-body: 16px;
+  --fs-small: 13px;
+  --fs-mono: 12px;
+  --fs-micro: 11px;
+  --vf-display: "opsz" 96, "wdth" 75;
+  --vf-body: "opsz" 14, "wdth" 100;
+
+  /* ---- space (4px base) and shape ---- */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s7: 32px; --s8: 40px; --s9: 56px; --s10: 80px; --s11: 120px;
+  --r-paper: 6px; --r-tip: 10px; --r-stamp: 12px; --r-card: 16px; --r-sheet: 28px; --r-pill: 999px;
+  --wrap: 1320px; --gutter: 40px;
+
+  /* ---- depth ---- */
+  --sh-paper: 0 18px 40px rgba(0, 0, 0, .45);
+  --sh-hard: 6px 8px 0 rgba(0, 0, 0, .35);
+  --sh-lift: 0 10px 30px rgba(0, 0, 0, .3);
+  --glow: 0 0 0 1px color-mix(in oklab, currentColor 40%, transparent), 0 0 22px color-mix(in oklab, currentColor 45%, transparent);
+
+  /* ---- layers ---- */
+  --z-stage: 0; --z-copy: 5; --z-loop: 6; --z-tip: 8; --z-drawer: 70; --z-peek: 60; --z-goo: 61; --z-nav: 62; --z-menu: 63; --z-cast: 64; --z-dialog: 80; --z-review: 90;
+
+  /* ---- motion: CSS curves sampled from the same springs the canvases use (lib/spring.js) ---- */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1, 1.077 30.6%, 0.998 39.1%, 0.983 42.4%, 0.976 46.1%, 0.983 52.9%, 1.002 66.5%, 1 100%);
+  --snap: linear(0, 0.15 4%, 0.66 12%, 0.94 20%, 1.03 26%, 1.012 34%, 0.998 48%, 1);
+  --t-press: 80ms; --t-hover: 200ms; --t-swell: 450ms; --t-enter: 700ms; --t-mood: 1.2s;
+
+  transition: --bg var(--t-mood) ease, --surface var(--t-mood) ease, --line var(--t-mood) ease, --text var(--t-mood) ease, --muted var(--t-mood) ease, --sheet var(--t-mood) ease, --accent var(--t-mood) ease, --chip-bg var(--t-mood) ease;
+}
+
+/* ---- semantic tokens per mood ---- */
+html[data-mood="night"] { --bg: #0A0F16; --surface: #141C27; --line: #243040; --text: #E6EDF2; --muted: #A9B3C1; --sheet: #DCE5EC; --accent: #E9B66B; --chip-bg: #0F151E; --rim: var(--rim-night); }
+html[data-mood="post"]  { --bg: #F2A33F; --surface: #FFF5E4; --line: #E0A060; --text: #2A1C16; --muted: #6A4632; --sheet: #FFFDF8; --accent: #FFF5E4; --chip-bg: #F7E3C4; --rim: var(--rim-post); }

@@ -1,25 +1,4 @@
-/* ---------- tokens: Night Board (pin 1, pin 6) and Pumpkin Post (pin 2), blended by @property ---------- */
-@property --bg      { syntax: "<color>"; inherits: true; initial-value: #0A0F16; }
-@property --surface { syntax: "<color>"; inherits: true; initial-value: #141C27; }
-@property --line    { syntax: "<color>"; inherits: true; initial-value: #243040; }
-@property --text    { syntax: "<color>"; inherits: true; initial-value: #E6EDF2; }
-@property --muted   { syntax: "<color>"; inherits: true; initial-value: #A9B3C1; }
-@property --sheet   { syntax: "<color>"; inherits: true; initial-value: #DCE5EC; }
-@property --accent  { syntax: "<color>"; inherits: true; initial-value: #E9B66B; }
-@property --chip-bg { syntax: "<color>"; inherits: true; initial-value: #0F151E; }
-@property --rim-a   { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-
-:root {
-  --ecto: #B8FF3C; --rose: #FF2D75; --spirit: #A35CFF; --pumpkin: #F4A23A; --hex: #FF4FD8; --ink: #0E1014;
-  --display: "Bricolage Grotesque", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
-  --pixel: "Pixelify Sans", var(--mono);
-  --spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1, 1.077 30.6%, 0.998 39.1%, 0.983 42.4%, 0.976 46.1%, 0.983 52.9%, 1.002 66.5%, 1 100%);
-  --snap: linear(0, 0.15 4%, 0.66 12%, 0.94 20%, 1.03 26%, 1.012 34%, 0.998 48%, 1);
-  transition: --bg 1.2s ease, --surface 1.2s ease, --line 1.2s ease, --text 1.2s ease, --muted 1.2s ease, --sheet 1.2s ease, --accent 1.2s ease, --chip-bg 1.2s ease;
-}
-html[data-mood="night"] { --bg: #0A0F16; --surface: #141C27; --line: #243040; --text: #E6EDF2; --muted: #A9B3C1; --sheet: #DCE5EC; --accent: #E9B66B; --chip-bg: #0F151E; }
-html[data-mood="post"]  { --bg: #F2A33F; --surface: #FFF5E4; --line: #E0A060; --text: #2A1C16; --muted: #6A4632; --sheet: #FFFDF8; --accent: #FFF5E4; --chip-bg: #F7E3C4; }
+/* tokens live in ds/tokens.css (see site/DESIGN.md) */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }
@@ -132,10 +111,11 @@ html[data-mood="post"] .hero-copy h1 span + span { color: #FFB45A; }
   display: grid; place-items: center; font-family: var(--mono); font-weight: 800; font-size: 11px; color: #2A1C16; }
 .postman { position: absolute; left: var(--ax); top: var(--ay); translate: -50% -100%; width: 190px; height: 190px; opacity: 0; filter: drop-shadow(0 10px 20px rgba(0,0,0,.35)); }
 .dlg, .dlg * { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "calt" 0; }
-.dlg { position: absolute; left: clamp(12px, calc(var(--ax) - 500px), calc(100vw - 360px)); top: clamp(90px, calc(var(--ay) - 30px), calc(100% - 250px)); width: 340px; pointer-events: auto;
+.loop .dlg { position: absolute; left: clamp(12px, calc(var(--ax) - 500px), calc(100vw - 360px)); top: clamp(90px, calc(var(--ay) - 30px), calc(100% - 250px)); }
+.dlg { position: relative; width: 340px; max-width: 100%; pointer-events: auto; text-align: left;
   font-family: var(--pixel); background: #C9CDD4; color: #111; border: 2px solid; border-color: #F4F6F8 #4A5262 #4A5262 #F4F6F8; box-shadow: 0 0 0 1px #0A0D12, 10px 14px 0 rgba(0,0,0,.35); }
 .dlg .bar { display: flex; align-items: center; padding: 5px 6px 5px 10px; color: #fff; font-size: 17px; background: linear-gradient(90deg, #5A0F2E, #FF2D75); }
-.dlg .x { margin-left: auto; width: 22px; height: 20px; background: #C9CDD4; border: 2px solid; border-color: #F4F6F8 #4A5262 #4A5262 #F4F6F8; color: #111; font-size: 13px; line-height: 15px; text-align: center; cursor: pointer; }
+.dlg .x { margin-left: auto; width: 22px; height: 20px; background: #C9CDD4; border: 2px solid; border-color: #F4F6F8 #4A5262 #4A5262 #F4F6F8; color: #111; font: 13px/15px var(--pixel); padding: 0; text-align: center; cursor: pointer; }
 .dlg .body { display: flex; gap: 14px; padding: 16px 16px 8px; font-size: 18px; line-height: 1.25; }
 .dlg .body small { display: block; font-family: var(--mono); font-size: 11px; color: #3A4250; margin-top: 8px; }
 .dlg-mug { flex: 0 0 50px; } .dlg-mug svg { width: 50px; height: auto; }
@@ -161,12 +141,12 @@ html[data-mood="post"] .hero-copy h1 span + span { color: #FFB45A; }
   .hero-copy { left: 18px; right: 18px; top: 104px; }
   .lede { font-size: 16px; }
   .fine-print { display: none; }
-  .dlg { left: 50%; translate: -50% 0; top: 34%; width: min(340px, 92vw); }
+  .loop .dlg { left: 50%; translate: -50% 0; top: 34%; width: min(340px, 92vw); }
   .toast { left: 16px; right: 16px; top: 36%; }
 }
 
 /* ---------- placeholder sections, so the nav has somewhere to go ---------- */
-.stub { min-height: 86vh; display: flex; align-items: center; border-top: 1px solid var(--line); }
+.stub-unused { min-height: 86vh; display: flex; align-items: center; border-top: 1px solid var(--line); }
 .stub h2 { font-size: clamp(44px, 6vw, 92px); line-height: .9; margin: 12px 0; font-variation-settings: "opsz" 96, "wdth" 75; }
 .stub p { color: var(--muted); font-size: 18px; max-width: 560px; }
 

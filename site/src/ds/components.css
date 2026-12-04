@@ -1,0 +1,88 @@
+/* Shared components. Each one has a specimen on the ?ds page. */
+
+/* ---- section head ---- */
+.sh { max-width: 760px; }
+.sh .kicker { display: flex; align-items: center; gap: 12px; }
+.sh-n { display: inline-grid; place-items: center; min-width: 34px; height: 24px; padding: 0 8px; border-radius: var(--r-pill); background: var(--chip-bg);
+  border: 1px solid var(--line); color: var(--text); letter-spacing: .06em; }
+.sh h2 { margin: 14px 0 16px; font-size: var(--fs-d1); line-height: .88; font-weight: 800; font-variation-settings: var(--vf-display); letter-spacing: -.01em; text-wrap: balance; }
+.sh-lede { margin: 0; font-size: var(--fs-lede); color: var(--muted); max-width: 620px; text-wrap: pretty; }
+.sh-lede code { color: var(--text); }
+
+/* ---- stamp ---- */
+.stamp-ds { display: inline-block; font-weight: 800; font-size: 46px; line-height: 1; letter-spacing: 3px; font-variation-settings: "wdth" 75, "opsz" 72;
+  padding: 8px 18px; border: 5px solid currentColor; border-radius: var(--r-stamp); outline: 2px solid currentColor; outline-offset: -11px; filter: url(#stampInk);
+  white-space: nowrap; transform: rotate(-8deg); }
+
+/* ---- retro dialog tones (chrome is in styles.css .dlg) ---- */
+.dlg-allow .bar { background: linear-gradient(90deg, #1F4A0F, #5DAA1F); }
+.dlg-frozen .bar { background: linear-gradient(90deg, #0F2F4A, #2A8FC9); }
+.dlg-void .bar { background: linear-gradient(90deg, #4A0F44, var(--hex)); }
+.dlg .body small { word-break: break-word; }
+
+/* ---- hash ---- */
+.hash { all: unset; cursor: copy; display: inline-flex; align-items: baseline; gap: 6px; font-family: var(--mono); font-size: var(--fs-mono); color: var(--text);
+  padding: 1px 6px; border-radius: 6px; background: color-mix(in oklab, var(--line) 55%, transparent); transition: background var(--t-hover); }
+.hash i { font-style: normal; font-size: 10px; color: var(--muted); opacity: 0; transition: opacity var(--t-hover); }
+.hash:hover, .hash:focus-visible { background: color-mix(in oklab, var(--ecto) 22%, transparent); }
+.hash:hover i, .hash:focus-visible i, .hash.done i { opacity: 1; }
+.hash.done i { color: var(--ecto); }
+.hash:focus-visible { outline: 2px solid var(--ecto); outline-offset: 2px; }
+.hash.none { all: unset; font-family: var(--mono); font-size: var(--fs-mono); color: var(--muted); }
+
+/* ---- check: paper form box ---- */
+.check { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 15px; user-select: none; }
+.check input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.check svg { width: 22px; height: 22px; flex: 0 0 22px; overflow: visible; }
+.check rect { fill: var(--paper); stroke: var(--paper-ink); stroke-width: 1.8; transition: transform .35s var(--spring); transform-origin: center; }
+.check path { fill: none; stroke: var(--rose); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .28s ease; }
+.check input:checked + svg path { stroke-dashoffset: 0; }
+.check input:checked + svg rect { transform: rotate(-4deg); }
+.check:active rect { transform: scale(.88); }
+.check input:focus-visible + svg rect { stroke: var(--ecto); stroke-width: 3; }
+.check.off { opacity: .45; cursor: not-allowed; }
+
+/* ---- segmented ---- */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--chip-bg); border: 1px solid var(--line); }
+.seg button { position: relative; border: 0; background: none; cursor: pointer; padding: 8px 14px; border-radius: var(--r-pill); font-family: var(--mono); font-size: 12.5px; color: var(--muted); transition: color var(--t-hover); }
+.seg button span { position: relative; z-index: 1; }
+.seg button.on { color: var(--ink-900); }
+.seg-pill { position: absolute; inset: 0; border-radius: inherit; background: var(--sheet-200); box-shadow: inset 0 -2px 0 rgba(0,0,0,.18), 0 0 0 2px color-mix(in oklab, var(--ice) 60%, transparent); }
+.seg button:focus-visible { outline: 2px solid var(--ecto); outline-offset: 1px; }
+
+/* ---- terminal ---- */
+.term { border-radius: 14px; overflow: hidden; background: #06080C; border: 1px solid #263142; box-shadow: var(--sh-paper); color: #C6CBD3; }
+.term-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; background: #111720; border-bottom: 1px solid #263142; font-family: var(--mono); font-size: 11.5px; color: #8A95A5; }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2A3444; }
+.term-bar span { margin-left: 8px; }
+.term-body { margin: 0; padding: 16px 18px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; white-space: pre-wrap; word-break: break-word; min-height: 120px; }
+.term-body .p { color: #8A95A5; } .term-body .err { color: var(--rose); } .term-body .ok { color: var(--ecto); }
+.term-foot { padding: 10px 18px 14px; border-top: 1px dashed #263142; font-family: var(--mono); font-size: 11.5px; color: #8A95A5; }
+.term-dead { border-color: color-mix(in oklab, var(--rose) 40%, #263142); }
+.term-alive { border-color: color-mix(in oklab, var(--ecto) 45%, #263142); }
+
+/* ---- slip: taped paper ---- */
+.slip-ds { position: relative; background: var(--paper); color: var(--paper-ink); border-radius: var(--r-paper); padding: 22px 22px 20px; box-shadow: var(--sh-paper);
+  rotate: var(--tilt, 0deg); transform-origin: 50% 0; transition: rotate .6s var(--spring), translate .6s var(--spring), box-shadow .3s; }
+.slip-ds .tape { position: absolute; top: -12px; left: 50%; width: 86px; height: 24px; translate: -50% 0; rotate: -3deg; background: rgba(233, 214, 160, .72);
+  box-shadow: 0 1px 2px rgba(0,0,0,.2); clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 48%); }
+.slip-ds:hover { rotate: calc(var(--tilt, 0deg) * -0.6); translate: 0 -3px; box-shadow: 0 26px 50px rgba(0,0,0,.5); }
+@media (hover: hover) { .slip-ds:hover > * { animation: sway 1.6s ease-in-out infinite alternate; } }
+@keyframes sway { from { transform: rotate(-.6deg); } to { transform: rotate(.6deg); } }
+.slip-ds h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.05; font-variation-settings: "wdth" 80, "opsz" 36; font-weight: 800; }
+.slip-ds p { margin: 0; font-size: 15px; color: #3A4250; text-wrap: pretty; }
+.slip-ds code { background: #DCE3EA; border-radius: 4px; padding: 0 4px; }
+
+/* ---- mug (DOM) ---- */
+.mug-ds { display: inline-block; line-height: 0; }
+.mug-ds svg { width: 100%; height: auto; overflow: visible; }
+
+/* ---- generic tag ---- */
+.tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .04em; padding: 3px 8px; border-radius: var(--r-pill);
+  color: var(--tone, var(--muted)); border: 1px solid color-mix(in oklab, var(--tone, var(--muted)) 45%, transparent); background: color-mix(in oklab, var(--tone, var(--muted)) 10%, transparent); }
+.tag.allow { --tone: var(--ecto); } .tag.deny { --tone: var(--rose); } .tag.violation { --tone: var(--spirit); } .tag.operator { --tone: var(--pumpkin); } .tag.quiet { --tone: #8FA6C4; } .tag.frozen { --tone: var(--ice); }
+html[data-mood="post"] .tag.allow { --tone: #2F6B1F; } html[data-mood="post"] .tag.quiet { --tone: #5A4A7A; }
+
+/* ---- section frame ---- */
+.sec { position: relative; padding: var(--s11) 0; border-top: 1px solid var(--line); }
+.sec > .wrap { position: relative; }

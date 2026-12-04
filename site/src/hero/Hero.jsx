@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { animate, createSpring } from "animejs";
+import { animate, spring } from "animejs";
 import gsap from "gsap";
 import lottie from "lottie-web";
 import { bus } from "../lib/bus.js";
@@ -23,6 +23,9 @@ export function Hero({ snap }) {
   const [stampText, setStampText] = useState("DENIED");
   const [toast, setToast] = useState(false);
   const [ready, setReady] = useState(false);
+  const [onScreen, setOnScreen] = useState(true);
+  // stop rendering the 3D desk while it is off screen
+  useEffect(() => { const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting)); io.observe(stage.current); return () => io.disconnect(); }, []);
   const busy = phase !== "idle" && phase !== "cleared" && phase !== "denied";
 
   useEffect(() => {
@@ -44,7 +47,7 @@ export function Hero({ snap }) {
     setStampText(text);
     const el = stamp.current; el.style.color = color;
     if (bus.reduce) { el.style.opacity = 1; el.style.transform = "translate(-50%,-50%) rotate(-8deg)"; return; }
-    animate(el, { opacity: [0, 1], scale: [2.6, 1], rotate: [text === "DENIED" ? -24 : 20, text === "DENIED" ? -9 : 6], ease: createSpring({ stiffness: 360, damping: 15 }) });
+    animate(el, { opacity: [0, 1], scale: [2.6, 1], rotate: [text === "DENIED" ? -24 : 20, text === "DENIED" ? -9 : 6], ease: spring({ stiffness: 360, damping: 15 }) });
     gsap.fromTo(stage.current, { x: -7, y: 3 }, { x: 0, y: 0, duration: 0.45, ease: "elastic.out(1, 0.3)" });
   };
 
@@ -84,7 +87,7 @@ export function Hero({ snap }) {
   return (
     <header className="hero" id="top">
       <div className="hero-stage" ref={stage}>
-        <Suspense fallback={null}><Scene rows={snap.mugs} onReady={() => setReady(true)} /></Suspense>
+        <Suspense fallback={null}><Scene rows={snap.mugs} onReady={() => setReady(true)} active={onScreen} /></Suspense>
         <div className={"hero-poster" + (ready ? " gone" : "")} aria-hidden="true" />
       </div>
       <div className="hero-copy">
@@ -114,7 +117,7 @@ export function Hero({ snap }) {
               initial={{ opacity: 0, scale: 0.6, y: 30, rotate: -8 }} animate={{ opacity: 1, scale: 1, y: 0, rotate: -1.5, x: [0, -10, 10, -6, 6, 0] }}
               exit={{ opacity: 0, scale: 0.75, y: 24, rotate: 6, transition: { duration: 0.22 } }}
               transition={{ type: "spring", stiffness: 520, damping: 26, x: { type: "tween", duration: 0.45, delay: 0.1 } }}>
-              <div className="bar">What<span className="x" onClick={fine} aria-hidden="true">x</span></div>
+              <div className="bar">What<button className="x" onClick={fine} aria-label="Close">x</button></div>
               <div className="body">
                 <div className="dlg-mug" dangerouslySetInnerHTML={{ __html: mugSVG("deny", "#E6C9CF") }} />
                 <div>Why this happen<br />becuz no clearance.<small>DENY · {ex.deny.reason} · ledger {pad(ex.deny.seq)}</small></div>

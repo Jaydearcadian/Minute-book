@@ -222,10 +222,10 @@ function Desk() {
   );
 }
 
-export default function Scene({ rows, onReady }) {
+export default function Scene({ rows, onReady, active = true }) {
   return (
     <Canvas shadows="percentage" flat dpr={[1, 1.75]} camera={{ position: [0, 1.15, 6.0], fov: 34 }} gl={{ antialias: true, powerPreference: "high-performance" }}
-      onCreated={() => onReady && onReady("three.js r" + THREE.REVISION)} frameloop={bus.reduce ? "demand" : "always"}>
+      onCreated={() => onReady && onReady("three.js r" + THREE.REVISION)} frameloop={bus.reduce ? "demand" : active ? "always" : "never"}>
       <Rig />
       <Smoke />
       <Desk />
