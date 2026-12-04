@@ -10,7 +10,7 @@ program last updated in 2017.
 
 - **Live site:** https://minute-book-board.vercel.app (try the gate in your browser; mirror on
   [GitHub Pages](https://jaydearcadian.github.io/Minute-book/))
-- **Video:** [video link: add after upload]
+- **Video:** https://youtu.be/gUn-gr7BbKM
 - **Built for:** Kiroween 2026, Resurrection category
 
 ## What we brought back
