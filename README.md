@@ -97,10 +97,18 @@ The board uses only the Python standard library and makes no network calls.
 
 ## Try it
 
-**In your browser.** The [live site](https://jaydearcadian.github.io/Minute-book/) runs the
-same decision function, rewritten in JavaScript, and lets you re-check the whole logbook
-with your browser's own SHA-256. The site's build fails unless the JavaScript version
-agrees with the Python one on every entry in the logbook.
+**In your browser.** On the [live site](https://jaydearcadian.github.io/Minute-book/), "Try
+it" runs the same decision function as the hook, rewritten in JavaScript. "Check it yourself",
+in the logbook section, runs three checks on the logbook you choose (the page's copy, the
+current one on GitHub, or a file of your own):
+
+1. every entry's hash is right and links to the entry before it;
+2. every recorded decision comes out the same when the rules run again, the same job as
+   `make replay`;
+3. the page's copy matches the logbook you chose, entry for entry.
+
+The site's build fails unless the JavaScript gives the same hash and the same decision as the
+Python for every entry in the logbook.
 
 **On your machine.** You need Python 3.9 or later for the board. The revived program needs
 Python 3.12 or 3.13 and `colorama`.

@@ -7,6 +7,7 @@ import { mugSVG, CERAMICS, KINDS } from "../lib/faces.js";
 import { parse, verifyChain, num } from "../lib/canon.js";
 import { bus, on, setTamper } from "../lib/bus.js";
 import { rng } from "../lib/spring.js";
+import { SelfCheck } from "./SelfCheck.jsx";
 
 const REPO = "https://github.com/Jaydearcadian/Minute-book";
 const FILTERS = ["all", "ALLOW", "DENY", "VIOLATION", "OPERATOR", "ROUTINE"];
@@ -135,6 +136,7 @@ export function Wall({ snap }) {
           <summary>Read the logbook as a table</summary>
           <div className="tbl-scroll">{table}</div>
         </details>
+        <SelfCheck snap={snap} />
       </div>
 
       <AnimatePresence>

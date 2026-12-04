@@ -197,7 +197,7 @@ export function Nav({ snap }) {
           ))}
         </div>
         <div className="right" ref={rightEl}>
-          <a className={"chip" + (tamper ? " bad" : "")} href="#wall" onClick={go("#wall")}
+          <a className={"chip" + (tamper ? " bad" : "")} href="#check" onClick={go("#check")}
             title={`Every decision in the logbook re-checked when this page was built. Latest entry #${snap.head.seq}, hash ${snap.head.sha256.slice(0, 16)}…`}>
             <MugIcon bad={!!tamper} />
             <span>{tamper ? <>logbook broken <b>· entry {tamper}</b></> : <>{snap.replay_ok ? "logbook OK" : "logbook FAILED"} <b>· {c.decisions} decisions</b></>}</span>
