@@ -94,6 +94,11 @@ def main():
     risky = [f for f in tracked_all if re.search(r"(^|/)\.env($|\.)|\.pem$|id_rsa|credentials", f) and not f.startswith("vendor/")]
     check("no .env, key or credentials files are tracked", not risky, ", ".join(risky))
 
+    print("\n== Bypass suite (spec task 3)")
+    p = subprocess.run([sys.executable, "demo/bypass_suite.py", "--check"], capture_output=True, text=True)
+    tail = [l for l in p.stdout.splitlines() if l.startswith("FAIL") or "matches this run" in l]
+    check("21 bypass attempts behave as recorded in evidence/bypass-suite.json", p.returncode == 0, "; ".join(tail[-3:]))
+
     print("\n== Board health")
     p = subprocess.run([sys.executable, "board/cli.py", "replay"], capture_output=True, text=True)
     check("ledger replay re-derives every decision", p.returncode == 0 and "REPLAY OK" in p.stdout, p.stdout.strip().splitlines()[-1] if p.stdout else p.stderr[:80])

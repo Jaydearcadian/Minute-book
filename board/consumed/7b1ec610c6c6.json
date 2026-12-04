@@ -1,0 +1,8 @@
+{
+  "id": "7b1ec610c6c6",
+  "minute": 4,
+  "path": "board/gate.py",
+  "pre_image": "25210a168b2779f47bbb7ed615ab5a7102b3da59a6747fffa4d6a47c0a78f393",
+  "reason": "task 3.1b: record the real paths shell arguments reach through symlinks, so decide() can deny them",
+  "ts": 1796357725.6104715
+}

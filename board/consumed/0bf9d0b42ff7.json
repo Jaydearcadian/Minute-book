@@ -1,0 +1,8 @@
+{
+  "id": "0bf9d0b42ff7",
+  "minute": 4,
+  "path": "board/decide.py",
+  "pre_image": "34c2f33d43b1bf1d8cf72c0b0de0d8d93db5d90a312e43c0dfef29f546eb5265",
+  "reason": "task 3.1b: deny shell commands whose arguments reach a governed file through a symlink (uses paths the gate resolved)",
+  "ts": 1796357711.6806705
+}

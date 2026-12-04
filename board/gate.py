@@ -99,7 +99,40 @@ def build_proposal(payload):
         rel = to_rel(raw, cwd)
         real = os.path.join(ROOT, rel) if not rel.startswith("/") else rel
         out.append({"path": rel, "pre": sha256_file(real), "post": expected_post(tool, inp, real)})
-    return {"tool": tool, "targets": out, "command": inp.get("command"), "cwd": to_rel(cwd)}
+    prop = {"tool": tool, "targets": out, "command": inp.get("command"), "cwd": to_rel(cwd)}
+    if tool == "execute_bash":
+        prop["resolved"] = resolve_links(inp.get("command"), cwd)
+    return prop
+
+
+def resolve_links(command, cwd):
+    """Real paths that shell arguments reach through a symlink.
+
+    decide() may not touch the disk, so the gate resolves every argument that exists and
+    records its real path when it differs from the path as typed. Replay reads the
+    recorded list. Any error here yields an empty list, never a crash."""
+    try:
+        from decide import _tokens, _is_op
+        toks = _tokens(command or "")
+    except Exception:
+        return []
+    out = set()
+    for t in toks:
+        if not t or _is_op(t) or t.startswith("-"):
+            continue
+        try:
+            p = t if os.path.isabs(t) else os.path.join(cwd, t)
+            if not os.path.lexists(p):
+                continue
+            lex = os.path.normpath(os.path.abspath(p))
+            if lex == ROOT or lex.startswith(ROOT + os.sep):
+                lex = os.path.relpath(lex, ROOT).replace(os.sep, "/")
+            real = to_rel(p)
+        except Exception:
+            continue
+        if real != lex:
+            out.add(real)
+    return sorted(out)
 
 
 def current_state():

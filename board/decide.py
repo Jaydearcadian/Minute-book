@@ -120,6 +120,10 @@ def decide(rules, minute, mandate_ok, proposal, clearances):
     bad = None if (minute is not None and mandate_ok) else ("MANDATE_DRIFT" if minute is not None else "NO_MANDATE")
     if tool == "execute_bash":
         d = _decide_shell(rules or {}, proposal.get("cwd"), proposal.get("command"))
+        # "resolved" lists real paths the gate saw shell arguments reach through a symlink.
+        # The gate records them, so this stays pure and replayable; older rows have none.
+        if d[1] == "SHELL_UNGOVERNED" and _governed_ref(rules or {}, None, proposal.get("resolved") or []):
+            d = (DENY, "SHELL_TOUCHES_GOVERNED", None)
         if bad and d[1] != "OPERATOR_COMMAND":
             return DENY, bad, None
         return d

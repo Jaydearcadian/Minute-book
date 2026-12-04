@@ -57,7 +57,10 @@ python3.13 -m venv .venv313 && .venv313/bin/pip install colorama
 # 4. its original test suite, ported (23 tests, run on 3.12 and 3.13)
 make test
 
-# 5. check this repository against the Kiroween rules
+# 5. try to get past the board: 21 attempts, with and without its protection
+make bypass
+
+# 6. check this repository against the Kiroween rules
 python3 demo/audit.py
 ```
 
@@ -71,10 +74,14 @@ and `python3 board/cli.py baseline`. Operator commands: `publish`, `baseline`, `
 
 ## What it does not do
 
-- It covers the agent's file-edit tools and recognised shell commands. A shell command
-  that builds a path at runtime gets past the gate. The drift check and replay catch
-  the result afterwards (the demo shows this).
-- It is advisory and removable. With the hook deleted, the edit lands.
+- It covers the agent's file-edit tools and recognised shell commands, including paths
+  that reach a governed file through an existing symlink. Three things get past it: a
+  path built at runtime, a symlink created and used in the same command, and a file
+  swapped for a symlink between the check and the write. The drift check catches all
+  three afterwards. See [the bypass suite](evidence/bypass-suite.md): 21 attempts, each
+  run with the board and with the protection removed.
+- It is advisory and removable. With the protection removed, every attempt in the
+  suite lands, and the operator's `verify` or `replay` still catches each one.
 - Hooks do not fire for manual saves. Those are caught by drift detection only.
 - In Kiro Web the operator and the agent share one shell. The roles are separated by
   procedure and visible in the ledger, not by cryptography.
@@ -100,4 +107,5 @@ and `python3 board/cli.py baseline`. Operator commands: `publish`, `baseline`, `
 | `board/` | Gate, decision function, ledger, replay, operator CLI |
 | `vendor/logcat-color/` | The frozen original |
 | `revived/` | The revival |
-| `demo/` | `scenario.py` (the deterministic story), `run_suite.py`, `audit.py` |
+| `demo/` | `scenario.py` (the deterministic story), `bypass_suite.py`, `run_suite.py`, `audit.py` |
+| `evidence/` | Committed results of the bypass suite and control arm |

@@ -41,7 +41,8 @@ def main():
     tmp = tempfile.mkdtemp(prefix="board-demo-")
     root = os.path.join(tmp, "repo")
     shutil.copytree(SRC, root, ignore=shutil.ignore_patterns(
-        ".git", "spike", "engraving", "__pycache__", ".work", "ledger.jsonl", "minutes", "clearances", "consumed", "docs"))
+        ".git", "spike", "engraving", "__pycache__", ".work", "ledger.jsonl", "minutes", "clearances", "consumed", "docs",
+        ".venv312", ".venv313", "site", "artifacts", "evidence", ".lock"))
     os.makedirs(os.path.join(root, "board"), exist_ok=True)
     cli = lambda *a: sh(root, "board/cli.py", *a)
     gate = lambda tool, **i: hook(root, "gate.py", tool, **i)

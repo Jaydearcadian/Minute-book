@@ -10,10 +10,10 @@
 - [x] 2. Wire the hooks and record the baseline
   - [x] 2.1 `.kiro/hooks/board-gate.json` (PreToolUse) and `board-drift.json` (PostToolUse)
   - [x] 2.2 `board baseline` and mandate minute 0001
-- [ ] 3. Bypass suite and control arm (R7)
+- [x] 3. Bypass suite and control arm (R7)
   - [x] 3.1a Direct shell write, relative path after `cd`, spliced runtime path (known limit, caught by drift), replayed clearance, six concurrent uses of one clearance (`demo/scenario.py`)
-  - [ ] 3.1b Symlink to a governed file, and a write between the gate's check and the tool run (TOCTOU)
-  - [ ] 3.2 Same attempts with the hook removed (control arm); commit the logs
+  - [x] 3.1b Symlinks (file tool and shell, file and folder links) and writes between the gate's check and the tool run (`demo/bypass_suite.py`, 21 attempts)
+  - [x] 3.2 Same attempts with the protection removed (control arm); logs in `evidence/bypass-suite.json` and `evidence/bypass-suite.md`
 - [x] 4. Change request #1: revive logcat-color under the board (R8)
   - [x] 4.1 Port Python 2 syntax and `execfile`/`print` in the original tests
   - [x] 4.2 Replace `asyncore`/`asynchat` with `selectors`

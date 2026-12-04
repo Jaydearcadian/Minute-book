@@ -1,0 +1,8 @@
+{
+  "id": "f5f9e6cfe053",
+  "minute": 4,
+  "path": ".kiro/specs/revival/tasks.md",
+  "pre_image": "d606cab0d3ba193697f2218c119cad7cecb0ba6fc3748be798f731f26ebc7e25",
+  "reason": "close tasks 3.1b and 3.2: bypass suite and control arm committed in evidence/",
+  "ts": 1796357979.1902194
+}
