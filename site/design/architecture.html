@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minute Book · architecture</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--void:#090D13;--night:#121A25;--slate:#243040;--fog:#C6CBD3;--sheet:#E6EDF2;--ecto:#B8FF3C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--sheet);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 28px 120px}
+a.back{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ecto);text-decoration:none}
+h1{font-size:64px;line-height:.95;font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96;margin:18px 0 10px}
+h2{font-size:34px;font-weight:800;font-variation-settings:"wdth" 80,"opsz" 72;margin:56px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--slate)}
+h3{font-size:22px;font-weight:800;margin:28px 0 8px}
+p,li{color:var(--fog);font-size:16px}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:#0E141D;border:1px solid var(--slate);border-radius:6px;padding:1px 5px;color:var(--sheet)}
+pre{background:#0B1018;border:1px solid var(--slate);border-radius:14px;padding:16px 18px;overflow:auto}
+pre code{background:none;border:0;padding:0;font-size:13px;line-height:1.6}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--slate)}
+th{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ecto)}
+td{color:var(--fog)}
+.mermaid{background:#0E141D;border:1px solid var(--slate);border-radius:18px;padding:18px;margin:16px 0;overflow:auto;text-align:center}
+#status{font-family:"JetBrains Mono",monospace;font-size:12px;color:#55606F}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">‹ design review</a>
+  <div id="status">rendering ARCHITECTURE.md…</div>
+  <div id="doc"></div>
+</div>
+<!-- review page only: markdown and diagram renderers from a CDN; the shipped site will not load third-party scripts -->
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+(async () => {
+  const status = document.getElementById('status');
+  try {
+    const md = await (await fetch('../ARCHITECTURE.md', {cache: 'no-store'})).text();
+    const renderer = new marked.Renderer();
+    const baseCode = renderer.code.bind(renderer);
+    renderer.code = (tok) => {
+      const text = typeof tok === 'object' ? tok.text : tok;
+      const lang = typeof tok === 'object' ? tok.lang : arguments[1];
+      if (lang === 'mermaid') return '<div class="mermaid">' + text.replace(/</g, '&lt;') + '</div>';
+      return baseCode(tok);
+    };
+    document.getElementById('doc').innerHTML = marked.parse(md, {renderer});
+    mermaid.initialize({startOnLoad: false, theme: 'base', securityLevel: 'strict',
+      themeVariables: {background: '#0E141D', primaryColor: '#1C232E', primaryTextColor: '#E6EDF2',
+        primaryBorderColor: '#5BD7FF', lineColor: '#7C8796', secondaryColor: '#151A22', tertiaryColor: '#121A25',
+        clusterBkg: '#121A25', clusterBorder: '#A35CFF', fontFamily: 'Bricolage Grotesque, system-ui, sans-serif', fontSize: '15px'}});
+    await mermaid.run({querySelector: '.mermaid'});
+    status.textContent = 'rendered from site/ARCHITECTURE.md';
+  } catch (e) {
+    status.textContent = 'could not render: ' + e;
+  }
+})();
+</script>
+</body>
+</html>

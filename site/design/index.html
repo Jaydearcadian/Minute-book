@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minute Book · design review</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+:root{--void:#090D13;--night:#121A25;--slate:#243040;--fog:#C6CBD3;--sheet:#E6EDF2;--ecto:#B8FF3C;--pumpkin:#F4A23A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--void);color:var(--sheet);font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:64px 28px}
+.k{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--fog);opacity:.75}
+h1{font-size:84px;line-height:.9;margin:16px 0 14px;font-weight:800;font-variation-settings:"wdth" 75,"opsz" 96}
+h1 em{font-style:normal;color:var(--ecto)}
+p.lede{max-width:640px;color:var(--fog);font-size:18px;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--night);border:1px solid var(--slate);border-radius:24px;padding:24px 24px 26px;transition:transform .25s cubic-bezier(.2,1.4,.4,1),border-color .2s}
+a.card:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--ecto)}
+a.card:focus-visible{outline:3px solid var(--ecto);outline-offset:3px}
+.n{font-family:"JetBrains Mono",monospace;color:#3A4658;font-size:13px}
+.card h2{font-size:32px;margin:6px 0 8px;font-weight:800;font-variation-settings:"wdth" 80,"opsz" 72}
+.card p{margin:0;color:var(--fog);font-size:15px;line-height:1.45}
+.card .go{display:inline-block;margin-top:16px;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ecto)}
+.foot{margin-top:48px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#55606F;line-height:1.8}
+.foot a{color:var(--fog)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="k">Minute Book · Kiroween 2026 · design review</div>
+  <h1>Everything on the<br><em>mood board.</em></h1>
+  <p class="lede">Live pages, not screenshots. Hover, resize, zoom. These are still frames and layouts; motion comes in the build.</p>
+  <div class="grid">
+    <a class="card" href="moodboard.html"><span class="n">01</span><h2>Mood board</h2><p>Hero keyframe, the two moods, the cast and mug faces, the mark, type, the board's voice, nav and footer, motion springs.</p><span class="go">open</span></a>
+    <a class="card" href="wireframes.html"><span class="n">02</span><h2>Wireframes</h2><p>Every section from nav to footer, what is HTML and what the stage draws, and 17 numbered interactions. Narrow the window to see mobile.</p><span class="go">open</span></a>
+    <a class="card" href="architecture.html"><span class="n">03</span><h2>UI graph and architecture</h2><p>Layers, component graph, state machines, the page-to-stage protocol, build, fallbacks.</p><span class="go">open</span></a>
+  </div>
+  <div class="foot">Served from <code>site/</code> of <a href="https://github.com/Jaydearcadian/Minute-book">Jaydearcadian/Minute-book</a> through a temporary Cloudflare tunnel. All art is original and drawn in code.</div>
+</div>
+</body>
+</html>
