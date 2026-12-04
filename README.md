@@ -183,7 +183,7 @@ Start with the first three rows.
 | `vendor/logcat-color/` | The original program, frozen. The board refuses every edit here |
 | `demo/` | Scripts that replay the story, attack the board, run the tests and audit the repository. See [`demo/README.md`](demo/README.md) |
 | `evidence/` | The recorded results of the 21 bypass attempts |
-| `site/` | Source of the website and its design system. See [`site/README.md`](site/README.md) |
+| `site/` | Source of the website. See [`site/README.md`](site/README.md) |
 | `index.html`, `404.html` | Send visitors of GitHub Pages to the built site in `site/www/` |
 | `Makefile` | Shortcuts for the commands in [Try it](#try-it) |
 | `NOTICE`, `LICENSE` | Credit for the original program, and the Apache-2.0 licence |
@@ -209,8 +209,7 @@ Start with the first three rows.
 - **Spec** (`.kiro/specs/revival/`): requirements, design and tasks for the revival.
   `requirements.md` also holds the mandate that the gate reads.
 - **Steering** (`.kiro/steering/`): `product.md` tells the assistant what the project is and
-  to ask for clearances, `limits.md` makes it state these limits plainly, and
-  `design-system.md` loads `site/DESIGN.md` whenever the assistant works on the site.
+  to ask for clearances, and `limits.md` makes it state these limits plainly.
 - **Hooks** (`.kiro/hooks/`): `board-gate.json` (`PreToolUse`) blocks edits and shell
   commands that the rules refuse. `board-drift.json` (`PostToolUse`) records changes that
   happened without a clearance.

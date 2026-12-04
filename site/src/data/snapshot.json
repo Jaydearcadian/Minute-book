@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T16:39:06Z",
- "commit": "e0b9bd3d12bc8be83eb98c2acd56050906933225",
+ "generated": "2026-12-04T16:48:16Z",
+ "commit": "cdad9cadee90320054f34c1bb22e02563e506a65",
  "rows": [
   [
    1,
@@ -4786,6 +4786,94 @@
    null,
    "",
    1796402346
+  ],
+  [
+   436,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402364
+  ],
+  [
+   437,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402382
+  ],
+  [
+   438,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402866
+  ],
+  [
+   439,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796402881
+  ],
+  [
+   440,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "user: the design system is a personal skill, remove it from the project",
+   ".kiro/steering/design-system.md",
+   "bfb6a17a1391",
+   1796402881
+  ],
+  [
+   441,
+   "DECISION",
+   "allow",
+   "delete_file",
+   "ALLOW",
+   "CLEARED",
+   ".kiro/steering/design-system.md",
+   "bfb6a17a1391",
+   1796402895
+  ],
+  [
+   442,
+   "CONSEQUENCE",
+   "quiet",
+   "delete_file",
+   "",
+   "",
+   ".kiro/steering/design-system.md",
+   "bfb6a17a1391",
+   1796402895
+  ],
+  [
+   443,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402896
   ]
  ],
  "minutes": {
@@ -5090,8 +5178,8 @@
     "test_package_name_filter_android_51"
    ],
    "ran": [
-    "Ran 23 tests in 0.833s",
-    "Ran 23 tests in 0.777s"
+    "Ran 23 tests in 0.811s",
+    "Ran 23 tests in 0.869s"
    ],
    "result": "suite result: .venv312=PASS, .venv313=PASS",
    "ok": true
@@ -5408,57 +5496,22 @@
  },
  "replay_ok": true,
  "replay_line": [
-  "decisions re-derived: 337, matching: 337, skipped (race): 0"
+  "decisions re-derived: 343, matching: 343, skipped (race): 0"
  ],
  "head": {
-  "seq": 435,
-  "sha256": "e63e1285b880bd3161c58404f91a8a12e4f9be0cfda1ce85dd23d2565656d6c3"
+  "seq": 443,
+  "sha256": "92d1df660fdb191c6c0657ffd7c89d4d812dc222d9b1b55a49969aa4f386e058"
  },
  "counts": {
-  "rows": 435,
-  "decisions": 337,
+  "rows": 443,
+  "decisions": 343,
   "denied": 33,
-  "cleared": 41,
-  "clearances": 41,
+  "cleared": 42,
+  "clearances": 42,
   "violations": 6,
   "minutes": 4
  },
  "mugs": [
-  {
-   "seq": 388,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 389,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 390,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 391,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 392,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 393,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 394,
-   "kind": "deny",
-   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
-  },
   {
    "seq": 395,
    "kind": "quiet",
@@ -5651,6 +5704,41 @@
   },
   {
    "seq": 435,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 436,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 437,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 438,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 439,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 440,
+   "kind": "operator",
+   "label": "clearance bfb6a17a1391 \u00b7 .kiro/steering/design-system.md"
+  },
+  {
+   "seq": 441,
+   "kind": "allow",
+   "label": "delete_file \u00b7 CLEARED \u00b7 .kiro/steering/design-system.md"
+  },
+  {
+   "seq": 443,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   }

@@ -1,4 +1,4 @@
-/* tokens live in ds/tokens.css (see site/DESIGN.md) */
+/* tokens live in ds/tokens.css */
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--text); overflow-x: clip; }

@@ -1,4 +1,4 @@
-/* Minute Book design tokens. The source of truth is site/DESIGN.md; keep the two in step.
+/* Minute Book design tokens.
    Two moods share one set of names: Night Board (default) and Pumpkin Post (after the revival).
    Moods swap the semantic tokens through <html data-mood>; @property lets them blend. */
 

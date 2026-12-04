@@ -6,7 +6,7 @@ visitors try the gate, and re-checks the real logbook in the browser.
 | Path | What it is |
 |---|---|
 | `src/` | The page: React, three.js (the 3D desk), GSAP and Lenis (scrolling), Motion, anime.js, lottie-web, and a WebGL shader for the dripping nav and footer |
-| `src/ds/` | The design system's tokens and shared components. The rules are in [`DESIGN.md`](DESIGN.md), and `?ds` on the live site shows every component |
+| `src/ds/` | Colours, type sizes and the shared components the sections use |
 | `src/lib/decide.js` | `board/decide.py` rewritten in JavaScript, for the "Try it" section |
 | `src/lib/canon.js` | Hashes logbook entries exactly the way `board/ledger.py` does |
 | `tools/snapshot.py` | Reads the board and writes `src/data/`: counts, logbook entries, test output from the revival, bypass results |

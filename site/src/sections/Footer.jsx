@@ -75,8 +75,6 @@ export function Footer({ snap }) {
           <a href={REPO} target="_blank" rel="noreferrer">Repository</a>
           <a href={REPO + "/blob/main/README.md"} target="_blank" rel="noreferrer">README</a>
           <a href={REPO + "/blob/main/evidence/bypass-suite.md"} target="_blank" rel="noreferrer">Bypass evidence</a>
-          <a href={REPO + "/blob/main/site/DESIGN.md"} target="_blank" rel="noreferrer">Design system</a>
-          <a href="?ds">Specimens</a>
         </nav>
         <p className="hem-made">Made for Kiroween 2026, Resurrection category, with Kiro.</p>
       </div>

@@ -17,7 +17,6 @@ import { Case } from "./sections/Case.jsx";
 import { Errata } from "./sections/Errata.jsx";
 import { Exhibits } from "./sections/Exhibits.jsx";
 import { Footer } from "./sections/Footer.jsx";
-import { Specimens } from "./ds/Specimens.jsx";
 
 snap.parity = parity;
 
@@ -53,7 +52,6 @@ function useSudo() {
 function App() {
   const q = new URLSearchParams(location.search);
   const sudo = useSudo();
-  if (q.has("ds")) return <><Nav snap={snap} /><Specimens /><Footer snap={snap} /></>;
   return (
     <>
       <a className="skip" href="#board">Skip to the content</a>

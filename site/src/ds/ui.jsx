@@ -1,4 +1,4 @@
-// Shared components of the Minute Book design system. Specimens live on the ?ds page.
+// Shared components used by the sections.
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { animate, spring } from "animejs";

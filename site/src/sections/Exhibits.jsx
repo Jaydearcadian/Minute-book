@@ -4,7 +4,7 @@ import { SectionHead, useReveal } from "../ds/ui.jsx";
 const REPO = "https://github.com/Jaydearcadian/Minute-book";
 const EX = [
   ["Spec", ".kiro/specs/revival/", "The plan for the revival: requirements, design and tasks. requirements.md also holds the mandate block, the list of protected files that the gate reads.", "/tree/main/.kiro/specs/revival"],
-  ["Steering", ".kiro/steering/", "Standing instructions for the assistant. product.md explains the project and tells it to ask for clearances. limits.md makes it state the gate's limits plainly. design-system.md keeps this page consistent.", "/tree/main/.kiro/steering"],
+  ["Steering", ".kiro/steering/", "Standing instructions for the assistant. product.md explains the project and tells it to ask for clearances. limits.md makes it state the gate's limits plainly.", "/tree/main/.kiro/steering"],
   ["Hooks", ".kiro/hooks/", "Programs Kiro runs around each assistant action. board-gate.json runs before every file edit and shell command, and blocks the action when the rules say no. board-drift.json runs after each action and records any file that changed without a clearance.", "/tree/main/.kiro/hooks"],
 ];
 const SURPRISES = [
