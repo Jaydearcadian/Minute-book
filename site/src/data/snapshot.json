@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T16:48:16Z",
- "commit": "cdad9cadee90320054f34c1bb22e02563e506a65",
+ "generated": "2026-12-04T16:54:16Z",
+ "commit": "d6c87b3f1d4b64e27e0ac8281ada8f384d86d0e8",
  "rows": [
   [
    1,
@@ -4874,6 +4874,83 @@
    null,
    "",
    1796402896
+  ],
+  [
+   444,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796402912
+  ],
+  [
+   445,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402915
+  ],
+  [
+   446,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402935
+  ],
+  [
+   447,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403106
+  ],
+  [
+   448,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403167
+  ],
+  [
+   449,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403240
+  ],
+  [
+   450,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403256
   ]
  ],
  "minutes": {
@@ -5178,8 +5255,8 @@
     "test_package_name_filter_android_51"
    ],
    "ran": [
-    "Ran 23 tests in 0.811s",
-    "Ran 23 tests in 0.869s"
+    "Ran 23 tests in 0.894s",
+    "Ran 23 tests in 0.858s"
    ],
    "result": "suite result: .venv312=PASS, .venv313=PASS",
    "ok": true
@@ -5496,15 +5573,15 @@
  },
  "replay_ok": true,
  "replay_line": [
-  "decisions re-derived: 343, matching: 343, skipped (race): 0"
+  "decisions re-derived: 350, matching: 350, skipped (race): 0"
  ],
  "head": {
-  "seq": 443,
-  "sha256": "92d1df660fdb191c6c0657ffd7c89d4d812dc222d9b1b55a49969aa4f386e058"
+  "seq": 450,
+  "sha256": "2197aa91bcda0880155b6b0d802755f41c32df4255627725efe54c5e0ff280a8"
  },
  "counts": {
-  "rows": 443,
-  "decisions": 343,
+  "rows": 450,
+  "decisions": 350,
   "denied": 33,
   "cleared": 42,
   "clearances": 42,
@@ -5512,41 +5589,6 @@
   "minutes": 4
  },
  "mugs": [
-  {
-   "seq": 395,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 396,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 397,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 398,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 399,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 400,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 401,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
   {
    "seq": 402,
    "kind": "quiet",
@@ -5739,6 +5781,41 @@
   },
   {
    "seq": 443,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 444,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 445,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 446,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 447,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 448,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 449,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 450,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   }
