@@ -27,4 +27,11 @@ cpSync("../.nojekyll", `${out}/.nojekyll`);
 // the ledger exactly as snapshot.py read it, so the mug wall can re-hash it in the browser
 cpSync("src/data/ledger.jsonl", `${out}/data/ledger.jsonl`);
 writeFileSync(`${out}/data/parity.json`, JSON.stringify({ rows: p.rows, checked: p.checked, matching: p.checked - p.bad.length, skipped: p.skipped, generated: snap.generated }));
+// GitHub Pages serves main:/ (no Actions on this account), so the published copy is committed
+// at site/www and the root index.html forwards to it. `node build.mjs --publish` refreshes it.
+if (process.argv.includes("--publish")) {
+  rmSync("www", { recursive: true, force: true });
+  cpSync(out, "www", { recursive: true });
+  console.log("published to site/www");
+}
 for (const f of ["app.js", "app.css", "data/ledger.jsonl"]) console.log(f.padEnd(8), (statSync(`${out}/${f}`).size / 1024).toFixed(0) + " KB");

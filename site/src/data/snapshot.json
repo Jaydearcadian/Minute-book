@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T14:26:31Z",
- "commit": "f1153294e0004e09fbb18ad9898eecc1d4408f2c",
+ "generated": "2026-12-04T14:50:28Z",
+ "commit": "6a03cc1cf755a836751ddec76b77a1dca07df8d2",
  "rows": [
   [
    1,
@@ -4082,6 +4082,281 @@
    null,
    "",
    1796394391
+  ],
+  [
+   372,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796394620
+  ],
+  [
+   373,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796394630
+  ],
+  [
+   374,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796394641
+  ],
+  [
+   375,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796394650
+  ],
+  [
+   376,
+   "DECISION",
+   "deny",
+   "execute_bash",
+   "DENY",
+   "SHELL_TOUCHES_GOVERNED",
+   null,
+   "",
+   1796394780
+  ],
+  [
+   377,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395078
+  ],
+  [
+   378,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395102
+  ],
+  [
+   379,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395111
+  ],
+  [
+   380,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395126
+  ],
+  [
+   381,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395155
+  ],
+  [
+   382,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395232
+  ],
+  [
+   383,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395314
+  ],
+  [
+   384,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796395434
+  ],
+  [
+   385,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "user asked for a design system; steering keeps site work consistent",
+   ".kiro/steering/design-system.md",
+   "7e161c7a0409",
+   1796395435
+  ],
+  [
+   386,
+   "DECISION",
+   "allow",
+   "fs_write",
+   "ALLOW",
+   "CLEARED",
+   ".kiro/steering/design-system.md",
+   "7e161c7a0409",
+   1796395450
+  ],
+  [
+   387,
+   "CONSEQUENCE",
+   "quiet",
+   "fs_write",
+   "",
+   "",
+   ".kiro/steering/design-system.md",
+   "7e161c7a0409",
+   1796395451
+  ],
+  [
+   388,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395583
+  ],
+  [
+   389,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395610
+  ],
+  [
+   390,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395624
+  ],
+  [
+   391,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395679
+  ],
+  [
+   392,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395728
+  ],
+  [
+   393,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395758
+  ],
+  [
+   394,
+   "DECISION",
+   "deny",
+   "execute_bash",
+   "DENY",
+   "SHELL_TOUCHES_GOVERNED",
+   null,
+   "",
+   1796395773
+  ],
+  [
+   395,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395784
+  ],
+  [
+   396,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395828
   ]
  ],
  "minutes": {
@@ -4386,8 +4661,8 @@
     "test_package_name_filter_android_51"
    ],
    "ran": [
-    "Ran 23 tests in 0.703s",
-    "Ran 23 tests in 0.708s"
+    "Ran 23 tests in 0.860s",
+    "Ran 23 tests in 0.857s"
    ],
    "result": "suite result: .venv312=PASS, .venv313=PASS",
    "ok": true
@@ -4709,142 +4984,22 @@
  },
  "replay_ok": true,
  "replay_line": [
-  "decisions re-derived: 279, matching: 279, skipped (race): 0"
+  "decisions re-derived: 302, matching: 302, skipped (race): 0"
  ],
  "head": {
-  "seq": 371,
-  "sha256": "abcb01165e2a36251a756622e2d1fda8f7d7155bcea6de967485171a34263208"
+  "seq": 396,
+  "sha256": "91a36640b89ee195e809c1ca46718053c14bf75304f1ed4e07a30d65931ede58"
  },
  "counts": {
-  "rows": 371,
-  "decisions": 279,
-  "denied": 29,
-  "cleared": 38,
-  "clearances": 38,
+  "rows": 396,
+  "decisions": 302,
+  "denied": 31,
+  "cleared": 39,
+  "clearances": 39,
   "violations": 6,
   "minutes": 4
  },
  "mugs": [
-  {
-   "seq": 325,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
-  },
-  {
-   "seq": 326,
-   "kind": "operator",
-   "label": "clearance dceae85950b8 \u00b7 revived/README.md"
-  },
-  {
-   "seq": 327,
-   "kind": "allow",
-   "label": "str_replace \u00b7 CLEARED \u00b7 revived/README.md"
-  },
-  {
-   "seq": 329,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 330,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 331,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 332,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 333,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 334,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 335,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 336,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 337,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 338,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 339,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 340,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 341,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 342,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 343,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 344,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 345,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 346,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 347,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 348,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 349,
-   "kind": "deny",
-   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
-  },
   {
    "seq": 350,
    "kind": "quiet",
@@ -4952,6 +5107,126 @@
   },
   {
    "seq": 371,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 372,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 373,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 374,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 375,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 376,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 377,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 378,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 379,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 380,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 381,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 382,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 383,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 384,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 385,
+   "kind": "operator",
+   "label": "clearance 7e161c7a0409 \u00b7 .kiro/steering/design-system.md"
+  },
+  {
+   "seq": 386,
+   "kind": "allow",
+   "label": "fs_write \u00b7 CLEARED \u00b7 .kiro/steering/design-system.md"
+  },
+  {
+   "seq": 388,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 389,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 390,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 391,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 392,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 393,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 394,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 395,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 396,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   }

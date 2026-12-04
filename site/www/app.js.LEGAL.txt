@@ -1,0 +1,160 @@
+Bundled license information:
+
+react-dom/cjs/react-dom.production.js:
+  /**
+   * @license React
+   * react-dom.production.js
+   *
+   * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   */
+
+react-dom/cjs/react-dom-client.production.js:
+  /**
+   * @license React
+   * react-dom-client.production.js
+   *
+   * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   */
+
+lottie-web/build/player/lottie.js:
+  /*!
+   Transformation Matrix v2.0
+   (c) Epistemex 2014-2015
+   www.epistemex.com
+   By Ken Fyrstenberg
+   Contributions by leeoniya.
+   License: MIT, header required.
+   */
+
+gsap/gsap-core.js:
+  /*!
+   * GSAP 3.15.1
+   * https://gsap.com
+   *
+   * @license Copyright 2008-2026, GreenSock. All rights reserved.
+   * Subject to the terms at https://gsap.com/standard-license
+   * @author: Jack Doyle, jack@greensock.com
+  */
+
+gsap/CSSPlugin.js:
+  /*!
+   * CSSPlugin 3.15.1
+   * https://gsap.com
+   *
+   * Copyright 2008-2026, GreenSock. All rights reserved.
+   * Subject to the terms at https://gsap.com/standard-license
+   * @author: Jack Doyle, jack@greensock.com
+  */
+
+gsap/Observer.js:
+  /*!
+   * Observer 3.15.1
+   * https://gsap.com
+   *
+   * @license Copyright 2008-2026, GreenSock. All rights reserved.
+   * Subject to the terms at https://gsap.com/standard-license
+   * @author: Jack Doyle, jack@greensock.com
+  */
+
+gsap/ScrollTrigger.js:
+  /*!
+   * ScrollTrigger 3.15.1
+   * https://gsap.com
+   *
+   * @license Copyright 2008-2026, GreenSock. All rights reserved.
+   * Subject to the terms at https://gsap.com/standard-license
+   * @author: Jack Doyle, jack@greensock.com
+  */
+
+animejs/dist/modules/core/consts.js:
+animejs/dist/modules/core/globals.js:
+animejs/dist/modules/core/helpers.js:
+animejs/dist/modules/core/transforms.js:
+animejs/dist/modules/core/colors.js:
+animejs/dist/modules/core/units.js:
+animejs/dist/modules/core/values.js:
+animejs/dist/modules/core/render.js:
+animejs/dist/modules/core/targets.js:
+animejs/dist/modules/core/styles.js:
+animejs/dist/modules/core/clock.js:
+  /**
+   * Anime.js - core - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/adapters/registry.js:
+  /**
+   * Anime.js - adapters - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/animation/additive.js:
+animejs/dist/modules/animation/composition.js:
+animejs/dist/modules/animation/animation.js:
+  /**
+   * Anime.js - animation - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/engine/engine.js:
+  /**
+   * Anime.js - engine - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/timer/timer.js:
+  /**
+   * Anime.js - timer - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/easings/none.js:
+animejs/dist/modules/easings/eases/parser.js:
+animejs/dist/modules/easings/spring/index.js:
+  /**
+   * Anime.js - easings - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/timeline/position.js:
+  /**
+   * Anime.js - timeline - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/utils/random.js:
+animejs/dist/modules/utils/stagger.js:
+  /**
+   * Anime.js - utils - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
+
+animejs/dist/modules/index.js:
+  /**
+   * Anime.js - ESM
+   * @version v5.0.0
+   * @license MIT
+   * @copyright 2026 - Julian Garnier
+   */
