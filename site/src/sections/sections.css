@@ -77,6 +77,8 @@ html[data-mood="post"] .step-art { background: radial-gradient(120% 90% at 30% 0
   .board-track { flex-direction: column; gap: 70px; padding: 50px 18px 30px; }
   .step { flex: none; }
   .step-num { font-size: 90px; top: -40px; }
+  .spec pre { white-space: pre-wrap; font-size: 10.5px; }
+  .step-art { height: 270px; }
   .board-foot { flex-direction: column; align-items: flex-start; }
   .rail { display: none; }
 }
@@ -131,16 +133,17 @@ html[data-mood="post"] .gate-desk { background: radial-gradient(70% 60% at 50% 4
 html[data-mood="post"] .wall-status.ok { color: #2F6B1F; }
 .wall-filter { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 18px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px; }
-.shelf { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); grid-auto-rows: 38px; gap: 16px 6px; padding: 22px 18px 26px; border-radius: var(--r-card);
-  background: linear-gradient(#0000 0 46px, #3A2A20 46px 52px, #22170F 52px 56px, #0000 56px) 0 10px / 100% 54px, radial-gradient(120% 80% at 50% 0, #18202C, #0B1017); border: 1px solid var(--line); }
-html[data-mood="post"] .shelf { background: linear-gradient(#0000 0 46px, #8A5A30 46px 52px, #6A4024 52px 56px, #0000 56px) 0 10px / 100% 54px, #FBE4C0; border-color: #E0A060; }
-.wm { all: unset; position: relative; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; height: 38px; transform-origin: 50% 100%; transition: transform .45s var(--spring), opacity .3s, filter .3s; }
+.shelf { --mr: 38px; position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--mr), 1fr)); grid-auto-rows: var(--mr); gap: 16px 6px; padding: 22px 18px 26px; border-radius: var(--r-card);
+  --plank: linear-gradient(#0000 0 2px, #3A2A20 2px 8px, #22170F 8px 12px, #0000 12px);
+  background: var(--plank) 0 0 / 100% calc(var(--mr) + 16px), radial-gradient(120% 80% at 50% 0, #18202C, #0B1017); border: 1px solid var(--line); }
+html[data-mood="post"] .shelf { --plank: linear-gradient(#0000 0 2px, #8A5A30 2px 8px, #6A4024 8px 12px, #0000 12px); background: var(--plank) 0 0 / 100% calc(var(--mr) + 16px), #FBE4C0; border-color: #E0A060; }
+.wm { all: unset; position: relative; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; height: var(--mr); transform-origin: 50% 100%; transition: transform .45s var(--spring), opacity .3s, filter .3s; }
 .wm svg { width: 100%; max-width: 40px; height: auto; display: block; overflow: visible; }
 .wm:hover, .wm:focus-visible { transform: translateY(-5px) rotate(-7deg) scale(1.25); z-index: 3; }
 .wm:focus-visible { outline: 2px solid var(--ecto); outline-offset: 3px; border-radius: 8px; }
 .wm.dim { opacity: .16; filter: grayscale(1); }
 .wm.sel { transform: translateY(-4px) scale(1.2); filter: drop-shadow(0 0 8px var(--ecto)); }
-.wm.ok::after { content: ""; position: absolute; right: -3px; top: -4px; width: 9px; height: 9px; border-radius: 50%; background: var(--ecto); box-shadow: 0 0 8px var(--ecto); animation: pop .4s var(--snap); }
+.wm.ok::after { content: ""; position: absolute; right: -2px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--ecto); box-shadow: 0 0 8px var(--ecto); animation: pop .4s var(--snap); }
 .wm.bad { filter: drop-shadow(0 0 6px var(--hex)) saturate(.6); }
 .wm.bad::after { content: ""; position: absolute; inset: -2px 30% -2px 38%; background: linear-gradient(100deg, transparent 44%, var(--hex) 45% 55%, transparent 56%); clip-path: polygon(40% 0, 70% 30%, 35% 55%, 65% 100%, 45% 100%, 15% 55%, 50% 30%, 20% 0); }
 .wm.edited { filter: drop-shadow(0 0 10px var(--hex)); }
@@ -302,3 +305,5 @@ html[data-mood="post"] .hem { background: #3B2412; }
 .clerk-wait svg { width: 110px; height: auto; animation: clerk 3.2s ease-in-out infinite; }
 .clerk-wait .tray { margin-top: 26px; font: 800 13px var(--mono); letter-spacing: .3em; padding: 10px 34px; border-radius: 6px; color: #6D7889; background: #1B2230; border: 2px solid #2A3444; box-shadow: 0 8px 0 #10151D; }
 @keyframes clerk { 50% { transform: translateY(-8px) rotate(2deg); } }
+
+@media (max-width: 760px) { .shelf { --mr: 28px; gap: 16px 4px; padding: 22px 10px 26px; } .form27 .seg { border-radius: 16px; } }

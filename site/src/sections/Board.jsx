@@ -65,11 +65,12 @@ export function Board({ snap }) {
         return;
       }
       // narrow: no pin; each card plays its own drawing when it scrolls in
-      el.querySelectorAll(".step").forEach((card, i) => {
-        const tl = gsap.timeline({ paused: true });
-        parts[i](tl, 0, qs(card));
-        ScrollTrigger.create({ trigger: card, start: "top 75%", once: true, onEnter: () => tl.play() });
-      });
+      const tls = [...el.querySelectorAll(".step")].map((card, i) => { const tl = gsap.timeline({ paused: true }); parts[i](tl, 0, qs(card)); return tl; });
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { tls[Number(e.target.dataset.step) - 1].play(); io.unobserve(e.target); }
+      }), { rootMargin: "0px 0px -25% 0px" });
+      el.querySelectorAll(".step").forEach((card) => io.observe(card));
+      return () => io.disconnect();
     });
     return () => mm.revert();
   }, []);

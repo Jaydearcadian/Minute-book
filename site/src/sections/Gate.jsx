@@ -5,6 +5,7 @@ import { SectionHead, RetroDialog, Stamp, slam, Check, Segmented } from "../ds/u
 import { decide } from "../lib/decide.js";
 import { bus } from "../lib/bus.js";
 import { Sitter } from "../nav/ghosts.jsx";
+import { lenis } from "../lib/scroll.js";
 
 const TOOLS = ["str_replace", "fs_write", "delete_file", "execute_bash"];
 // The pre-image of the file "as it is now" in this simulation, and a different one for "changed since".
@@ -67,6 +68,8 @@ export function Gate({ snap }) {
     e && e.preventDefault();
     const out = decide(rules, last, !sit.drift, proposal, clearances);
     setRes(null); setN((k) => k + 1);
+    // one column: bring the desk into view so the answer is not below the fold
+    if (innerWidth < 900 && desk.current) { if (lenis) lenis.scrollTo(desk.current, { offset: -90, duration: 0.8 }); else desk.current.scrollIntoView({ block: "start" }); }
     if (!bus.reduce) await new Promise((r) => gsap.fromTo(slip.current, { x: -260, y: 30, rotation: -14, opacity: 0 }, { x: 0, y: 0, rotation: -3, opacity: 1, duration: 0.55, ease: "power3.out", onComplete: r }));
     else gsap.set(slip.current, { opacity: 1 });
     const reason = out[1], deny = out[0] === "DENY";
