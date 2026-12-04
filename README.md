@@ -8,7 +8,8 @@ a logbook that anyone can check.
 The board's first job was to bring back a second dead thing: `logcat-color`, a Python 2
 program last updated in 2017.
 
-- **Live site:** https://jaydearcadian.github.io/Minute-book/ (try the gate in your browser)
+- **Live site:** https://minute-book-board.vercel.app (try the gate in your browser; mirror on
+  [GitHub Pages](https://jaydearcadian.github.io/Minute-book/))
 - **Video:** [video link: add after upload]
 - **Built for:** Kiroween 2026, Resurrection category
 
@@ -97,7 +98,7 @@ The board uses only the Python standard library and makes no network calls.
 
 ## Try it
 
-**In your browser.** On the [live site](https://jaydearcadian.github.io/Minute-book/), "Try
+**In your browser.** On the [live site](https://minute-book-board.vercel.app), "Try
 it" runs the same decision function as the hook, rewritten in JavaScript. "Check it yourself",
 in the logbook section, runs three checks on the logbook you choose (the page's copy, the
 current one on GitHub, or a file of your own):
