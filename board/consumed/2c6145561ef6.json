@@ -1,0 +1,8 @@
+{
+  "id": "2c6145561ef6",
+  "minute": 4,
+  "path": ".kiro/specs/revival/tasks.md",
+  "pre_image": "bdad80c05a535d87e9db3ef538729724e23e4900f73e3bb2a9a8bf98cafe7515",
+  "reason": "tick completed tasks; split 3.1 into done and open cases; mark 3.2, 5.1 and the limits card as open",
+  "ts": 1796356823.2657042
+}

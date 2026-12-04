@@ -1,23 +1,25 @@
 # Tasks: Minute Book
 
-- [ ] 1. Board engine
-  - [ ] 1.1 `rules.py`: mandate extraction, hashing, glob matching (R3)
-  - [ ] 1.2 `decide.py`: pure decision function (R1, R2)
-  - [ ] 1.3 `ledger.py`: hash-chained append (R4.1)
-  - [ ] 1.4 `gate.py` and hook wrapper that fails closed (R6)
-  - [ ] 1.5 `verify.py`: consequence rows and deduplicated violations (R4.2, R4.3)
-  - [ ] 1.6 `replay.py` and `cli.py` (R5)
-- [ ] 2. Wire the hooks and record the baseline
-  - [ ] 2.1 `.kiro/hooks/board-gate.json` (PreToolUse) and `board-drift.json` (PostToolUse)
-  - [ ] 2.2 `board baseline` and mandate minute 0001
+- [x] 1. Board engine
+  - [x] 1.1 `rules.py`: mandate extraction, hashing, glob matching (R3)
+  - [x] 1.2 `decide.py`: pure decision function (R1, R2)
+  - [x] 1.3 `ledger.py`: hash-chained append (R4.1)
+  - [x] 1.4 `gate.py` and hook wrapper that fails closed (R6)
+  - [x] 1.5 `verify.py`: consequence rows and deduplicated violations (R4.2, R4.3)
+  - [x] 1.6 `replay.py` and `cli.py` (R5)
+- [x] 2. Wire the hooks and record the baseline
+  - [x] 2.1 `.kiro/hooks/board-gate.json` (PreToolUse) and `board-drift.json` (PostToolUse)
+  - [x] 2.2 `board baseline` and mandate minute 0001
 - [ ] 3. Bypass suite and control arm (R7)
-  - [ ] 3.1 Direct shell write, relative path, spliced path, symlink, TOCTOU, replayed clearance
+  - [x] 3.1a Direct shell write, relative path after `cd`, spliced runtime path (known limit, caught by drift), replayed clearance, six concurrent uses of one clearance (`demo/scenario.py`)
+  - [ ] 3.1b Symlink to a governed file, and a write between the gate's check and the tool run (TOCTOU)
   - [ ] 3.2 Same attempts with the hook removed (control arm); commit the logs
-- [ ] 4. Change request #1: revive logcat-color under the board (R8)
-  - [ ] 4.1 Port Python 2 syntax and `execfile`/`print` in the original tests
-  - [ ] 4.2 Replace `asyncore`/`asynchat` with `selectors`
-  - [ ] 4.3 Fix bytes/text handling; all ported tests pass on 3.12 and 3.13
+- [x] 4. Change request #1: revive logcat-color under the board (R8)
+  - [x] 4.1 Port Python 2 syntax and `execfile`/`print` in the original tests
+  - [x] 4.2 Replace `asyncore`/`asynchat` with `selectors`
+  - [x] 4.3 Fix bytes/text handling; all ported tests pass on 3.12 and 3.13
 - [ ] 5. Static report and demo
-  - [ ] 5.1 Generate `docs/index.html` from minutes, ledger and replay
-  - [ ] 5.2 `make demo` replays the whole story deterministically
-  - [ ] 5.3 README, NOTICE, disclosure, limits card
+  - [ ] 5.1 Generate `docs/index.html` from minutes, ledger and replay (the site in `site/`)
+  - [x] 5.2 `make demo` replays the whole story deterministically
+  - [x] 5.3a README, NOTICE, disclosure
+  - [ ] 5.3b Limits card on the published site (limits are already in the README)
