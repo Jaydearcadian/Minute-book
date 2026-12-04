@@ -1,33 +1,48 @@
 # Minute Book
 
-Minute Book makes Kiro's AI assistant ask a person for permission before it changes a
-protected file, and it keeps a logbook of every request that anyone can check.
+Minute Book brings a dead piece of technology back to life: the change-control board that
+guarded company mainframes in the 1970s. This time it guards your code from Kiro's AI
+assistant. A person signs off each change to a protected file, and every request goes into
+a logbook that anyone can check.
+
+The board's first job was to bring back a second dead thing: `logcat-color`, a Python 2
+program last updated in 2017.
 
 - **Live site:** https://jaydearcadian.github.io/Minute-book/ (try the gate in your browser)
 - **Video:** [video link: add after upload]
 - **Built for:** Kiroween 2026, Resurrection category
 
-## The idea in plain words
+## What we brought back
 
-AI coding assistants such as the one in Kiro can edit files and run commands on their own.
-That is useful, and it also means a change can land before anyone has looked at it.
+### 1. The change-control board (1970s)
 
-In the 1970s, companies had the same worry about their mainframes. Nobody changed one
-without a signed minute from the change-control board: a written rule, a numbered record,
-a signature for each change, and a logbook. Minute Book brings that paperwork back for an
-AI assistant.
+When a company ran on one mainframe, a bad change could stop the business, so nobody
+changed it on their own. A change-control board met, approved each change, recorded it in
+numbered minutes and kept a log. Most software teams have since replaced the meeting with
+code review and automated tests.
+
+AI coding assistants bring the old problem back. The assistant in Kiro can edit files and
+run commands on its own, so a change can land before anyone has looked at it. Minute Book
+rebuilds the board's paperwork as software that Kiro runs before every action:
+
+| On the 1970s board | In Minute Book |
+|---|---|
+| The written rules for what may change | A list of protected files in the project's spec (the *mandate*) |
+| Numbered minutes | Each published version of the rules, numbered and fingerprinted |
+| A signature for each change | A *clearance*: permission from a person to edit one file, once |
+| The change log | A logbook (the *ledger*) where each entry is linked to the one before |
 
 Here is what happens when the assistant tries to edit a protected file:
 
-1. Kiro runs our check before the edit happens. The check finds no permission, so it
+1. Kiro runs our check before the edit happens. The check finds no clearance, so it
    refuses, and the assistant sees the reason (for example `NO_CLEARANCE`).
-2. A person issues a **clearance**: permission to edit that one file, once.
+2. A person issues a clearance for that one file.
 3. The assistant tries again. The check finds the clearance, allows the edit and marks the
    clearance as used.
-4. Every step goes into a logbook. Each entry is linked to the one before it, so if anyone
-   edits an old entry, the check that reads the logbook fails at that entry.
+4. Every step goes into the logbook. If anyone edits an old entry, the check that reads the
+   logbook fails at that entry.
 
-## What we used it on: a dead program
+### 2. A dead program: logcat-color (2017)
 
 To test the board on real work, we used it to revive
 [`logcat-color`](https://github.com/marshall/logcat-color). Android developers used it to

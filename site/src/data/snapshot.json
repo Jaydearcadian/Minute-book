@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T16:34:08Z",
- "commit": "14995e35fe4ae4e2f90a2fb3fe5ad2c9e3a77558",
+ "generated": "2026-12-04T16:39:06Z",
+ "commit": "e0b9bd3d12bc8be83eb98c2acd56050906933225",
  "rows": [
   [
    1,
@@ -4731,6 +4731,61 @@
    null,
    "",
    1796402047
+  ],
+  [
+   431,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402069
+  ],
+  [
+   432,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402098
+  ],
+  [
+   433,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402113
+  ],
+  [
+   434,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402328
+  ],
+  [
+   435,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402346
   ]
  ],
  "minutes": {
@@ -5035,8 +5090,8 @@
     "test_package_name_filter_android_51"
    ],
    "ran": [
-    "Ran 23 tests in 0.780s",
-    "Ran 23 tests in 0.975s"
+    "Ran 23 tests in 0.833s",
+    "Ran 23 tests in 0.777s"
    ],
    "result": "suite result: .venv312=PASS, .venv313=PASS",
    "ok": true
@@ -5353,15 +5408,15 @@
  },
  "replay_ok": true,
  "replay_line": [
-  "decisions re-derived: 332, matching: 332, skipped (race): 0"
+  "decisions re-derived: 337, matching: 337, skipped (race): 0"
  ],
  "head": {
-  "seq": 430,
-  "sha256": "e87de8e01b545d1b6e40f8c3903bbabe4a7ccd5d3f76fdf2229d52a3ce2ec9f6"
+  "seq": 435,
+  "sha256": "e63e1285b880bd3161c58404f91a8a12e4f9be0cfda1ce85dd23d2565656d6c3"
  },
  "counts": {
-  "rows": 430,
-  "decisions": 332,
+  "rows": 435,
+  "decisions": 337,
   "denied": 33,
   "cleared": 41,
   "clearances": 41,
@@ -5369,31 +5424,6 @@
   "minutes": 4
  },
  "mugs": [
-  {
-   "seq": 382,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 383,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 384,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
-  },
-  {
-   "seq": 385,
-   "kind": "operator",
-   "label": "clearance 7e161c7a0409 \u00b7 .kiro/steering/design-system.md"
-  },
-  {
-   "seq": 386,
-   "kind": "allow",
-   "label": "fs_write \u00b7 CLEARED \u00b7 .kiro/steering/design-system.md"
-  },
   {
    "seq": 388,
    "kind": "quiet",
@@ -5596,6 +5626,31 @@
   },
   {
    "seq": 430,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 431,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 432,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 433,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 434,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 435,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   }

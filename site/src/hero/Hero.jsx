@@ -93,7 +93,7 @@ export function Hero({ snap }) {
       <div className="hero-copy">
         <div className="kicker">Kiroween 2026 · Resurrection</div>
         <h1><span>Every agent edit</span><span>needs a minute.</span></h1>
-        <p className="lede">AI coding assistants can change the files in your project without asking. Minute Book makes Kiro's assistant ask first. A person approves each change, one file and one edit at a time, and every request goes into a logbook that anyone can check.</p>
+        <p className="lede">In the 1970s, nobody changed a company's mainframe without a signed minute from its change-control board. Minute Book brings that board back to life for Kiro's AI assistant: a person signs off each change to a protected file, and every request goes into a logbook that anyone can check.</p>
         <div className="cta">
           <button className="btn primary" onClick={tryEdit} disabled={busy}>{phase === "cleared" ? "Try another edit" : busy ? "The board is deciding" : "Try to edit something"}</button>
           <a className="btn" href="#board" onClick={(e) => { e.preventDefault(); scrollTo("#board"); }}>See how it works <Arrow /></a>

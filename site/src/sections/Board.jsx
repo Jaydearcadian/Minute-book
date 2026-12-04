@@ -79,8 +79,8 @@ export function Board({ snap }) {
     <section className="sec board" id="board" ref={root} aria-labelledby="board-h">
       <div className="board-pin">
         <div className="wrap board-head">
-          <SectionHead n={2} kicker="How it works" title="Four steps from 1971." id="board-h">
-            In the 1970s, nobody changed a company's mainframe without a signed minute from its change-control board. Minute Book applies the same paperwork to an AI assistant, using a Kiro hook: a small program Kiro runs before the assistant acts, which can say no.
+          <SectionHead n={2} kicker="How it works" title="Four steps from the 1970s." id="board-h">
+            These are the old board's four pieces of paperwork, rebuilt as software. Kiro runs them through a hook: a small program that runs before each action the assistant takes, and can say no.
           </SectionHead>
         </div>
         <div className="board-track" ref={track}>
