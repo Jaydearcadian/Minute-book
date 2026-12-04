@@ -1,0 +1,8 @@
+{
+  "id": "fba1dbf250fc",
+  "minute": 4,
+  "path": "docs/.nojekyll",
+  "pre_image": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+  "reason": "remove the empty docs folder; Pages serves the repository root",
+  "ts": 1796401916.6188993
+}
