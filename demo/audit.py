@@ -80,6 +80,10 @@ def main():
                 if "[REDACTED]" in s or "TopSecretValue" in s or "hunter2" in s:
                     continue  # fixtures from the redaction test
                 hits.add((f, "named", s[:36]))
+            # the token-shape heuristic is noise in lockfile integrity hashes and minified bundles;
+            # the named patterns above still scan those files
+            if f.endswith("package-lock.json") or f.startswith(("site/www/", "site-preview/")):
+                continue
             for m in longtok.finditer(blob):
                 s = m.group(0)
                 if re.fullmatch(r"[0-9a-f]{30,}", s) or re.fullmatch(r"[a-z_]+", s):
