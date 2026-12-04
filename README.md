@@ -150,7 +150,7 @@ only works when standard input is a terminal.
    `python3 board/cli.py baseline`.
 4. Issue clearances with `python3 board/cli.py clear PATH --reason "..."`.
 
-Operator commands: `publish`, `baseline`, `accept`, `clear`, `status`, `verify`, `replay`.
+Operator commands: `publish`, `baseline`, `accept`, `clear`, `redact`, `status`, `verify`, `replay`.
 
 ## What it cannot do
 
@@ -173,10 +173,17 @@ Operator commands: `publish`, `baseline`, `accept`, `clear`, `status`, `verify`,
   person saving a file. Those edits show up only in the drift check.
 - **Shell commands are stored in the logbook** with secrets removed by pattern matching.
   That is best effort, so do not put credentials on a command line.
-- **The logbook keeps six `VIOLATION` entries** from building the board itself: two from
-  creating the hook files before the first baseline, three from a timing bug when tool calls
-  ran in parallel (fixed), and one from a bug in the order the drift check read its files
-  (fixed). They stay, because deleting an entry would break the chain.
+- **The logbook keeps 73 `VIOLATION` entries, all from building the board itself.** Six are
+  early: two from creating the hook files before the first baseline, three from a timing bug
+  when tool calls ran in parallel (fixed), and one from a bug in the order the drift check read
+  its files (fixed). The other 67 (entries 532 to 599) are false alarms: the `redact` command
+  rewrote the logbook while the drift check was reading it, so the check saw no record of any
+  file and flagged every one. `redact` now holds the board's lock (fixed). The entries stay.
+- **One entry was redacted.** A search command put the first 15 characters of a GitHub token
+  into entry 507. `python3 board/cli.py redact` replaced them with `[REDACTED]`, re-hashed the
+  chain from entry 507 on, and recorded a `REDACT` entry saying so. That entry was never pushed
+  before the redaction. Redaction is the one way the operator can rewrite the logbook, and it
+  is always on the record.
 - **One bug in `logcat-color` stayed:** its line-wrapping loop never ends when the terminal
   reports zero columns. It is in the original, and the revival leaves it alone.
 

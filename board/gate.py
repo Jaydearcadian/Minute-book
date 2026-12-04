@@ -22,7 +22,9 @@ _W = r"[^\s\"';&|<>()`]+"  # a "word" that never swallows quotes or shell operat
 _SECRET = re.compile(
     r"(?i)(bearer\s+)" + _W
     + r"|(authorization:\s*)" + _W + r"(?:\s+" + _W + r")?"
-    + r"|\b(?:ghp_|gho_|ghs_|ghu_|github_pat_|glpat-|sk-|xox[abp]-|AKIA)[A-Za-z0-9_\-]{8,}"
+    # token prefixes are redacted at any length, so even a partial token never reaches the ledger
+    + r"|\b(?:ghp_|gho_|ghs_|ghu_|github_pat_|glpat-|vcp_|xox[abp]-)[A-Za-z0-9_\-]+"
+    + r"|\b(?:sk-|AKIA)[A-Za-z0-9_\-]{8,}"
     + r"|((?:token|secret|password|passwd|api[_-]?key)\s*[=:]\s*)" + _W
 )
 

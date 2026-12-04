@@ -5,11 +5,18 @@
   accept PATH...                  accept the current state of specific files
   publish --reason TEXT           publish the spec's mandate block as the next minute
   clear PATH --reason TEXT        issue a single-use clearance for one edit of PATH
+  redact --strings-file F --reason TEXT
+                                  replace each string listed in F (one per line) with [REDACTED]
+                                  in the ledger, re-hash the chain from the first changed row,
+                                  and record a REDACT row. The strings never appear on the
+                                  command line, so they never reach the ledger themselves.
   status                          show the mandate, open clearances and chain health
   verify                          list governed files that differ from the accepted state
   replay                          verify the chains and re-derive every decision
 """
 import argparse
+import fcntl
+import json
 import os
 import sys
 
@@ -19,7 +26,7 @@ import ledger  # noqa: E402
 import replay  # noqa: E402
 import store  # noqa: E402
 import verify  # noqa: E402
-from rules import ROOT, load_spec_rules, sha256_file, to_rel  # noqa: E402
+from rules import ROOT, canonical, load_spec_rules, sha256_file, sha256_text, to_rel  # noqa: E402
 
 
 def _need_minute():
@@ -73,6 +80,58 @@ def cmd_clear(a):
     return 0
 
 
+def _scrub(value, strings):
+    if isinstance(value, str):
+        for s in strings:
+            value = value.replace(s, "[REDACTED]")
+        return value
+    if isinstance(value, list):
+        return [_scrub(v, strings) for v in value]
+    if isinstance(value, dict):
+        return {k: _scrub(v, strings) for k, v in value.items()}
+    return value
+
+
+def cmd_redact(a):
+    with open(a.strings_file, encoding="utf-8") as f:
+        strings = [s.strip() for s in f if s.strip()]
+    if not strings or any(len(s) < 4 for s in strings):
+        sys.exit("redact: list at least one string of 4 or more characters")
+    problems = ledger.verify_chain()
+    if problems:
+        sys.exit("redact: the chain is already broken, fix that first: " + problems[0])
+    # Hold the board lock as well as the ledger's own: the drift check reads the ledger under
+    # board/.lock, and without it it once saw a half-written ledger (rows 532-599).
+    with open(os.path.join(ROOT, "board", ".lock"), "a+") as board_lock, open(ledger.LEDGER, "r+", encoding="utf-8") as f:
+        fcntl.flock(board_lock, fcntl.LOCK_EX)
+        fcntl.flock(f, fcntl.LOCK_EX)
+        rows = [json.loads(ln) for ln in f.read().splitlines() if ln.strip()]
+        changed, prev = [], ledger.ZERO
+        for r in rows:
+            body = {k: v for k, v in r.items() if k != "sha256"}
+            new = _scrub(body, strings)
+            if new != body:
+                changed.append(r["seq"])
+            if changed:  # from the first changed row on, every link and hash is recomputed
+                new["prev"] = prev
+                r.clear()
+                r.update(new)
+                r["sha256"] = sha256_text(canonical(new))
+            prev = r["sha256"]
+        if changed:
+            f.seek(0)
+            f.truncate()
+            f.write("".join(json.dumps(r, sort_keys=True) + "\n" for r in rows))
+            f.flush()
+            os.fsync(f.fileno())
+    if not changed:
+        print("redact: nothing to redact")
+        return 0
+    ledger.append("REDACT", rows=changed, rehashed_from=changed[0], reason=a.reason)
+    print("redacted %d row(s) %s; chain re-hashed from row %d" % (len(changed), changed, changed[0]))
+    return 0
+
+
 def cmd_status(a):
     m = store.latest_minute()
     if not m:
@@ -109,6 +168,7 @@ def main():
     p = sub.add_parser("baseline"); p.set_defaults(fn=cmd_baseline)
     p = sub.add_parser("accept"); p.add_argument("paths", nargs="+"); p.add_argument("--reason"); p.set_defaults(fn=cmd_accept)
     p = sub.add_parser("clear"); p.add_argument("path"); p.add_argument("--reason", required=True); p.set_defaults(fn=cmd_clear)
+    p = sub.add_parser("redact"); p.add_argument("--strings-file", required=True); p.add_argument("--reason", required=True); p.set_defaults(fn=cmd_redact)
     p = sub.add_parser("status"); p.set_defaults(fn=cmd_status)
     p = sub.add_parser("verify"); p.set_defaults(fn=cmd_verify)
     p = sub.add_parser("replay"); p.set_defaults(fn=cmd_replay)

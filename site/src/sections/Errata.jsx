@@ -35,7 +35,7 @@ export function Errata({ snap }) {
         <div className="err-grid">
           <div className="err-card" data-rise="1">
             <h3>{vio.length} cracked mugs</h3>
-            <p>A cracked mug is a file that changed without a clearance. All six happened while we were building the board: two when the hook files were created before the board recorded their starting state, three from a timing bug when several actions ran at once, and one from a bug in the order the check read its files. Both bugs are fixed. The entries stay, because deleting one would break the chain.</p>
+            <p>A cracked mug is a file that changed without a clearance, or that the check believed had. All of them came from building the board itself. Six are from early on: two when the hook files were created before the board recorded their starting state, three from a timing bug when several actions ran at once, and one from a bug in the order the check read its files. The other 67 (entries #0532 to #0599) are false alarms from one moment: the new redact command was rewriting the logbook while the after-action check read it, so the check saw no record of any file and flagged every one. The redact command now waits for the check's lock. Every bug is fixed, and every entry stays.</p>
             <ul className="vio">{vio.map((r) => <li key={r[0]}><b>{pad(r[0])}</b> <code>{r[6]}</code> <span>{r[3]}</span></li>)}</ul>
           </div>
           <div className="err-card" data-rise="2">

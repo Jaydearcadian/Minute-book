@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T16:54:16Z",
- "commit": "d6c87b3f1d4b64e27e0ac8281ada8f384d86d0e8",
+ "generated": "2026-12-04T20:26:03Z",
+ "commit": "9adfd44faa1a5611376cc43ac71b9a9861f68730",
  "rows": [
   [
    1,
@@ -4951,6 +4951,1799 @@
    null,
    "",
    1796403256
+  ],
+  [
+   451,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403259
+  ],
+  [
+   452,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403277
+  ],
+  [
+   453,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403414
+  ],
+  [
+   454,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403429
+  ],
+  [
+   455,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403448
+  ],
+  [
+   456,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403491
+  ],
+  [
+   457,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403508
+  ],
+  [
+   458,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796403567
+  ],
+  [
+   459,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405505
+  ],
+  [
+   460,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405541
+  ],
+  [
+   461,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405846
+  ],
+  [
+   462,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405865
+  ],
+  [
+   463,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405888
+  ],
+  [
+   464,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405905
+  ],
+  [
+   465,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796405929
+  ],
+  [
+   466,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407280
+  ],
+  [
+   467,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407295
+  ],
+  [
+   468,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407313
+  ],
+  [
+   469,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407340
+  ],
+  [
+   470,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407359
+  ],
+  [
+   471,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407376
+  ],
+  [
+   472,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407395
+  ],
+  [
+   473,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407432
+  ],
+  [
+   474,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407489
+  ],
+  [
+   475,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407503
+  ],
+  [
+   476,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407570
+  ],
+  [
+   477,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407619
+  ],
+  [
+   478,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407664
+  ],
+  [
+   479,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407766
+  ],
+  [
+   480,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407783
+  ],
+  [
+   481,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796407798
+  ],
+  [
+   482,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408350
+  ],
+  [
+   483,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408368
+  ],
+  [
+   484,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408394
+  ],
+  [
+   485,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408411
+  ],
+  [
+   486,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408445
+  ],
+  [
+   487,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408467
+  ],
+  [
+   488,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408467
+  ],
+  [
+   489,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408484
+  ],
+  [
+   490,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408506
+  ],
+  [
+   491,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408521
+  ],
+  [
+   492,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408540
+  ],
+  [
+   493,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408557
+  ],
+  [
+   494,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796408573
+  ],
+  [
+   495,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796413956
+  ],
+  [
+   496,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796413956
+  ],
+  [
+   497,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796413971
+  ],
+  [
+   498,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796413972
+  ],
+  [
+   499,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796413991
+  ],
+  [
+   500,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796413992
+  ],
+  [
+   501,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414013
+  ],
+  [
+   502,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414013
+  ],
+  [
+   503,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414042
+  ],
+  [
+   504,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414065
+  ],
+  [
+   505,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414065
+  ],
+  [
+   506,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414277
+  ],
+  [
+   507,
+   "DECISION",
+   "deny",
+   "execute_bash",
+   "DENY",
+   "SHELL_TOUCHES_GOVERNED",
+   null,
+   "",
+   1796414292
+  ],
+  [
+   508,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796414306
+  ],
+  [
+   509,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415114
+  ],
+  [
+   510,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415138
+  ],
+  [
+   511,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415153
+  ],
+  [
+   512,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415171
+  ],
+  [
+   513,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415197
+  ],
+  [
+   514,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415210
+  ],
+  [
+   515,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415225
+  ],
+  [
+   516,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415251
+  ],
+  [
+   517,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415267
+  ],
+  [
+   518,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415294
+  ],
+  [
+   519,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415575
+  ],
+  [
+   520,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415595
+  ],
+  [
+   521,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415615
+  ],
+  [
+   522,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415634
+  ],
+  [
+   523,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415710
+  ],
+  [
+   524,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415710
+  ],
+  [
+   525,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "redact known token prefixes at any length, so a partial token never reaches the ledger",
+   "board/gate.py",
+   "a51350e93077",
+   1796415710
+  ],
+  [
+   526,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "add a redact command so a secret that reached the ledger can be removed and the chain re-hashed, on the record",
+   "board/cli.py",
+   "b2a2670aa83c",
+   1796415710
+  ],
+  [
+   527,
+   "DECISION",
+   "allow",
+   "fs_write",
+   "ALLOW",
+   "CLEARED",
+   "board/cli.py",
+   "b2a2670aa83c",
+   1796415742
+  ],
+  [
+   528,
+   "CONSEQUENCE",
+   "quiet",
+   "fs_write",
+   "",
+   "",
+   "board/cli.py",
+   "b2a2670aa83c",
+   1796415742
+  ],
+  [
+   529,
+   "DECISION",
+   "allow",
+   "str_replace",
+   "ALLOW",
+   "CLEARED",
+   "board/gate.py",
+   "a51350e93077",
+   1796415743
+  ],
+  [
+   530,
+   "CONSEQUENCE",
+   "quiet",
+   "str_replace",
+   "",
+   "",
+   "board/gate.py",
+   "a51350e93077",
+   1796415744
+  ],
+  [
+   531,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415759
+  ],
+  [
+   532,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/hooks/board-drift.json",
+   "",
+   1796415759
+  ],
+  [
+   533,
+   "REDACT",
+   "quiet",
+   "",
+   "",
+   "a GitHub token prefix reached row 507 through a search command; removed at the operator's request",
+   null,
+   "",
+   1796415759
+  ],
+  [
+   534,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/hooks/board-gate.json",
+   "",
+   1796415759
+  ],
+  [
+   535,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/specs/revival/design.md",
+   "",
+   1796415759
+  ],
+  [
+   536,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/specs/revival/requirements.md",
+   "",
+   1796415759
+  ],
+  [
+   537,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/specs/revival/tasks.md",
+   "",
+   1796415759
+  ],
+  [
+   538,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/steering/limits.md",
+   "",
+   1796415759
+  ],
+  [
+   539,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   ".kiro/steering/product.md",
+   "",
+   1796415759
+  ],
+  [
+   540,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/cli.py",
+   "",
+   1796415759
+  ],
+  [
+   541,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/decide.py",
+   "",
+   1796415759
+  ],
+  [
+   542,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/gate.py",
+   "",
+   1796415759
+  ],
+  [
+   543,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/ledger.py",
+   "",
+   1796415759
+  ],
+  [
+   544,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/replay.py",
+   "",
+   1796415759
+  ],
+  [
+   545,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/rules.py",
+   "",
+   1796415759
+  ],
+  [
+   546,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/store.py",
+   "",
+   1796415759
+  ],
+  [
+   547,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "board/verify.py",
+   "",
+   1796415759
+  ],
+  [
+   548,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/.gitignore",
+   "",
+   1796415759
+  ],
+  [
+   549,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/LICENSE",
+   "",
+   1796415759
+  ],
+  [
+   550,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/MANIFEST.in",
+   "",
+   1796415759
+  ],
+  [
+   551,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/README.md",
+   "",
+   1796415759
+  ],
+  [
+   552,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcat-color",
+   "",
+   1796415759
+  ],
+  [
+   553,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/__init__.py",
+   "",
+   1796415759
+  ],
+  [
+   554,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/column.py",
+   "",
+   1796415759
+  ],
+  [
+   555,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/config.py",
+   "",
+   1796415759
+  ],
+  [
+   556,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/format.py",
+   "",
+   1796415759
+  ],
+  [
+   557,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/layout.py",
+   "",
+   1796415759
+  ],
+  [
+   558,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/profile.py",
+   "",
+   1796415759
+  ],
+  [
+   559,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/logcatcolor/reader.py",
+   "",
+   1796415759
+  ],
+  [
+   560,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/release.py",
+   "",
+   1796415759
+  ],
+  [
+   561,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/setup.json",
+   "",
+   1796415759
+  ],
+  [
+   562,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/setup.py",
+   "",
+   1796415759
+  ],
+  [
+   563,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/common.py",
+   "",
+   1796415759
+  ],
+  [
+   564,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/config_test.py",
+   "",
+   1796415759
+  ],
+  [
+   565,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/configs/brief_filter_config",
+   "",
+   1796415759
+  ],
+  [
+   566,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/configs/empty_config",
+   "",
+   1796415759
+  ],
+  [
+   567,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/configs/simple_config",
+   "",
+   1796415759
+  ],
+  [
+   568,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/format_test.py",
+   "",
+   1796415759
+  ],
+  [
+   569,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/logcat_color_test.py",
+   "",
+   1796415759
+  ],
+  [
+   570,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/logs/brief_log",
+   "",
+   1796415759
+  ],
+  [
+   571,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/mock-adb",
+   "",
+   1796415759
+  ],
+  [
+   572,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/profile_test.py",
+   "",
+   1796415760
+  ],
+  [
+   573,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "revived/test/test.py",
+   "",
+   1796415760
+  ],
+  [
+   574,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/.gitignore",
+   "",
+   1796415760
+  ],
+  [
+   575,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/LICENSE",
+   "",
+   1796415760
+  ],
+  [
+   576,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/MANIFEST.in",
+   "",
+   1796415760
+  ],
+  [
+   577,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/README.md",
+   "",
+   1796415760
+  ],
+  [
+   578,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcat-color",
+   "",
+   1796415760
+  ],
+  [
+   579,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/__init__.py",
+   "",
+   1796415760
+  ],
+  [
+   580,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/column.py",
+   "",
+   1796415760
+  ],
+  [
+   581,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/config.py",
+   "",
+   1796415760
+  ],
+  [
+   582,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/format.py",
+   "",
+   1796415760
+  ],
+  [
+   583,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/layout.py",
+   "",
+   1796415760
+  ],
+  [
+   584,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/profile.py",
+   "",
+   1796415760
+  ],
+  [
+   585,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/logcatcolor/reader.py",
+   "",
+   1796415760
+  ],
+  [
+   586,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/release.py",
+   "",
+   1796415760
+  ],
+  [
+   587,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/setup.json",
+   "",
+   1796415760
+  ],
+  [
+   588,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/setup.py",
+   "",
+   1796415760
+  ],
+  [
+   589,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/common.py",
+   "",
+   1796415760
+  ],
+  [
+   590,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/config_test.py",
+   "",
+   1796415760
+  ],
+  [
+   591,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/configs/brief_filter_config",
+   "",
+   1796415760
+  ],
+  [
+   592,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/configs/empty_config",
+   "",
+   1796415760
+  ],
+  [
+   593,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/configs/simple_config",
+   "",
+   1796415760
+  ],
+  [
+   594,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/format_test.py",
+   "",
+   1796415760
+  ],
+  [
+   595,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/logcat_color_test.py",
+   "",
+   1796415760
+  ],
+  [
+   596,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/logs/brief_log",
+   "",
+   1796415760
+  ],
+  [
+   597,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/mock-adb",
+   "",
+   1796415760
+  ],
+  [
+   598,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/profile_test.py",
+   "",
+   1796415760
+  ],
+  [
+   599,
+   "VIOLATION",
+   "violation",
+   "fs_write",
+   "",
+   "",
+   "vendor/logcat-color/test/test.py",
+   "",
+   1796415760
+  ],
+  [
+   600,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415775
+  ],
+  [
+   601,
+   "DECISION",
+   "deny",
+   "execute_bash",
+   "DENY",
+   "SHELL_TOUCHES_GOVERNED",
+   null,
+   "",
+   1796415792
+  ],
+  [
+   602,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415805
+  ],
+  [
+   603,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415806
+  ],
+  [
+   604,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415828
+  ],
+  [
+   605,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415875
+  ],
+  [
+   606,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "redact must hold board/.lock: the drift check read a half-written ledger and flagged 67 files (rows 532-599)",
+   "board/cli.py",
+   "e215a60aa295",
+   1796415875
+  ],
+  [
+   607,
+   "DECISION",
+   "allow",
+   "str_replace",
+   "ALLOW",
+   "CLEARED",
+   "board/cli.py",
+   "e215a60aa295",
+   1796415878
+  ],
+  [
+   608,
+   "CONSEQUENCE",
+   "quiet",
+   "str_replace",
+   "",
+   "",
+   "board/cli.py",
+   "e215a60aa295",
+   1796415878
+  ],
+  [
+   609,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415878
+  ],
+  [
+   610,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415893
+  ],
+  [
+   611,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796415918
+  ],
+  [
+   612,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415942
+  ],
+  [
+   613,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796415963
   ]
  ],
  "minutes": {
@@ -5255,8 +7048,8 @@
     "test_package_name_filter_android_51"
    ],
    "ran": [
-    "Ran 23 tests in 0.894s",
-    "Ran 23 tests in 0.858s"
+    "Ran 23 tests in 0.722s",
+    "Ran 23 tests in 0.714s"
    ],
    "result": "suite result: .venv312=PASS, .venv313=PASS",
    "ok": true
@@ -5573,249 +7366,249 @@
  },
  "replay_ok": true,
  "replay_line": [
-  "decisions re-derived: 350, matching: 350, skipped (race): 0"
+  "decisions re-derived: 439, matching: 439, skipped (race): 0"
  ],
  "head": {
-  "seq": 450,
-  "sha256": "2197aa91bcda0880155b6b0d802755f41c32df4255627725efe54c5e0ff280a8"
+  "seq": 613,
+  "sha256": "0b3fb01179f7c94f2e62d29a56a1273f9ad4509c8198661a18b38de9d96246d6"
  },
  "counts": {
-  "rows": 450,
-  "decisions": 350,
-  "denied": 33,
-  "cleared": 42,
-  "clearances": 42,
-  "violations": 6,
+  "rows": 613,
+  "decisions": 439,
+  "denied": 35,
+  "cleared": 45,
+  "clearances": 45,
+  "violations": 73,
   "minutes": 4
  },
  "mugs": [
   {
-   "seq": 402,
+   "seq": 501,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 403,
+   "seq": 502,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 404,
+   "seq": 503,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 504,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 505,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 506,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 507,
    "kind": "deny",
    "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
   },
   {
-   "seq": 405,
+   "seq": 508,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 406,
+   "seq": 509,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 407,
+   "seq": 510,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 408,
+   "seq": 511,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 409,
+   "seq": 512,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 410,
+   "seq": 513,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 411,
+   "seq": 514,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 412,
+   "seq": 515,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 413,
+   "seq": 516,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 414,
+   "seq": 517,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 415,
+   "seq": 518,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 416,
+   "seq": 519,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 417,
+   "seq": 520,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 418,
+   "seq": 521,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 419,
+   "seq": 522,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 523,
    "kind": "quiet",
    "label": "execute_bash \u00b7 OPERATOR_COMMAND"
   },
   {
-   "seq": 420,
-   "kind": "operator",
-   "label": "clearance 52ae5b70efe2 \u00b7 docs/index.html"
-  },
-  {
-   "seq": 421,
-   "kind": "allow",
-   "label": "delete_file \u00b7 CLEARED \u00b7 docs/index.html"
-  },
-  {
-   "seq": 423,
+   "seq": 524,
    "kind": "quiet",
    "label": "execute_bash \u00b7 OPERATOR_COMMAND"
   },
   {
-   "seq": 424,
+   "seq": 525,
    "kind": "operator",
-   "label": "clearance fba1dbf250fc \u00b7 docs/.nojekyll"
+   "label": "clearance a51350e93077 \u00b7 board/gate.py"
   },
   {
-   "seq": 425,
+   "seq": 526,
+   "kind": "operator",
+   "label": "clearance b2a2670aa83c \u00b7 board/cli.py"
+  },
+  {
+   "seq": 527,
    "kind": "allow",
-   "label": "delete_file \u00b7 CLEARED \u00b7 docs/.nojekyll"
+   "label": "fs_write \u00b7 CLEARED \u00b7 board/cli.py"
   },
   {
-   "seq": 427,
+   "seq": 529,
+   "kind": "allow",
+   "label": "str_replace \u00b7 CLEARED \u00b7 board/gate.py"
+  },
+  {
+   "seq": 531,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 596,
+   "kind": "violation",
+   "label": "changed outside the board \u00b7 vendor/logcat-color/test/logs/brief_log"
+  },
+  {
+   "seq": 597,
+   "kind": "violation",
+   "label": "changed outside the board \u00b7 vendor/logcat-color/test/mock-adb"
+  },
+  {
+   "seq": 598,
+   "kind": "violation",
+   "label": "changed outside the board \u00b7 vendor/logcat-color/test/profile_test.py"
+  },
+  {
+   "seq": 599,
+   "kind": "violation",
+   "label": "changed outside the board \u00b7 vendor/logcat-color/test/test.py"
+  },
+  {
+   "seq": 600,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 601,
    "kind": "deny",
    "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
   },
   {
-   "seq": 428,
+   "seq": 602,
    "kind": "quiet",
    "label": "execute_bash \u00b7 OPERATOR_COMMAND"
   },
   {
-   "seq": 429,
+   "seq": 603,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 430,
+   "seq": 604,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 431,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 432,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 433,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 434,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 435,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 436,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 437,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 438,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 439,
+   "seq": 605,
    "kind": "quiet",
    "label": "execute_bash \u00b7 OPERATOR_COMMAND"
   },
   {
-   "seq": 440,
+   "seq": 606,
    "kind": "operator",
-   "label": "clearance bfb6a17a1391 \u00b7 .kiro/steering/design-system.md"
+   "label": "clearance e215a60aa295 \u00b7 board/cli.py"
   },
   {
-   "seq": 441,
+   "seq": 607,
    "kind": "allow",
-   "label": "delete_file \u00b7 CLEARED \u00b7 .kiro/steering/design-system.md"
+   "label": "str_replace \u00b7 CLEARED \u00b7 board/cli.py"
   },
   {
-   "seq": 443,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 444,
+   "seq": 609,
    "kind": "quiet",
    "label": "execute_bash \u00b7 OPERATOR_COMMAND"
   },
   {
-   "seq": 445,
+   "seq": 610,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 611,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 612,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   },
   {
-   "seq": 446,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 447,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 448,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 449,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 450,
+   "seq": 613,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   }

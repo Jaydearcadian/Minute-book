@@ -12,7 +12,7 @@ Python standard library only, no network calls.
 | `ledger.py` | Appends entries to `ledger.jsonl`. Each entry holds the previous entry's hash and its own |
 | `verify.py` | The drift check, run by the `PostToolUse` hook. Records the new hash after a cleared edit, and a `VIOLATION` for any protected file that changed without one |
 | `replay.py` | Checks both hash chains and runs `decide()` again on every stored decision |
-| `cli.py` | The operator's commands: `publish`, `baseline`, `accept`, `clear`, `status`, `verify`, `replay` |
+| `cli.py` | The operator's commands: `publish`, `baseline`, `accept`, `clear`, `redact`, `status`, `verify`, `replay`. `redact` replaces listed strings (read from a file, never the command line) with `[REDACTED]`, re-hashes the chain and records a `REDACT` entry |
 
 | Data | What it holds |
 |---|---|

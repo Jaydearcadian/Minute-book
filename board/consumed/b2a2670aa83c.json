@@ -1,0 +1,8 @@
+{
+  "id": "b2a2670aa83c",
+  "minute": 4,
+  "path": "board/cli.py",
+  "pre_image": "97bd78d5ee45be86a501bff339a9b1b00b3f4ce21e141f552109f4e7a4b29d35",
+  "reason": "add a redact command so a secret that reached the ledger can be removed and the chain re-hashed, on the record",
+  "ts": 1796415710.1710653
+}

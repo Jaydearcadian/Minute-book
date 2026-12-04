@@ -124,7 +124,18 @@ def main():
         "violations": sum(1 for r in rows if r["type"] == "VIOLATION"),
         "minutes": len(glob.glob(os.path.join(ROOT, "board", "minutes", "*.json"))),
     }
-    mugs = [{"seq": r["seq"], "kind": kind_of(r), "label": label(r)} for r in rows if kind_of(r)][-46:]
+    # the desk shows the newest rows, with at most 4 cracked mugs so one burst of violations
+    # (rows 532-599, see README) does not fill it; the mug wall shows every row
+    mugs, vio = [], 0
+    for r in reversed(rows):
+        k = kind_of(r)
+        if not k or (k == "violation" and vio >= 4):
+            continue
+        vio += k == "violation"
+        mugs.append({"seq": r["seq"], "kind": k, "label": label(r)})
+        if len(mugs) == 46:
+            break
+    mugs.reverse()
 
     # a real sequence: a DENY NO_CLEARANCE on a file, then the clearance for that file, then the cleared edit
     example = None

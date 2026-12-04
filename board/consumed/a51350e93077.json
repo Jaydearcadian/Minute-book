@@ -1,0 +1,8 @@
+{
+  "id": "a51350e93077",
+  "minute": 4,
+  "path": "board/gate.py",
+  "pre_image": "4facf8d4ceb73ca41d7afe4b9cda9bc7fca62fe392a5f20b1ea00f2e344ff05a",
+  "reason": "redact known token prefixes at any length, so a partial token never reaches the ledger",
+  "ts": 1796415710.1609
+}

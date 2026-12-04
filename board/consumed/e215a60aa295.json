@@ -1,0 +1,8 @@
+{
+  "id": "e215a60aa295",
+  "minute": 4,
+  "path": "board/cli.py",
+  "pre_image": "43ad8a83af83eb5b36760d5822a0c12a8b5fe28ec87d3ee0b9877046ce938dfc",
+  "reason": "redact must hold board/.lock: the drift check read a half-written ledger and flagged 67 files (rows 532-599)",
+  "ts": 1796415875.111363
+}
