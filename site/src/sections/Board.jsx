@@ -79,8 +79,8 @@ export function Board({ snap }) {
     <section className="sec board" id="board" ref={root} aria-labelledby="board-h">
       <div className="board-pin">
         <div className="wrap board-head">
-          <SectionHead n={2} kicker="How it works" title="Four pieces of paper." id="board-h">
-            A change-control board from 1971, rebuilt as a Kiro hook. Nothing here is new. That is the point.
+          <SectionHead n={2} kicker="How it works" title="Four steps from 1971." id="board-h">
+            In the 1970s, nobody changed a company's mainframe without a signed minute from its change-control board. Minute Book applies the same paperwork to an AI assistant, using a Kiro hook: a small program Kiro runs before the assistant acts, which can say no.
           </SectionHead>
         </div>
         <div className="board-track" ref={track}>
@@ -90,8 +90,8 @@ export function Board({ snap }) {
               <div className="spec-head"><span>.kiro/specs/revival/requirements.md</span></div>
               <pre>{lines.map((l, i) => <span key={i} className="type-line">{l}</span>)}<span className="caret" /></pre>
             </div>
-            <h3>The mandate</h3>
-            <p>A fenced <code>mandate</code> block in the spec is the only source of rules. Steering can change what the agent wants. It cannot grant it anything.</p>
+            <h3>The rules</h3>
+            <p>A short list in the project's spec names the files that need approval and the files nobody may touch. Rules come only from this list (the <code>mandate</code> block). Instructions to the assistant cannot add to it.</p>
           </article>
 
           <article className="step" data-step="2">
@@ -107,7 +107,7 @@ export function Board({ snap }) {
               <div className="wax" aria-hidden="true"><span>{m.sha.slice(0, 6)}</span></div>
             </div>
             <h3>The minute</h3>
-            <p>Publishing hashes the mandate into a numbered minute, chained to the one before. {Object.keys(snap.minutes).length} minutes so far. Edit the spec without publishing and every edit is refused as <code>MANDATE_DRIFT</code>.</p>
+            <p>A person publishes the rules as a numbered minute, stamped with the rules' SHA-256 hash, a fingerprint that changes if any character changes. This project has {Object.keys(snap.minutes).length} minutes. If someone edits the rules without publishing them, the gate refuses every protected edit (<code>MANDATE_DRIFT</code>).</p>
           </article>
 
           <article className="step" data-step="3">
@@ -125,7 +125,7 @@ export function Board({ snap }) {
               <div className="env-post" aria-hidden="true"><Rider /></div>
             </div>
             <h3>The clearance</h3>
-            <p>The operator signs one clearance for one file, bound to the SHA-256 of the file as it is now. If the file changes first, the clearance no longer fits. Used once, it is gone.</p>
+            <p>To allow a change, a person issues a clearance: permission to edit one file, once. It carries the fingerprint of the file as it is now, so if the file changes first, the clearance no longer matches. After one edit it is used up.</p>
           </article>
 
           <article className="step" data-step="4">
@@ -139,14 +139,26 @@ export function Board({ snap }) {
               <div className="chain-links" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i key={i} className="link" />)}</div>
               <div className="shelf-head">head {pad(snap.head.seq)} <Hash value={snap.head.sha256} label="ledger head" /></div>
             </div>
-            <h3>The ledger</h3>
-            <p>Every decision goes into <code>board/ledger.jsonl</code> with the inputs that produced it, each row hashed into the next. Replay re-derives all {snap.counts.decisions} decisions from those inputs.</p>
+            <h3>The logbook</h3>
+            <p>Every request and decision is written to the ledger, <code>board/ledger.jsonl</code>. Each entry includes the fingerprint of the entry before it, so editing an old entry breaks the chain from that point on. A replay re-checks all {snap.counts.decisions} decisions from the inputs stored with them.</p>
+          </article>
+          <article className="gloss" aria-label="Words used on this page">
+            <div className="kicker">Words used on this page</div>
+            <dl>
+              <dt>Assistant</dt><dd>The AI in Kiro that writes code and runs commands. Also called the agent.</dd>
+              <dt>Hook</dt><dd>A program Kiro runs before or after each action the assistant takes. Ours can block the action.</dd>
+              <dt>Protected file</dt><dd>A file that needs a clearance before it can change. Frozen files cannot change at all.</dd>
+              <dt>Clearance</dt><dd>Permission from a person to edit one file, once.</dd>
+              <dt>Hash</dt><dd>A 64-character fingerprint (SHA-256) computed from a file or an entry. Change one character and the hash changes.</dd>
+              <dt>Ledger</dt><dd>The logbook: every request and decision, each entry linked to the one before by its hash.</dd>
+              <dt>Replay</dt><dd>Running the decision rules again on every stored request to confirm each recorded answer.</dd>
+            </dl>
           </article>
           <div className="track-end" aria-hidden="true" />
         </div>
         <div className="wrap board-foot">
           <div className="rail" ref={rail} aria-hidden="true"><i /><b /><b /><b /><b /></div>
-          <p className="tagline"><span>Steering changes intent.</span> <span>Hooks bound authority.</span></p>
+          <p className="tagline"><span>Instructions say what the assistant should do.</span> <span>The hook decides what it may do.</span></p>
         </div>
       </div>
     </section>

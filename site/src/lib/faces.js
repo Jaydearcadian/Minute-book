@@ -5,7 +5,7 @@ export const KINDS = {
   deny:     { label: "DENY",      accent: "#FF2D75" },
   violation:{ label: "VIOLATION", accent: "#A35CFF" },
   operator: { label: "OPERATOR",  accent: "#F4A23A" },
-  quiet:    { label: "QUIET",     accent: "#6D86A8" },
+  quiet:    { label: "ROUTINE",   accent: "#6D86A8" },
 };
 export const CERAMICS = ["#ECE8DF", "#C9D3DD", "#E6C9CF", "#CFD8C9", "#EFD9B8", "#A9B8C8", "#D6D0E6", "#DDE3EA"];
 const INK = "#141519";

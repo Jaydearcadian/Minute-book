@@ -1,111 +1,209 @@
 # Minute Book
 
-**The 1971 sign-off board, brought back from the dead to stop AI agents before they edit, not to explain afterwards.**
+Minute Book makes Kiro's AI assistant ask a person for permission before it changes a
+protected file, and it keeps a logbook of every request that anyone can check.
 
-Nothing reached the mainframe in 1971 without a board minute. Kiro agents can edit your
-repository with no minutes taken. Minute Book makes every agent edit to a governed path
-wait for a clearance:
+- **Live site:** https://jaydearcadian.github.io/Minute-book/ (try the gate in your browser)
+- **Video:** [video link: add after upload]
+- **Built for:** Kiroween 2026, Resurrection category
 
-1. The mandate lives in `.kiro/specs/revival/requirements.md` and is hashed into a
-   numbered, hash-chained minute (`board/minutes/`).
-2. A `PreToolUse` hook (`.kiro/hooks/`) runs `board/gate.py` and denies the edit unless
-   the operator issued a single-use clearance bound to the exact SHA-256 of the file.
-3. Every decision, with its full inputs, goes into an append-only ledger
-   (`board/ledger.jsonl`).
-4. `python3 board/cli.py replay` re-derives each decision from those inputs with the same
-   pure function and fails if any row was altered.
+## The idea in plain words
 
-Steering changes intent. Hooks bound authority.
+AI coding assistants such as the one in Kiro can edit files and run commands on their own.
+That is useful, and it also means a change can land before anyone has looked at it.
 
-## The first change request: reviving a dead program
+In the 1970s, companies had the same worry about their mainframes. Nobody changed one
+without a signed minute from the change-control board: a written rule, a numbered record,
+a signature for each change, and a logbook. Minute Book brings that paperwork back for an
+AI assistant.
 
-The board's first case is a real corpse: [`logcat-color`](https://github.com/marshall/logcat-color),
-a colorizer for Android's `adb logcat`. Last commit March 2017, last PyPI release 2013,
-Python 2 syntax, and a dependency on `asyncore`, which Python 3.12 removed. Its own test
-suite is the referee. The original sits frozen in `vendor/`; the working copy in
-`revived/` changes only through the board, and each change is in the ledger.
+Here is what happens when the assistant tries to edit a protected file:
 
-**Result:** all 23 of the original tests pass on Python 3.12 and 3.13. The revival is nine
-source files, about 119 lines added and 62 removed, and `asyncore`/`asynchat` are replaced
-by a small `selectors`-based reader in `revived/logcatcolor/reader.py`.
+1. Kiro runs our check before the edit happens. The check finds no permission, so it
+   refuses, and the assistant sees the reason (for example `NO_CLEARANCE`).
+2. A person issues a **clearance**: permission to edit that one file, once.
+3. The assistant tries again. The check finds the clearance, allows the edit and marks the
+   clearance as used.
+4. Every step goes into a logbook. Each entry is linked to the one before it, so if anyone
+   edits an old entry, the check that reads the logbook fails at that entry.
 
-## Pre-existing code (disclosure)
+## What we used it on: a dead program
 
-`vendor/logcat-color/` and the starting point of `revived/` are `marshall/logcat-color`
-at commit `4109ad3a504548982847200cc312775a7274ecd5`, Apache-2.0. See `NOTICE`. The
-Python 3 fork `yan12125/logcat-color3` exists and was not read or copied.
+To test the board on real work, we used it to revive
+[`logcat-color`](https://github.com/marshall/logcat-color). Android developers used it to
+colour their phone's log output so they could read it. Its last commit was in March 2017. It
+was written for Python 2 and depends on `asyncore`, which Python 3.12 removed, so it no
+longer starts.
 
-## Run it
+The original is kept unchanged in `vendor/`. The working copy in `revived/` could only
+change through the board, and every change is in the logbook.
 
-Requirements: Python 3.9+ for the board (standard library only, no network). The revived
-program needs Python 3.12 or 3.13 and `colorama`.
+**Result:** all 23 of the program's original tests pass on Python 3.12 and 3.13. The
+revival changed nine code files, adding about 119 lines and removing 62. The biggest change
+replaces `asyncore` with a small reader built on `selectors`, in
+`revived/logcatcolor/reader.py`.
+
+## How it works
+
+This section is for engineers. The words are explained in [Words used here](#words-used-here).
+
+```mermaid
+flowchart LR
+  A[Assistant wants to edit a file<br/>or run a command] --> H[PreToolUse hook<br/>.kiro/hooks/board-gate.json]
+  H --> G[board/gate.py collects the inputs:<br/>rules, file hash, clearances]
+  G --> D[board/decide.py<br/>pure function]
+  D -->|ALLOW| T[Tool runs]
+  D -->|DENY + reason code| X[Tool is blocked, exit 2]
+  G --> L[(board/ledger.jsonl<br/>hash-chained)]
+  T --> P[PostToolUse hook<br/>board-drift.json]
+  P -->|file changed without a clearance| V[VIOLATION entry]
+  V --> L
+```
+
+1. **Rules.** The rules live in a fenced `mandate` block in
+   `.kiro/specs/revival/requirements.md`. They list *frozen* paths (never editable),
+   *controlled* paths (editable with a clearance) and the shell commands that are always
+   allowed. Nothing else grants permission, including steering files.
+2. **Minutes.** `python3 board/cli.py publish` hashes the rules into a numbered minute in
+   `board/minutes/`, chained to the previous one. If the spec's rules no longer match the
+   latest minute, every protected edit is refused with `MANDATE_DRIFT`.
+3. **Clearances.** `python3 board/cli.py clear PATH --reason "..."` issues a clearance bound
+   to the file's current SHA-256. The gate allows exactly one edit whose starting file
+   matches that hash, then moves the clearance to `board/consumed/`.
+4. **Ledger.** Every decision is appended to `board/ledger.jsonl` with the full inputs that
+   produced it, its own hash and the previous entry's hash.
+5. **Replay.** `python3 board/cli.py replay` checks both hash chains and runs `decide()`
+   again on every stored input. It fails if any recorded answer differs or any entry was
+   changed.
+6. **Drift check.** After each tool call, `board/verify.py` compares protected files with
+   their last approved hashes and records anything that changed without a clearance.
+
+The board uses only the Python standard library and makes no network calls.
+
+## Try it
+
+**In your browser.** The [live site](https://jaydearcadian.github.io/Minute-book/) runs the
+same decision function, rewritten in JavaScript, and lets you re-check the whole logbook
+with your browser's own SHA-256. The site's build fails unless the JavaScript version
+agrees with the Python one on every entry in the logbook.
+
+**On your machine.** You need Python 3.9 or later for the board. The revived program needs
+Python 3.12 or 3.13 and `colorama`.
 
 ```bash
-# 1. the board: replay the whole story in a throwaway copy; exits non-zero on any surprise
+# replay the whole story in a throwaway copy; exits non-zero on any surprise
 make demo
 
-# 2. check the real ledger: verify both hash chains and re-derive every decision
+# check the real logbook: both hash chains, and every decision re-derived
 make replay
 make status
 
-# 3. the revived program
+# set up the revived program
 python3.12 -m venv .venv312 && .venv312/bin/pip install colorama
 python3.13 -m venv .venv313 && .venv313/bin/pip install colorama
 .venv312/bin/python revived/logcat-color --config revived/test/configs/empty_config \
     -i revived/test/logs/brief_log
 
-# 4. its original test suite, ported (23 tests, run on 3.12 and 3.13)
+# the program's original 23 tests, on 3.12 and 3.13
 make test
 
-# 5. try to get past the board: 21 attempts, with and without its protection
+# 21 attempts to get past the board, with and without its protection
 make bypass
 
-# 6. check this repository against the Kiroween rules
+# check this repository against the Kiroween rules
 python3 demo/audit.py
 ```
 
-`make test` runs the suite under a pseudo-terminal, because the original author's
-stay-connected test only works when standard input is a terminal.
+`make test` runs the tests in a pseudo-terminal, because one of the original author's tests
+only works when standard input is a terminal.
 
-To use the gate on your own repository, copy `board/` and `.kiro/hooks/`, put your mandate
-in a fenced `mandate` block in a spec, then run `python3 board/cli.py publish --reason ...`
-and `python3 board/cli.py baseline`. Operator commands: `publish`, `baseline`, `accept`,
-`clear`, `status`, `verify`, `replay`.
+## Use it on your own repository
 
-## What it does not do
+1. Copy `board/` and `.kiro/hooks/` into your repository.
+2. Put your rules in a fenced `mandate` block in a spec (see
+   `.kiro/specs/revival/requirements.md` for the format).
+3. Run `python3 board/cli.py publish --reason "first rules"`, then
+   `python3 board/cli.py baseline`.
+4. Issue clearances with `python3 board/cli.py clear PATH --reason "..."`.
 
-- It covers the agent's file-edit tools and recognised shell commands, including paths
-  that reach a governed file through an existing symlink. Three things get past it: a
-  path built at runtime, a symlink created and used in the same command, and a file
-  swapped for a symlink between the check and the write. The drift check catches all
-  three afterwards. See [the bypass suite](evidence/bypass-suite.md): 21 attempts, each
-  run with the board and with the protection removed.
-- It is advisory and removable. With the protection removed, every attempt in the
-  suite lands, and the operator's `verify` or `replay` still catches each one.
-- Hooks do not fire for manual saves. Those are caught by drift detection only.
-- In Kiro Web the operator and the agent share one shell. The roles are separated by
-  procedure and visible in the ledger, not by cryptography.
-- A hook that exits with code 1 lets the tool run, so the hook command converts every
-  non-zero exit to 2.
-- Kiro does not enforce hook timeouts in this environment, so the gate has to be fast.
-- Shell commands are stored in the ledger with secrets redacted by pattern. Redaction is
-  best effort, so do not put credentials on a command line.
-- The ledger keeps six `VIOLATION` rows from building the board itself: two from creating
-  the hook files before the first baseline, three from a race between parallel tool calls
-  (fixed), and one from a read-order bug in the drift check (fixed). They stay, because
-  deleting a row would break the hash chain.
-- `logcat-color` has a latent bug that was not fixed: its message-wrapping loop never ends
-  when the terminal reports zero columns.
+Operator commands: `publish`, `baseline`, `accept`, `clear`, `status`, `verify`, `replay`.
 
-## Layout
+## What it cannot do
+
+- **Some shell tricks get past the gate.** It reads file paths in the assistant's file
+  tools and in recognised shell commands, including paths that reach a protected file
+  through an existing symlink. Three things get past it: a path the command builds while it
+  runs, a symlink created and used in the same command, and a file swapped for a symlink
+  between the check and the write. The drift check records all three afterwards. See
+  [the bypass suite](evidence/bypass-suite.md).
+- **Anyone with the repository can switch it off** by deleting the hooks. With the
+  protection removed, every attempt in the bypass suite gets through, and `verify` or
+  `replay` still finds each one.
+- **The assistant could approve itself.** In Kiro Web the person and the assistant share
+  one terminal, so nothing technical stops the assistant from running the `clear` command.
+  Every clearance is written to the logbook, where a reviewer can see it.
+- **A crash must not count as yes.** Kiro lets the action run if a hook exits with code 1,
+  so the hook command turns every error into exit code 2, which blocks.
+- **The gate has to be fast.** Kiro did not enforce hook timeouts in this environment.
+- **Edits by hand are not blocked.** Hooks run for the assistant's actions, not for a
+  person saving a file. Those edits show up only in the drift check.
+- **Shell commands are stored in the logbook** with secrets removed by pattern matching.
+  That is best effort, so do not put credentials on a command line.
+- **The logbook keeps six `VIOLATION` entries** from building the board itself: two from
+  creating the hook files before the first baseline, three from a timing bug when tool calls
+  ran in parallel (fixed), and one from a bug in the order the drift check read its files
+  (fixed). They stay, because deleting an entry would break the chain.
+- **One bug in `logcat-color` stayed:** its line-wrapping loop never ends when the terminal
+  reports zero columns. It is in the original, and the revival leaves it alone.
+
+## What's in this repository
+
+Start with the first three rows.
 
 | Path | What it is |
 |---|---|
-| `.kiro/specs/revival/` | Requirements (with the machine-read mandate), design, tasks |
-| `.kiro/steering/` | Product intent and the honest limits |
-| `.kiro/hooks/` | The gate (PreToolUse) and the drift check (PostToolUse) |
-| `board/` | Gate, decision function, ledger, replay, operator CLI |
-| `vendor/logcat-color/` | The frozen original |
-| `revived/` | The revival |
-| `demo/` | `scenario.py` (the deterministic story), `bypass_suite.py`, `run_suite.py`, `audit.py` |
-| `evidence/` | Committed results of the bypass suite and control arm |
+| `board/` | The board itself: the gate, the decision function, the logbook and the operator commands. See [`board/README.md`](board/README.md) |
+| `.kiro/` | Kiro configuration: the spec with the rules, steering files and the two hooks |
+| `revived/` | `logcat-color` brought back to life, changed only through the board |
+| `vendor/logcat-color/` | The original program, frozen. The board refuses every edit here |
+| `demo/` | Scripts that replay the story, attack the board, run the tests and audit the repository. See [`demo/README.md`](demo/README.md) |
+| `evidence/` | The recorded results of the 21 bypass attempts |
+| `site/` | Source of the website and its design system. See [`site/README.md`](site/README.md) |
+| `index.html`, `404.html` | Send visitors of GitHub Pages to the built site in `site/www/` |
+| `Makefile` | Shortcuts for the commands in [Try it](#try-it) |
+| `NOTICE`, `LICENSE` | Credit for the original program, and the Apache-2.0 licence |
+
+## Words used here
+
+| Word | Meaning |
+|---|---|
+| Assistant, agent | The AI in Kiro that writes code and runs commands |
+| Hook | A program Kiro runs before (`PreToolUse`) or after (`PostToolUse`) each assistant action. A `PreToolUse` hook that exits with code 2 blocks the action |
+| Protected file | A *controlled* path that needs a clearance, or a *frozen* path that can never change |
+| Mandate | The list of rules, kept in a fenced `mandate` block in the spec |
+| Minute | A published, numbered and hashed copy of the mandate |
+| Clearance | Permission from a person to edit one file once, bound to the file's current hash |
+| Hash | A SHA-256 fingerprint. Change one character of the input and the hash changes |
+| Ledger | The logbook, `board/ledger.jsonl`. Each entry holds the previous entry's hash |
+| Replay | Running `decide()` again on every stored input to confirm every recorded answer |
+| Drift | A protected file that changed without a clearance, recorded as a `VIOLATION` |
+| Operator | The person who publishes rules and issues clearances |
+
+## How Kiro was used
+
+- **Spec** (`.kiro/specs/revival/`): requirements, design and tasks for the revival.
+  `requirements.md` also holds the mandate that the gate reads.
+- **Steering** (`.kiro/steering/`): `product.md` tells the assistant what the project is and
+  to ask for clearances, `limits.md` makes it state these limits plainly, and
+  `design-system.md` loads `site/DESIGN.md` whenever the assistant works on the site.
+- **Hooks** (`.kiro/hooks/`): `board-gate.json` (`PreToolUse`) blocks edits and shell
+  commands that the rules refuse. `board-drift.json` (`PostToolUse`) records changes that
+  happened without a clearance.
+
+## Pre-existing code
+
+`vendor/logcat-color/` and the starting point of `revived/` are `marshall/logcat-color` at
+commit `4109ad3a504548982847200cc312775a7274ecd5`, licensed Apache-2.0. See `NOTICE`. A
+Python 3 fork, `yan12125/logcat-color3`, exists. We did not read or copy it.
+
+Everything else in this repository was written for Kiroween 2026 and is licensed Apache-2.0.

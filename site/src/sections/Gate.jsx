@@ -84,12 +84,12 @@ export function Gate({ snap }) {
   return (
     <section className="sec gate" id="gate" aria-labelledby="gate-h">
       <div className="wrap">
-        <SectionHead n={3} kicker="Poke the gate" title="Ask the board for anything." id="gate-h">
-          This is <code>board/decide.py</code> ported to JavaScript, with minute {last}'s real rules. At build time it re-derived {snap.parity?.matching ?? "every"} of {snap.parity?.checked ?? "the"} recorded decisions in the ledger exactly.
+        <SectionHead n={3} kicker="Try it" title="Try to get past the gate." id="gate-h">
+          Fill in an action the assistant might attempt and submit it. Your browser runs the same decision rules as the real hook: <code>board/decide.py</code>, rewritten in JavaScript and loaded with minute {last}'s rules. Before this page was published, the JavaScript version gave the same answer as the original for {snap.parity?.matching ?? "every"} of the {snap.parity?.checked ?? "recorded"} decisions in the logbook.
         </SectionHead>
         <div className="gate-grid">
           <form className="form27" onSubmit={submit} aria-describedby="form-note">
-            <div className="form-head"><b>FORM 27-B</b><span>request to edit · in triplicate</span></div>
+            <div className="form-head"><b>FORM 27-B</b><span>request to edit a file</span></div>
             <fieldset>
               <legend>tool</legend>
               <Segmented id="tool" label="Tool" value={tool} options={TOOLS} onChange={(t) => { setTool(t); setRes(null); if ((t === "execute_bash") !== shell) setPath(t === "execute_bash" ? "sed -i 's/2017/2026/' revived/README.md" : "revived/README.md"); }} />
@@ -100,17 +100,17 @@ export function Gate({ snap }) {
               <div className="suggest" aria-label="Try one of these">{SUGGEST.map((s) => <button type="button" key={s.label} className={"sg" + (s.path === path ? " on" : "")} onClick={() => pick(s)}>{s.label}</button>)}</div>
             </fieldset>
             <fieldset>
-              <legend>situation</legend>
+              <legend>what else is true</legend>
               <div className="checks">
-                <Check checked={sit.drift} onChange={toggle("drift")}>someone edited the spec and did not publish</Check>
-                <Check checked={sit.issued} onChange={toggle("issued")} disabled={shell}>operator issued a clearance for this file</Check>
-                <Check checked={sit.changed} onChange={toggle("changed")} disabled={shell || !sit.issued}>the file changed since it was signed</Check>
-                <Check checked={sit.republished} onChange={toggle("republished")} disabled={shell || !sit.issued}>the mandate was republished since</Check>
-                <Check checked={sit.used} onChange={toggle("used")} disabled={shell || !sit.issued}>the clearance was already used</Check>
+                <Check checked={sit.drift} onChange={toggle("drift")}>someone edited the rules without publishing them</Check>
+                <Check checked={sit.issued} onChange={toggle("issued")} disabled={shell}>a person issued a clearance for this file</Check>
+                <Check checked={sit.changed} onChange={toggle("changed")} disabled={shell || !sit.issued}>the file changed after the clearance was issued</Check>
+                <Check checked={sit.republished} onChange={toggle("republished")} disabled={shell || !sit.issued}>new rules were published after it</Check>
+                <Check checked={sit.used} onChange={toggle("used")} disabled={shell || !sit.issued}>the clearance has already been used</Check>
               </div>
             </fieldset>
             <button className="btn primary submit" type="submit">Submit to the board</button>
-            <p className="form-note" id="form-note">Runs in your browser. Nothing is sent anywhere.</p>
+            <p className="form-note" id="form-note">This runs in your browser and sends nothing anywhere.</p>
           </form>
 
           <div className="gate-desk" ref={desk} aria-live="polite">
@@ -125,11 +125,11 @@ export function Gate({ snap }) {
               {res && (
                 <RetroDialog key={n} className="desk-dlg" title={CLERK[res.out[1]]?.[0] || "Board"} tone={res.tone === "frozen" ? "frozen" : res.tone} mug={res.out[0] === "DENY" ? "deny" : "allow"}
                   line={<span style={{ whiteSpace: "pre-line" }}>{CLERK[res.out[1]]?.[1] || res.out[1]}</span>}
-                  code={<>decide() returns {fmt(res.out)}{res.limit && <><br />known limit: the gate cannot see a path built at runtime. The drift check records it as a VIOLATION afterwards (bypass suite, attempt 6).</>}</>}
+                  code={<>decide() returns {fmt(res.out)}{res.limit && <><br />Known limit: the gate cannot read a file name that the command builds while it runs. The check after each action records this as a VIOLATION (bypass suite, attempt 6).</>}</>}
                   buttons={[{ label: "again", onClick: () => submit(), primary: true }, { label: "fine", onClick: () => setRes(null) }]} onClose={() => setRes(null)} />
               )}
             </AnimatePresence>
-            {!res && <><div className="clerk-wait" aria-hidden="true"><Sitter /><span className="tray">IN</span></div><p className="desk-empty">The clerk is waiting. Fill in the form, or pick one of the suggestions.</p></>}
+            {!res && <><div className="clerk-wait" aria-hidden="true"><Sitter /><span className="tray">IN</span></div><p className="desk-empty">The clerk is waiting. Fill in the form or pick a suggestion, then press Submit.</p></>}
           </div>
         </div>
       </div>

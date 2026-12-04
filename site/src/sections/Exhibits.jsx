@@ -3,15 +3,15 @@ import { SectionHead, useReveal } from "../ds/ui.jsx";
 
 const REPO = "https://github.com/Jaydearcadian/Minute-book";
 const EX = [
-  ["Spec", ".kiro/specs/revival/", "requirements.md carries the fenced mandate block, the only source of rules. design.md and tasks.md planned the revival, one cleared edit at a time.", "/tree/main/.kiro/specs/revival"],
-  ["Steering", ".kiro/steering/", "product.md says what we build and that steering cannot grant permission. limits.md makes the agent state the gate's limits plainly. design-system.md keeps this page consistent.", "/tree/main/.kiro/steering"],
-  ["Hooks", ".kiro/hooks/", "board-gate.json is a PreToolUse hook on every file and shell tool: it asks decide() and exits 2 to block. board-drift.json is a PostToolUse hook that records anything that changed without a clearance.", "/tree/main/.kiro/hooks"],
+  ["Spec", ".kiro/specs/revival/", "The plan for the revival: requirements, design and tasks. requirements.md also holds the mandate block, the list of protected files that the gate reads.", "/tree/main/.kiro/specs/revival"],
+  ["Steering", ".kiro/steering/", "Standing instructions for the assistant. product.md explains the project and tells it to ask for clearances. limits.md makes it state the gate's limits plainly. design-system.md keeps this page consistent.", "/tree/main/.kiro/steering"],
+  ["Hooks", ".kiro/hooks/", "Programs Kiro runs around each assistant action. board-gate.json runs before every file edit and shell command, and blocks the action when the rules say no. board-drift.json runs after each action and records any file that changed without a clearance.", "/tree/main/.kiro/hooks"],
 ];
 const SURPRISES = [
-  "A hook that exits 1 does not block. Only exit 2 does, so the gate's wrapper maps every failure to 2.",
-  "Hook timeouts were not enforced in our environment. A slow gate stalls the agent.",
-  "A new hook is live immediately, including for the agent that is writing it. Creating the hook files is how the first two violations got into the ledger.",
-  "The gate kept refusing the agent's own compound shell commands while it built this page. Those refusals are in the ledger too.",
+  "A hook that exits with code 1 does not block the action. Only exit code 2 does, so the gate's wrapper turns every failure into 2.",
+  "Kiro did not enforce hook timeouts in our environment, so a slow gate holds up the assistant.",
+  "A new hook starts working the moment it is saved, even for the assistant that is writing it. That is how the first two violations got into the logbook.",
+  "While building this page, the gate kept refusing the assistant's own shell commands that mentioned protected folders. Those refusals are in the logbook too.",
 ];
 
 export function Exhibits() {
@@ -20,8 +20,8 @@ export function Exhibits() {
   return (
     <section className="sec exhibits" id="exhibits" ref={root} aria-labelledby="ex-h">
       <div className="wrap">
-        <SectionHead n={7} kicker="Exhibits · how Kiro was used" title="Spec, steering, hooks." id="ex-h">
-          Steering changes intent. Hooks bound authority. The spec holds the rules both of them answer to.
+        <SectionHead n={7} kicker="How we used Kiro" title="Spec, steering and hooks." id="ex-h">
+          Steering tells the assistant what to do. Hooks decide what it is allowed to do. The spec holds the rules that both follow.
         </SectionHead>
         <div className="ex-grid">
           {EX.map(([h, path, p, href], i) => (

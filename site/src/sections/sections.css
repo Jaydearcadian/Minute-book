@@ -307,3 +307,10 @@ html[data-mood="post"] .hem { background: #3B2412; }
 @keyframes clerk { 50% { transform: translateY(-8px) rotate(2deg); } }
 
 @media (max-width: 760px) { .shelf { --mr: 28px; gap: 16px 4px; padding: 22px 10px 26px; } .form27 .seg { border-radius: 16px; } }
+
+.gloss { flex: 0 0 min(460px, 84vw); align-self: flex-start; background: var(--paper); color: var(--paper-ink); border-radius: var(--r-paper); padding: 22px 24px; box-shadow: var(--sh-paper); rotate: 1deg; }
+.gloss .kicker { color: #6D7889; margin-bottom: 10px; }
+.gloss dl { margin: 0; display: grid; grid-template-columns: 116px 1fr; gap: 8px 14px; font-size: 14px; line-height: 1.45; }
+.gloss dt { font-weight: 800; font-variation-settings: "wdth" 80; }
+.gloss dd { margin: 0; color: #3A4250; }
+@media (max-width: 899px) { .gloss { flex: none; rotate: 0deg; } .gloss dl { grid-template-columns: 1fr; gap: 2px; } .gloss dd { margin-bottom: 8px; } }

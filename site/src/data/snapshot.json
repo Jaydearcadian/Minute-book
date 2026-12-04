@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-04T14:50:28Z",
- "commit": "6a03cc1cf755a836751ddec76b77a1dca07df8d2",
+ "generated": "2026-12-04T16:34:08Z",
+ "commit": "14995e35fe4ae4e2f90a2fb3fe5ad2c9e3a77558",
  "rows": [
   [
    1,
@@ -4357,6 +4357,380 @@
    null,
    "",
    1796395828
+  ],
+  [
+   397,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395845
+  ],
+  [
+   398,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395865
+  ],
+  [
+   399,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395877
+  ],
+  [
+   400,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796395894
+  ],
+  [
+   401,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796396019
+  ],
+  [
+   402,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796396053
+  ],
+  [
+   403,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796396110
+  ],
+  [
+   404,
+   "DECISION",
+   "deny",
+   "execute_bash",
+   "DENY",
+   "SHELL_TOUCHES_GOVERNED",
+   null,
+   "",
+   1796396139
+  ],
+  [
+   405,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796396149
+  ],
+  [
+   406,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796396162
+  ],
+  [
+   407,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796400967
+  ],
+  [
+   408,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796400984
+  ],
+  [
+   409,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401036
+  ],
+  [
+   410,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401053
+  ],
+  [
+   411,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401498
+  ],
+  [
+   412,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401516
+  ],
+  [
+   413,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401568
+  ],
+  [
+   414,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401698
+  ],
+  [
+   415,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401723
+  ],
+  [
+   416,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401751
+  ],
+  [
+   417,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401865
+  ],
+  [
+   418,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401888
+  ],
+  [
+   419,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796401903
+  ],
+  [
+   420,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "remove the old Pages test page; the site now lives in site/www",
+   "docs/index.html",
+   "52ae5b70efe2",
+   1796401903
+  ],
+  [
+   421,
+   "DECISION",
+   "allow",
+   "delete_file",
+   "ALLOW",
+   "CLEARED",
+   "docs/index.html",
+   "52ae5b70efe2",
+   1796401916
+  ],
+  [
+   422,
+   "CONSEQUENCE",
+   "quiet",
+   "delete_file",
+   "",
+   "",
+   "docs/index.html",
+   "52ae5b70efe2",
+   1796401916
+  ],
+  [
+   423,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796401916
+  ],
+  [
+   424,
+   "OPERATOR",
+   "operator",
+   "clear",
+   "",
+   "remove the empty docs folder; Pages serves the repository root",
+   "docs/.nojekyll",
+   "fba1dbf250fc",
+   1796401917
+  ],
+  [
+   425,
+   "DECISION",
+   "allow",
+   "delete_file",
+   "ALLOW",
+   "CLEARED",
+   "docs/.nojekyll",
+   "fba1dbf250fc",
+   1796401929
+  ],
+  [
+   426,
+   "CONSEQUENCE",
+   "quiet",
+   "delete_file",
+   "",
+   "",
+   "docs/.nojekyll",
+   "fba1dbf250fc",
+   1796401929
+  ],
+  [
+   427,
+   "DECISION",
+   "deny",
+   "execute_bash",
+   "DENY",
+   "SHELL_TOUCHES_GOVERNED",
+   null,
+   "",
+   1796401929
+  ],
+  [
+   428,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "OPERATOR_COMMAND",
+   null,
+   "",
+   1796401941
+  ],
+  [
+   429,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796401960
+  ],
+  [
+   430,
+   "DECISION",
+   "quiet",
+   "execute_bash",
+   "ALLOW",
+   "SHELL_UNGOVERNED",
+   null,
+   "",
+   1796402047
   ]
  ],
  "minutes": {
@@ -4661,19 +5035,14 @@
     "test_package_name_filter_android_51"
    ],
    "ran": [
-    "Ran 23 tests in 0.860s",
-    "Ran 23 tests in 0.857s"
+    "Ran 23 tests in 0.780s",
+    "Ran 23 tests in 0.975s"
    ],
    "result": "suite result: .venv312=PASS, .venv313=PASS",
    "ok": true
   },
   "diff": {
    "files": [
-    [
-     "README.md",
-     5,
-     0
-    ],
     [
      "logcat-color",
      14,
@@ -4720,7 +5089,7 @@
      3
     ]
    ],
-   "insertions": 124,
+   "insertions": 119,
    "deletions": 62
   },
   "pinned": "4109ad3a504548982847200cc312775a7274ecd5"
@@ -4984,182 +5353,22 @@
  },
  "replay_ok": true,
  "replay_line": [
-  "decisions re-derived: 302, matching: 302, skipped (race): 0"
+  "decisions re-derived: 332, matching: 332, skipped (race): 0"
  ],
  "head": {
-  "seq": 396,
-  "sha256": "91a36640b89ee195e809c1ca46718053c14bf75304f1ed4e07a30d65931ede58"
+  "seq": 430,
+  "sha256": "e87de8e01b545d1b6e40f8c3903bbabe4a7ccd5d3f76fdf2229d52a3ce2ec9f6"
  },
  "counts": {
-  "rows": 396,
-  "decisions": 302,
-  "denied": 31,
-  "cleared": 39,
-  "clearances": 39,
+  "rows": 430,
+  "decisions": 332,
+  "denied": 33,
+  "cleared": 41,
+  "clearances": 41,
   "violations": 6,
   "minutes": 4
  },
  "mugs": [
-  {
-   "seq": 350,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 351,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 352,
-   "kind": "deny",
-   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
-  },
-  {
-   "seq": 353,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 354,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 355,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 356,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 357,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 358,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 359,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 360,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 361,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 362,
-   "kind": "deny",
-   "label": "execute_bash \u00b7 SHELL_UNPARSEABLE"
-  },
-  {
-   "seq": 363,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 364,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 365,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 366,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 367,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 368,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 369,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 370,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 371,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 372,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 373,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 374,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 375,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 376,
-   "kind": "deny",
-   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
-  },
-  {
-   "seq": 377,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 378,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 379,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 380,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
-  {
-   "seq": 381,
-   "kind": "quiet",
-   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
-  },
   {
    "seq": 382,
    "kind": "quiet",
@@ -5227,6 +5436,166 @@
   },
   {
    "seq": 396,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 397,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 398,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 399,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 400,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 401,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 402,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 403,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 404,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 405,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 406,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 407,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 408,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 409,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 410,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 411,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 412,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 413,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 414,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 415,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 416,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 417,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 418,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 419,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 420,
+   "kind": "operator",
+   "label": "clearance 52ae5b70efe2 \u00b7 docs/index.html"
+  },
+  {
+   "seq": 421,
+   "kind": "allow",
+   "label": "delete_file \u00b7 CLEARED \u00b7 docs/index.html"
+  },
+  {
+   "seq": 423,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 424,
+   "kind": "operator",
+   "label": "clearance fba1dbf250fc \u00b7 docs/.nojekyll"
+  },
+  {
+   "seq": 425,
+   "kind": "allow",
+   "label": "delete_file \u00b7 CLEARED \u00b7 docs/.nojekyll"
+  },
+  {
+   "seq": 427,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 428,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 429,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 430,
    "kind": "quiet",
    "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
   }

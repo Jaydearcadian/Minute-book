@@ -93,12 +93,12 @@ export function Hero({ snap }) {
       <div className="hero-copy">
         <div className="kicker">Kiroween 2026 · Resurrection</div>
         <h1><span>Every agent edit</span><span>needs a minute.</span></h1>
-        <p className="lede">The 1971 sign-off board, back from the dead for Kiro agents. A hook stops the edit, a human signs a single-use clearance, and every decision lands in a ledger anyone can replay.</p>
+        <p className="lede">AI coding assistants can change the files in your project without asking. Minute Book makes Kiro's assistant ask first. A person approves each change, one file and one edit at a time, and every request goes into a logbook that anyone can check.</p>
         <div className="cta">
           <button className="btn primary" onClick={tryEdit} disabled={busy}>{phase === "cleared" ? "Try another edit" : busy ? "The board is deciding" : "Try to edit something"}</button>
-          <a className="btn" href="#board" onClick={(e) => { e.preventDefault(); scrollTo("#board"); }}>Read the minutes <Arrow /></a>
+          <a className="btn" href="#board" onClick={(e) => { e.preventDefault(); scrollTo("#board"); }}>See how it works <Arrow /></a>
         </div>
-        <p className="fine-print">Every mug on the desk is a real row of <code>board/ledger.jsonl</code>. Hover one to read it.</p>
+        <p className="fine-print">Each mug on the desk is one real entry from the logbook. Hover over a mug to read it.</p>
       </div>
 
       <div className="loop" ref={overlay} aria-live="polite">
@@ -120,7 +120,7 @@ export function Hero({ snap }) {
               <div className="bar">What<button className="x" onClick={fine} aria-label="Close">x</button></div>
               <div className="body">
                 <div className="dlg-mug" dangerouslySetInnerHTML={{ __html: mugSVG("deny", "#E6C9CF") }} />
-                <div>Why this happen<br />becuz no clearance.<small>DENY · {ex.deny.reason} · ledger {pad(ex.deny.seq)}</small></div>
+                <div>Why this happen<br />becuz no clearance.<small>DENY · {ex.deny.reason} · logbook entry {pad(ex.deny.seq)}</small></div>
               </div>
               <div className="btns"><button className="b98" onClick={fine}>fine</button><button className="b98" onClick={askBoard} autoFocus>ask board</button></div>
             </motion.div>
@@ -130,8 +130,8 @@ export function Hero({ snap }) {
           {toast && (
             <motion.div key="toast" className="toast" initial={{ opacity: 0, y: 20, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10 }}
               transition={{ type: "spring", stiffness: 420, damping: 24 }}>
-              <b>Delivered.</b> Clearance <code>{ex.clear.id}</code> consumed. One edit. No refunds.
-              <small>re-enacting ledger {pad(ex.deny.seq)} · {pad(ex.clear.seq)} · {pad(ex.allow.seq)} on {ex.path}</small>
+              <b>Approved.</b> Clearance <code>{ex.clear.id}</code> allowed one edit to <code>{ex.path}</code> and is now used up.
+              <small>This replays real logbook entries {pad(ex.deny.seq)}, {pad(ex.clear.seq)} and {pad(ex.allow.seq)}.</small>
             </motion.div>
           )}
         </AnimatePresence>

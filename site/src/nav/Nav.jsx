@@ -6,7 +6,7 @@ import { scrollTo } from "../lib/scroll.js";
 import { Goo, MAX_DRIPS, MAX_DROPS } from "./goo.js";
 import { Rider, Peeker, Sitter, Mark, MugIcon } from "./ghosts.jsx";
 
-export const LINKS = [["The board", "#board"], ["Poke the gate", "#gate"], ["Mug wall", "#wall"], ["The case", "#case"], ["Errata", "#errata"]];
+export const LINKS = [["How it works", "#board"], ["Try it", "#gate"], ["The logbook", "#wall"], ["The revival", "#case"], ["Limits", "#errata"]];
 const BAR_H = 78, PILL_H = 58, PILL_TOP = 32, ZONE = 470;
 
 export function Nav({ snap }) {
@@ -198,9 +198,9 @@ export function Nav({ snap }) {
         </div>
         <div className="right" ref={rightEl}>
           <a className={"chip" + (tamper ? " bad" : "")} href="#wall" onClick={go("#wall")}
-            title={`ledger head #${snap.head.seq} · ${snap.head.sha256.slice(0, 16)}… · baked ${snap.generated}`}>
+            title={`Every decision in the logbook re-checked when this page was built. Latest entry #${snap.head.seq}, hash ${snap.head.sha256.slice(0, 16)}…`}>
             <MugIcon bad={!!tamper} />
-            <span>{tamper ? <>chain broken <b>· row {tamper}</b></> : <>{snap.replay_ok ? "replay OK" : "replay FAILED"} <b>· {c.decisions} decisions</b></>}</span>
+            <span>{tamper ? <>logbook broken <b>· entry {tamper}</b></> : <>{snap.replay_ok ? "logbook OK" : "logbook FAILED"} <b>· {c.decisions} decisions</b></>}</span>
           </a>
           <button className="menu-btn" aria-expanded={menu} aria-controls="goo-menu" onClick={() => setMenu((v) => !v)}>{menu ? "close" : "menu"}</button>
         </div>

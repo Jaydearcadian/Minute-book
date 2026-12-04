@@ -78,7 +78,8 @@ def case_evidence():
     for line in sh(["git", "diff", "--no-index", "--numstat", "vendor/logcat-color", "revived"])[1].splitlines():
         a, d, name = line.split("\t", 2)
         name = name.split("=> ")[-1].rstrip("}").replace("{vendor/logcat-color ", "revived")
-        if a == "-" or not any(name.endswith(t.split("revived/", 1)[-1]) for t in tracked):
+        # code only: the README note pointing back to the original is not part of the revival
+        if a == "-" or name.endswith("README.md") or not any(name.endswith(t.split("revived/", 1)[-1]) for t in tracked):
             continue
         files.append([name.replace("}", "").replace("revived/", ""), int(a), int(d)])
         ins += int(a)

@@ -22,7 +22,22 @@ Three references set the look (kept off the public branch; all art on the site i
 **Voice.** Mechanism before myth. The clerk speaks broken bureaucratese on top ("Why this
 happen / becuz no clearance."); the exact machine output sits underneath in mono
 (`decide() returns ("DENY", "NO_CLEARANCE", None)`). Never one without the other. Limits are
-stated plainly, in the page's own section (Errata).
+stated plainly, in the page's own section (Limits).
+
+**Plain words first.** Write for a reader who has never used an AI coding tool, then give
+the engineer the exact name. Rules for copy:
+
+- Say what happens, with the doer as the subject: "the gate refuses the edit", not "the
+  edit is denied".
+- Use one term per idea across the page, the README and the glossary: assistant, hook,
+  protected file, clearance, hash, ledger (the logbook), replay. Define a term the first
+  time a section uses it, and keep the glossary card in the board section complete.
+- Put the code name in `code` after the plain sentence, never instead of it:
+  "If someone edits the rules without publishing them, the gate refuses every protected
+  edit (`MANDATE_DRIFT`)."
+- Headings name the thing ("The logbook"), not a pun the reader has to decode.
+- No slogans, no invented numbers, and no sentence that would fit another project's page.
+  The writing guide we follow is `forjd/better-writing`.
 
 ## 2. Colour
 

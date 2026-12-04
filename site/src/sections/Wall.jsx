@@ -9,7 +9,7 @@ import { bus, on, setTamper } from "../lib/bus.js";
 import { rng } from "../lib/spring.js";
 
 const REPO = "https://github.com/Jaydearcadian/Minute-book";
-const FILTERS = ["all", "ALLOW", "DENY", "VIOLATION", "OPERATOR", "QUIET"];
+const FILTERS = ["all", "ALLOW", "DENY", "VIOLATION", "OPERATOR", "ROUTINE"];
 const svgCache = {};
 const mug = (kind, c) => (svgCache[kind + c] ||= mugSVG(kind, c));
 let ledgerP = null;
@@ -105,22 +105,22 @@ export function Wall({ snap }) {
   ), [rows]);
 
   const status = {
-    ready: tam ? <>row {pad(tam)} edited in memory · press verify</> : <>{rows.length} rows · ready to verify</>,
-    verifying: <>re-hashing {pad(state.at || 0)} of {rows.length}</>,
-    ok: <>chain intact · {state.rows}/{state.rows} rows re-hashed in {state.ms} ms</>,
-    broken: <>chain broken at {pad(state.first)} · every row after it is untrusted</>,
+    ready: tam ? <>entry {pad(tam)} changed in this page · press Verify</> : <>{rows.length} entries · ready to verify</>,
+    verifying: <>checking entry {pad(state.at || 0)} of {rows.length}</>,
+    ok: <>all {state.rows} entries check out · {state.ms} ms</>,
+    broken: <>check failed at entry {pad(state.first)} · nothing after it can be trusted</>,
   }[state.s];
   const row = open != null ? rows[open - 1] : null;
 
   return (
     <section className="sec wall" id="wall" aria-labelledby="wall-h">
       <div className="wrap">
-        <SectionHead n={4} kicker="The mug wall" title="Every decision, on the shelf." id="wall-h">
-          One mug per row of <code>board/ledger.jsonl</code>, all {rows.length} of them. Verify recomputes every SHA-256 and chain link in your browser with Web Crypto. Tamper changes one row in memory, never the file.
+        <SectionHead n={4} kicker="The logbook" title="One mug for every entry." id="wall-h">
+          These are all {rows.length} entries in this project's logbook (<code>board/ledger.jsonl</code>). A grin means allowed, an angry face means refused, a crack means a file changed without permission, a monocle means a person acted, and a sleeping mug is a routine command. Verify recomputes every fingerprint in your browser. Tamper changes one old entry in this page's copy, never the real file, so you can watch the check catch it.
         </SectionHead>
         <div className="wall-bar">
           <button className="btn primary" onClick={verify} disabled={state.s === "verifying"}>{state.s === "verifying" ? "Verifying" : "Verify the chain"}</button>
-          <button className={"btn" + (tam ? " hot" : "")} onClick={tamper} disabled={state.s === "verifying"}>{tam ? "Undo the tamper" : `Tamper with row ${pad(target)}`}</button>
+          <button className={"btn" + (tam ? " hot" : "")} onClick={tamper} disabled={state.s === "verifying"}>{tam ? "Undo the tamper" : `Tamper with entry ${pad(target)}`}</button>
           <span className={"wall-status " + state.s + (tam ? " tam" : "")} role="status">{status}</span>
         </div>
         <div className="wall-filter">
@@ -132,7 +132,7 @@ export function Wall({ snap }) {
           <div className={"lens" + (state.s === "verifying" ? " on" : "")} ref={lens} aria-hidden="true"><i /></div>
         </div>
         <details className="wall-table">
-          <summary>Read the ledger as a table</summary>
+          <summary>Read the logbook as a table</summary>
           <div className="tbl-scroll">{table}</div>
         </details>
       </div>
@@ -143,7 +143,7 @@ export function Wall({ snap }) {
             initial={{ x: "110%", rotate: 4 }} animate={{ x: 0, rotate: 0 }} exit={{ x: "110%", rotate: 4 }} transition={{ type: "spring", stiffness: 300, damping: 30 }}>
             <div className="drawer-top">
               <span className="drawer-mug" dangerouslySetInnerHTML={{ __html: mug(row[2], ceramics[row[0] - 1]) }} />
-              <div><div className="kicker">ledger row</div><b className="drawer-seq">{pad(row[0])}</b></div>
+              <div><div className="kicker">logbook entry</div><b className="drawer-seq">{pad(row[0])}</b></div>
               <button className="drawer-x" onClick={() => setOpen(null)} aria-label="Close">esc</button>
             </div>
             <dl>
@@ -158,7 +158,7 @@ export function Wall({ snap }) {
               <dt>sha-256</dt><dd>{full ? <Hash value={full.sha256} label="row hash" /> : "…"}</dd>
               {full && full.inputs && <><dt>minute</dt><dd>{num(full.inputs.minute) ?? "none"} · mandate {full.inputs.mandate_ok ? "matches" : "does not match"}</dd></>}
             </dl>
-            <p className="drawer-note">Shell commands stay in the repository; the page shows the tool, the reason and the target.</p>
+            <p className="drawer-note">The page shows the tool, the decision and the file. The full entry, including any shell command, is in the repository.</p>
             <div className="drawer-foot">
               <button className="btn" onClick={() => setOpen(Math.max(1, row[0] - 1))} aria-label="Previous row">k · prev</button>
               <button className="btn" onClick={() => setOpen(Math.min(rows.length, row[0] + 1))} aria-label="Next row">next · j</button>

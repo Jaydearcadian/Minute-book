@@ -3,12 +3,12 @@ import { SectionHead, Slip, useReveal, pad } from "../ds/ui.jsx";
 
 // 06 · Errata: what the gate cannot do, said plainly (mirrors .kiro/steering/limits.md).
 const LIMITS = [
-  ["Some shell tricks get past it", <>A path built at runtime (<code>{"d=re; …${d}vived"}</code>), a symlink made and used in one command, or a file swapped for a symlink after the check. The drift check records each one as a VIOLATION afterwards.</>],
-  ["It can be removed", <>Anyone with the repository can delete the hooks. With them gone, every bypass attempt lands. <code>verify</code> and <code>replay</code> still catch every one. Prevention needs the hooks; detection does not.</>],
-  ["Exit code 1 fails open", <>A hook that crashes with exit 1 lets the tool run. The wrapper turns every non-zero exit into 2, which blocks. Without the wrapper it would fail open.</>],
-  ["No timeouts", <>Kiro did not enforce hook timeouts in this environment, so a slow gate would stall the agent. The gate has to be fast.</>],
-  ["Manual saves are not hooked", <>Hooks fire for the agent's tools, not for a person saving a file. Those edits show up only in drift detection.</>],
-  ["One shell, two roles", <>In Kiro Web the operator and the agent share a shell. The split between them is procedural and visible in the ledger. It is not cryptographic.</>],
+  ["Some shell tricks get past it", <>If a command builds a file name while it runs (<code>{"d=re; …${d}vived"}</code>), the gate cannot see the name in advance. Two symlink tricks have the same effect. The check after each action records all three as violations.</>],
+  ["Anyone can switch it off", <>The hooks are files in the repository, and deleting them stops the gate. The logbook checks (<code>verify</code> and <code>replay</code>) still find every change made without a clearance. Blocking needs the hooks. Detecting does not.</>],
+  ["A crash must not mean yes", <>If a hook crashes with exit code 1, Kiro lets the action go ahead. Our wrapper turns every error into exit code 2, which blocks it. Without the wrapper, a crash would let edits through.</>],
+  ["It has to be fast", <>In our tests Kiro did not stop a hook that ran too long, so a slow gate would hold up the assistant.</>],
+  ["Edits by hand are not blocked", <>Hooks run for the assistant's actions, not for a person saving a file. Those edits show up only in the after-the-fact check.</>],
+  ["The assistant could approve itself", <>In Kiro Web the person and the assistant use the same terminal, so nothing technical stops the assistant from running the approval command. Every approval is written to the logbook, where a reviewer can see it.</>],
 ];
 
 export function Errata({ snap }) {
@@ -20,8 +20,8 @@ export function Errata({ snap }) {
   return (
     <section className="sec errata" id="errata" ref={root} aria-labelledby="errata-h">
       <div className="wrap">
-        <SectionHead n={6} kicker="Errata" title="What the board cannot do." id="errata-h">
-          Mechanism before myth. These are the known limits, tested and written down, not discovered by you later.
+        <SectionHead n={6} kicker="Limits" title="What the board cannot do." id="errata-h">
+          We tested each of these gaps and wrote it down.
         </SectionHead>
         <div className="slips">
           {LIMITS.map(([h, p], i) => (
@@ -35,23 +35,23 @@ export function Errata({ snap }) {
         <div className="err-grid">
           <div className="err-card" data-rise="1">
             <h3>{vio.length} cracked mugs</h3>
-            <p>Every VIOLATION row stays in the ledger. All six came from building the board itself: two from creating the hook files before the first baseline, three from a race between parallel tool calls, and one from a read-order bug in the drift check. Both bugs are fixed.</p>
+            <p>A cracked mug is a file that changed without a clearance. All six happened while we were building the board: two when the hook files were created before the board recorded their starting state, three from a timing bug when several actions ran at once, and one from a bug in the order the check read its files. Both bugs are fixed. The entries stay, because deleting one would break the chain.</p>
             <ul className="vio">{vio.map((r) => <li key={r[0]}><b>{pad(r[0])}</b> <code>{r[6]}</code> <span>{r[3]}</span></li>)}</ul>
           </div>
           <div className="err-card" data-rise="2">
             <h3>The bypass suite</h3>
-            <p>{b.length} attempts to get around the board, each run twice: with the board, and with its protection removed. With the board, {blocked} were refused and the other {caught} were caught afterwards.</p>
+            <p>We tried {b.length} ways to get around the board, each one twice: with the board on, and with its protection removed. With the board on, it refused {blocked} and caught the other {caught} afterwards.</p>
             <div className="bypass" role="table" aria-label="Bypass attempts">
-              <div className="bp-row bp-h" role="row"><span role="columnheader">#</span><span role="columnheader">attempt</span><span role="columnheader">board</span><span role="columnheader">no gate</span></div>
+              <div className="bp-row bp-h" role="row"><span role="columnheader">#</span><span role="columnheader">attempt</span><span role="columnheader">board on</span><span role="columnheader">board off</span></div>
               {b.map((a) => (
                 <div className="bp-row" role="row" key={a.id} title={a.note || a.attempt}>
                   <span role="cell">{a.id}</span><span role="cell">{a.attempt}</span>
-                  <span role="cell" className={a.landed ? "late" : "stop"}>{a.landed ? "caught · " + (a.caught || "?") : a.reason}</span>
-                  <span role="cell" className="ctl">{a.control_landed == null ? "n/a" : a.control_landed ? "landed · " + (a.control_caught || "missed") : "refused"}</span>
+                  <span role="cell" className={a.landed ? "late" : "stop"}>{a.landed ? "got through, caught by " + (a.caught || "nothing") : "refused: " + a.reason}</span>
+                  <span role="cell" className="ctl">{a.control_landed == null ? "not run" : a.control_landed ? "got through, caught by " + (a.control_caught || "nothing") : "refused"}</span>
                 </div>
               ))}
             </div>
-            <p className="src">Source: <code>evidence/bypass-suite.md</code>, regenerated by <code>make bypass</code>.</p>
+            <p className="src">Full results: <code>evidence/bypass-suite.md</code>. Run them again with <code>make bypass</code>.</p>
           </div>
         </div>
       </div>
