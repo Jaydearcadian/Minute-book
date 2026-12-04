@@ -2,6 +2,11 @@
 A colorful and highly configurable alternative to the `adb logcat` command from
 the Android SDK.
 
+> **Revived (2026):** this copy runs on Python 3.12 and 3.13. `asyncore` and
+> `asynchat` were replaced by a `selectors`-based reader, and every change was
+> cleared by the Minute Book board (see `board/ledger.jsonl`). The untouched
+> 2017 original is in `vendor/logcat-color/`.
+
 **Note**: logcat-color is targetted at OS X and Linux, and does not currently
 work in Windows.
 

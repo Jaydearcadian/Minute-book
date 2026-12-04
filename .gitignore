@@ -11,3 +11,7 @@ spike/
 board/.lock
 .venv312/
 .venv313/
+
+# site build
+site/node_modules/
+site/dist/

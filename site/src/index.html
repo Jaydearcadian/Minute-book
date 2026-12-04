@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-mood="night">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minute Book · every agent edit needs a minute</title>
+<meta name="description" content="The 1971 sign-off board, back from the dead for Kiro agents. A hook stops the edit, a human signs a single-use clearance, and every decision lands in a ledger anyone can replay.">
+<meta name="theme-color" content="#0A0F16">
+<link rel="preload" href="fonts/BricolageGrotesque-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="stampInk" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="speck"/>
+    <feColorMatrix in="speck" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.55" result="mask"/>
+    <feComposite in="SourceGraphic" in2="mask" operator="in" result="worn"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="9" result="warp"/>
+    <feDisplacementMap in="worn" in2="warp" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div id="app"></div>
+<noscript><p style="padding:120px 24px;font-family:system-ui;color:#E6EDF2;background:#0A0F16">Minute Book needs JavaScript for its animations. The project itself lives at <a style="color:#B8FF3C" href="https://github.com/Jaydearcadian/Minute-book">github.com/Jaydearcadian/Minute-book</a>.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

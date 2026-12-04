@@ -1,0 +1,270 @@
+{
+ "generated": "2026-12-04T08:51:18Z",
+ "replay_ok": true,
+ "replay_line": [
+  "decisions re-derived: 237, matching: 237, skipped (race): 0"
+ ],
+ "head": {
+  "seq": 329,
+  "sha256": "5e53928f1b0be241ceba056b03eafafde96e217f994115b6a33480a3401b1041"
+ },
+ "counts": {
+  "rows": 329,
+  "decisions": 237,
+  "denied": 26,
+  "cleared": 38,
+  "clearances": 38,
+  "violations": 6,
+  "minutes": 4
+ },
+ "mugs": [
+  {
+   "seq": 283,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 284,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 285,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 286,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 287,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 288,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 289,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 290,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 291,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 292,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 293,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 294,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 295,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 296,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 297,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 298,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 299,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 300,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 301,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 302,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 303,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 304,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 305,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 306,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 307,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 308,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 309,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 310,
+   "kind": "deny",
+   "label": "execute_bash \u00b7 SHELL_TOUCHES_GOVERNED"
+  },
+  {
+   "seq": 311,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 312,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 313,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 314,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 315,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 316,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 317,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 318,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 319,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 320,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 321,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 322,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 323,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  },
+  {
+   "seq": 324,
+   "kind": "deny",
+   "label": "str_replace \u00b7 NO_CLEARANCE \u00b7 revived/README.md"
+  },
+  {
+   "seq": 325,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 OPERATOR_COMMAND"
+  },
+  {
+   "seq": 326,
+   "kind": "operator",
+   "label": "clearance dceae85950b8 \u00b7 revived/README.md"
+  },
+  {
+   "seq": 327,
+   "kind": "allow",
+   "label": "str_replace \u00b7 CLEARED \u00b7 revived/README.md"
+  },
+  {
+   "seq": 329,
+   "kind": "quiet",
+   "label": "execute_bash \u00b7 SHELL_UNGOVERNED"
+  }
+ ],
+ "example": {
+  "path": "revived/README.md",
+  "deny": {
+   "seq": 324,
+   "reason": "NO_CLEARANCE",
+   "tool": "str_replace"
+  },
+  "clear": {
+   "seq": 326,
+   "id": "dceae85950b8",
+   "pre": "da3b3ad6"
+  },
+  "allow": {
+   "seq": 327,
+   "reason": "CLEARED",
+   "tool": "str_replace"
+  }
+ }
+}
