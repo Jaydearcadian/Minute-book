@@ -78,7 +78,7 @@ flowchart LR
   Wall --> WallS["stage: Shelves, Mug ×N (one per ledger row), Magnifier, CrackRun"]
 
   Case[5 · The case] --> CaseD["HTML: before / after terminals, came back, stayed dead, Run the revival"]
-  Case --> CaseS["stage: TestDots 0→23, MoodBlend Night→Post, Postman landing, ConfettiGhosts"]
+  Case --> CaseS["stage: TestDots 0 to 23, MoodBlend Night to Post, Postman landing, ConfettiGhosts"]
 
   Errata[6 · Errata] --> ErrD["HTML: 4 limit cards, bypass transcript"]
   Errata --> ErrS["stage: TapedSlips (sway), LunchBreak clerk"]
@@ -147,24 +147,24 @@ stateDiagram-v2
   Broken --> Ready: undo
 ```
 
-## 5. Page ↔ stage protocol
+## 5. Page and stage protocol
 
 `window.postMessage` between the page and the same-origin iframe, JSON, versioned `v: 1`.
 
 | Direction | Message | Payload | When |
 |---|---|---|---|
-| page → stage | `init` | snapshot, mood, reducedMotion, dpr, viewport | once, after the stage says `ready` |
-| page → stage | `layout` | `{id: [x, y, w, h]}` for every anchor element | on load, resize, font load, and after layout changes (ResizeObserver) |
-| page → stage | `scroll` | y, velocity (px/s) | every animation frame while scrolling |
-| page → stage | `pointer` | x, y, buttons | pointer move, down, up |
-| page → stage | `cue` | name, args (e.g. `stamp DENIED`, `verify.progress 0.42`, `tamper 147`, `revive`) | a user action needs choreography |
-| page → stage | `decide` | request id, proposal | gate console Submit |
-| stage → page | `ready` | capabilities, wasm build hash | stage booted |
-| stage → page | `hover` | actor kind and id (e.g. mug 138) or none | pointer enters or leaves a stage actor |
-| stage → page | `activate` | actor kind and id | click on a stage actor, so the page can open the drawer |
-| stage → page | `decided` | request id, (decision, reason, clearance) | answer to `decide` |
-| stage → page | `parity` | rows checked, rows matching | independent Go replay of the real ledger at boot |
-| stage → page | `cue.done` | name | so the page can open a dialog after the stamp lands |
+| page to stage | `init` | snapshot, mood, reducedMotion, dpr, viewport | once, after the stage says `ready` |
+| page to stage | `layout` | `{id: [x, y, w, h]}` for every anchor element | on load, resize, font load, and after layout changes (ResizeObserver) |
+| page to stage | `scroll` | y, velocity (px/s) | every animation frame while scrolling |
+| page to stage | `pointer` | x, y, buttons | pointer move, down, up |
+| page to stage | `cue` | name, args (e.g. `stamp DENIED`, `verify.progress 0.42`, `tamper 147`, `revive`) | a user action needs choreography |
+| page to stage | `decide` | request id, proposal | gate console Submit |
+| stage to page | `ready` | capabilities, wasm build hash | stage booted |
+| stage to page | `hover` | actor kind and id (e.g. mug 138) or none | pointer enters or leaves a stage actor |
+| stage to page | `activate` | actor kind and id | click on a stage actor, so the page can open the drawer |
+| stage to page | `decided` | request id, (decision, reason, clearance) | answer to `decide` |
+| stage to page | `parity` | rows checked, rows matching | independent Go replay of the real ledger at boot |
+| stage to page | `cue.done` | name | so the page can open a dialog after the stamp lands |
 
 Because the iframe ignores the pointer, the page forwards input and the stage does its
 own hit-testing for actors (mugs, sneakers, peekers). Any stage actor you can click has an
@@ -208,8 +208,8 @@ site/stage/
     `json.dumps(sort_keys=True, separators=(",", ":"), ensure_ascii=True)`.
   - **gate console:** composes proposals, shows dialogs.
   - **easter eggs:** `sudo`, and the Konami code takes the clerk's visor off.
-- **Fonts:** bundled latin subsets. The subset has no arrows (→), ticks (✓) or boxes (☐),
-  so the UI uses drawn icons, not those characters.
+- **Fonts:** bundled latin subsets. The subset has no right or left arrows, tick marks or
+  checkbox characters, so the UI uses drawn icons for those.
 
 ## 8. Build and publish
 
@@ -220,7 +220,7 @@ python3 site/build.py
   3. parity     go test ./site/stage/gate   (Go decide == recorded decision on every row)
                 node or browser check: JS canonical JSON hash == Python row hash on every row
   4. stage      GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w" -o build/stage.wasm
-  5. page       render template → build/index.html, copy assets, wasm_exec.js, posters
+  5. page       render template to build/index.html, copy assets, wasm_exec.js, posters
 python3 board/cli.py report
   copies build/ into docs/ as the operator, then records an ACCEPT row in the ledger
   listing every docs/ file hash, so publishing the site is itself in the minutes
